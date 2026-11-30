@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'forma-pwa-' + self.registration.scope + '-';
-const CACHE_NAME = CACHE_PREFIX + '5297fc7201b8b6';
+const CACHE_NAME = CACHE_PREFIX + '1793971c2fc5b6';
 const ASSETS = ['./index.html', './manifest.webmanifest', './icons/forma-192.png', './icons/forma-512.png'];
 const absolute = path => new URL(path, self.registration.scope).href;
 const entry = absolute('./index.html');
