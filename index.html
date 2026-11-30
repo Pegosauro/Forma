@@ -597,6 +597,12 @@ dialog::backdrop{background:#080d1499}
 <style>
 .canvas-area{--sketch-active-pointer:var(--sketch-pick,crosshair)}
 .canvas-area[data-tool=select]{--sketch-active-pointer:var(--sketch-select,crosshair)}
+.canvas-area[data-tool=select][data-axis-pick]{--sketch-active-pointer:var(--sketch-pick,crosshair)}
+.canvas-area[data-axis-pick] .point-hit:hover{fill:#65e1ff24;stroke:#a2edff;stroke-width:1.5}
+[data-constraint][aria-pressed=true]{background:#254b65;border-color:#77d6ff;color:#d9f5ff}
+.constraint-reference{pointer-events:none}
+.constraint-reference .ref-halo{stroke:#102b3d;stroke-opacity:.88}
+.constraint-reference .ref-ink{stroke:#65e1ff}
 .canvas-area:is([data-tool=line],[data-tool=polyline],[data-tool=construction],[data-tool=circle],[data-tool=text],[data-cursor-mode=placement],.geometry-dragging,.dimension-dragging){
   --sketch-active-pointer:var(--sketch-cross,crosshair)
 }
@@ -702,7 +708,7 @@ dialog::backdrop{background:#080d1499}
 <body>
 <div id="app">
  <header class="topbar">
-  <div class="brand"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M3 13 19 4l10 5v21l-16 5-10-6V13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3 13 10 6 16-10M13 19v16M19 4v10" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>Forma</strong><small>Schizzo 2D · 3.27.5</small></div>
+  <div class="brand"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M3 13 19 4l10 5v21l-16 5-10-6V13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3 13 10 6 16-10M13 19v16M19 4v10" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>Forma</strong><small>Schizzo 2D · 3.27.6</small></div>
   <button id="document-name" class="document-name" title="Rinomina progetto">Struttura inclinata</button>
   <div class="top-actions">
    <button class="btn editor-only" id="open-project" title="Apri progetto" aria-label="Apri progetto"><i data-icon="folder"></i><span>Apri</span></button>
@@ -1452,6 +1458,17 @@ window.FormaEngine = (() => {
   }
   E.evaluate=(doc,options={})=>doc.sketchVersion===2?solve(doc,options):oldEvaluate(doc);
   E.constraintEntries=constraintEntries;
+  E.constraintReferences=(doc,k)=>{
+    const refs=[...(k.refs||[])];
+    for(const id of [k.target,k.reference])if(id)refs.push({type:'segment',id});
+    for(const id of [...(k.points||[]),k.point])if(id)refs.push({type:'point',id});
+    if(k.arc)refs.push({type:'arc',id:k.arc});
+    if(k.type==='tangent'){
+      const joint=tangentDefinition(doc,k).joint;
+      if(joint)refs.push({type:'point',id:joint});
+    }
+    return refs;
+  };
   // Definition colors are local to the entities implicated by redundant relations.
   E.definitionView=(doc,result)=>{
     const entries=new Map(constraintEntries(doc).map(e=>[e.type+':'+e.id,e]));
@@ -1514,6 +1531,41 @@ window.FormaEngine = (() => {
     const k=add(doc,{type,target:id,reference:reference||null});
     if(value&&['parallel','perpendicular'].includes(type))add(doc,{type:'length',target:id,value});return k;
   };
+  function alignSelection(doc,result,points,segments,type){
+    // Each connected component already shares one coordinate. Add only independent pairs.
+    const parent=new Map(),lines=new Map(doc.segments.map(s=>[s.id,s]));
+    function root(id){
+      let end=id;
+      while(parent.has(end))end=parent.get(end);
+      if(end!==id)parent.set(id,end);
+      return end;
+    }
+    function join(a,b){
+      const first=root(a),second=root(b);
+      if(first===second)return false;
+      parent.set(second,first);
+      return true;
+    }
+    for(const k of doc.constraints){
+      if(k.type!==type&&k.type!=='coincident'&&!(type==='vertical'&&k.type==='sameX'))continue;
+      const s=lines.get(k.target);
+      if(s)join(s.a,s.b);
+      else if(k.points?.length===2)join(k.points[0],k.points[1]);
+    }
+    const ids=[...new Set(points.map(p=>p.id))];
+    if(ids.some(id=>!result.points[id])||segments.some(s=>!lines.has(s.id)))throw Error('Riferimento del vincolo mancante.');
+    if(!segments.length&&ids.length<2)throw Error('Scegli almeno due punti distinti.');
+    let added;
+    for(const item of segments){
+      const s=lines.get(item.id);
+      if(join(s.a,s.b))added=E.constrain(doc,result,s.id,type);
+    }
+    for(const id of ids.slice(1)){
+      if(join(ids[0],id))added=add(doc,{type,points:[ids[0],id].sort()});
+    }
+    if(!added)throw Error('La selezione ha già questo vincolo di allineamento.');
+    return added;
+  }
   E.addRelation=(doc,result,items,type)=>{
     const segments=items.filter(i=>i.type==='segment'),points=items.filter(i=>i.type==='point');doc.sketchVersion=2;
     if(type==='tangent')return add(doc,tangentConstraint(doc,result,items));
@@ -1540,16 +1592,7 @@ window.FormaEngine = (() => {
       if(!s||[s.a,s.b].includes(points[0].id))throw new Error('Il punto è già un estremo del segmento.');
       return add(doc,{type:'pointOnLine',point:points[0].id,reference:s.id});
     }
-    if(['horizontal','vertical'].includes(type)){
-      if(items.length===2&&points.length===2){
-        const ids=points.map(p=>p.id).sort();
-        if(ids[0]===ids[1])throw new Error('Scegli due punti distinti.');
-        return add(doc,{type,points:ids});
-      }
-      if(!segments.length)throw new Error('Seleziona due punti o almeno un segmento.');
-      for(const s of segments)E.constrain(doc,result,s.id,type);
-      return;
-    }
+    if(type==='horizontal'||type==='vertical')return alignSelection(doc,result,points,segments,type);
     if(type==='fixed'){
       const ids=new Set(points.map(p=>p.id));for(const item of segments){const s=doc.segments.find(s=>s.id===item.id);ids.add(s.a);ids.add(s.b);}
       if(!ids.size)throw new Error('Seleziona un punto o un segmento da fissare.');return add(doc,{type,points:[...ids],anchors:[...ids].map(id=>({...result.points[id]}))});
@@ -2648,6 +2691,10 @@ window.FormaParameterNames=(()=>{
 const sketchAccent='#80bdff',sketchAccentLight='#bde0ff';
 const sketchReferenceColors=['#6bcfff','#83aaff','#a4d9ff'];
 const sketchSelectionStroke={color:sketchAccent,width:6,attributes:'class="sketch-selection" opacity=".24" pointer-events="none"'};
+function constraintReferenceMark(type,id,width,paint){
+  return '<g class="constraint-reference" data-ref-type="'+type+'" data-ref-id="'+FormaUI.esc(id)+'" aria-hidden="true" pointer-events="none">'+
+    paint(width+3,'class="ref-halo"')+paint(width,'class="ref-ink"')+'</g>';
+}
 const sketchHitWidth=15;
 const sketchHoverStroke=dash=>`class="segment-prehighlight" color="${sketchAccent}" pointer-events="none" stroke-linecap="round"`+dash;
 window.FormaNativeDrawing=(()=>{
@@ -2670,7 +2717,8 @@ window.FormaNativeDrawing=(()=>{
   const p=screen(points[a.a]),q=screen(points[a.b]),radius=a.radius*scale;
   return `M ${p.x} ${p.y} A ${radius} ${radius} 0 ${sweep(a)>Math.PI?1:0} 0 ${q.x} ${q.y}`;
  }
- function svg(d,r,selected,{screen,scale,pickCurve,usesOperationColor}){
+ const arcType=(d,a)=>!a.patternId&&d.features.some(f=>f.id===a.id)?'feature':'arc';
+ function svg(d,r,selected,{screen,scale,pickCurve,usesOperationColor,relationRefs=new Set()}){
   const opt=E.getOptions(d),render=d.view.mode==='render',items=selected?.items||(selected?[selected]:[]),picked=(type,id,item)=>items.some(i=>i.type===type&&i.id===id||item?.patternId&&i.type==='pattern'&&i.id===item.patternId),out=[];
   const definition=E.definitionView(d,r),inactive=x=>x.ruleActive===false?' data-rule-inactive="true"':'',col=x=>render?E.layerColor(d,x):usesOperationColor(x)?opt.colors.repetition:x.start!==undefined?opt.colors[N.featureDefinition(d,r,x.id,definition)]:opt.colors.defined;
   function outline(item,type,tag,coordinates,color){
@@ -2684,6 +2732,9 @@ window.FormaNativeDrawing=(()=>{
    }
    out.push(stroke(color,weight,dash),stroke('transparent',sketchHitWidth,'class="segment-hit"'));
    if(!render&&pickCurve?.({type,id:item.id},item))out.push(stroke(sketchAccent,weight+.55,sketchHoverStroke(dash)));
+   if(relationRefs.has(type+':'+item.id)){
+    out.push(constraintReferenceMark(type,item.id,Math.max(3,weight+1),(width,attrs)=>stroke('none',width,attrs)));
+   }
    out.push('</g>');
   }
   for(const c of r.circles||[]){
@@ -2693,14 +2744,14 @@ window.FormaNativeDrawing=(()=>{
   }
   for(const a of r.arcs||[]){
    if(!N.visible(d,a)||a.radius<N.EPS)continue;
-   const type=a.operationId||a.patternId?'arc':'feature';
+   const type=arcType(d,a);
    outline(a,type,'path',`d="${arcPath(a,r.points,screen,scale)}"`,col(a));
   }
   for(const t of r.texts||[]){if(!N.visible(d,t))continue;const p=screen(t.p),height=t.height*scale;out.push(`<text data-text="${esc(t.id)}"${inactive(t)} x="${p.x}" y="${p.y}" transform="rotate(${-t.rotation} ${p.x} ${p.y})" fill="${picked('text',t.id,t)?'#a5caff':col(t)}" font-size="${height}" font-family="Arial,sans-serif" text-anchor="${{left:'start',center:'middle',right:'end'}[t.align]}">${t.text.split('\n').map((line,i)=>`<tspan x="${p.x}" dy="${i?height*1.4:0}">${esc(line)||'&#160;'}</tspan>`).join('')}</text>`)}
   if(!render&&selected?.type==='feature'){const f=d.features.find(f=>f.id===selected.id);if(f){const i=screen(r.points[f.i]);out.push(`<g pointer-events="none" stroke="#89b6d9" opacity=".7" stroke-dasharray="4 4">${[f.p,f.q].map(id=>{const p=screen(r.points[id]);return `<line x1="${i.x}" y1="${i.y}" x2="${p.x}" y2="${p.y}"/>`}).join('')}</g>`)}}
   return out.join('');
  }
- function shapes(d,r,screen){const out=[];for(const c of r.circles||[])if(N.visible(d,c)&&c.radius>N.EPS){const p=screen(c.p),q=screen({x:c.p.x+c.radius,y:c.p.y});out.push({item:c.patternId?{type:'pattern',id:c.patternId}:{type:'circle',id:c.id},shapes:[{kind:'arc',center:p,radius:Math.abs(q.x-p.x),start:0,sweep:TAU}]})}for(const a of r.arcs||[])if(N.visible(d,a)&&a.radius>N.EPS){const p=screen(a.p),q=screen({x:a.p.x+a.radius,y:a.p.y});out.push({item:a.patternId?{type:'pattern',id:a.patternId}:{type:a.operationId?'arc':'feature',id:a.id},shapes:[{kind:'arc',center:p,radius:Math.abs(q.x-p.x),start:a.start,sweep:(a.end-a.start+TAU)%TAU}]})}for(const t of r.texts||[])if(N.visible(d,t)){const w=Math.max(...t.text.split('\n').map(s=>s.length))*t.height*.65,h=t.height*t.text.split('\n').length*1.4,shift=t.align==='center'?-w/2:t.align==='right'?-w:0,a=t.rotation*Math.PI/180;out.push({item:t.patternId?{type:'pattern',id:t.patternId}:{type:'text',id:t.id},shapes:[{kind:'polygon',points:[[shift,-h+t.height],[shift+w,-h+t.height],[shift+w,t.height],[shift,t.height]].map(([x,y])=>screen({x:t.p.x+x*Math.cos(a)-y*Math.sin(a),y:t.p.y+x*Math.sin(a)+y*Math.cos(a)}))}]})}return out}
+ function shapes(d,r,screen){const out=[];for(const c of r.circles||[])if(N.visible(d,c)&&c.radius>N.EPS){const p=screen(c.p),q=screen({x:c.p.x+c.radius,y:c.p.y});out.push({item:c.patternId?{type:'pattern',id:c.patternId}:{type:'circle',id:c.id},shapes:[{kind:'arc',center:p,radius:Math.abs(q.x-p.x),start:0,sweep:TAU}]})}for(const a of r.arcs||[])if(N.visible(d,a)&&a.radius>N.EPS){const p=screen(a.p),q=screen({x:a.p.x+a.radius,y:a.p.y});out.push({item:a.patternId?{type:'pattern',id:a.patternId}:{type:arcType(d,a),id:a.id},shapes:[{kind:'arc',center:p,radius:Math.abs(q.x-p.x),start:a.start,sweep:(a.end-a.start+TAU)%TAU}]})}for(const t of r.texts||[])if(N.visible(d,t)){const w=Math.max(...t.text.split('\n').map(s=>s.length))*t.height*.65,h=t.height*t.text.split('\n').length*1.4,shift=t.align==='center'?-w/2:t.align==='right'?-w:0,a=t.rotation*Math.PI/180;out.push({item:t.patternId?{type:'pattern',id:t.patternId}:{type:'text',id:t.id},shapes:[{kind:'polygon',points:[[shift,-h+t.height],[shift+w,-h+t.height],[shift+w,t.height],[shift,t.height]].map(([x,y])=>screen({x:t.p.x+x*Math.cos(a)-y*Math.sin(a),y:t.p.y+x*Math.sin(a)+y*Math.cos(a)}))}]})}return out}
  return {svg,bounds,shapes,arcBounds,arcMiddle,arcPath};
 })();
 
@@ -2889,6 +2940,14 @@ window.FormaCanvas = (()=>{
       }return [];
     });
   }
+  function pointsInRect(start,end){
+    const {doc,result}=last,left=Math.min(start.x,end.x),top=Math.min(start.y,end.y);
+    const right=Math.max(start.x,end.x),bottom=Math.max(start.y,end.y);
+    return doc.points.filter(p=>{
+      const pos=screen(result.points[p.id]);
+      return pos.x>=left&&pos.x<=right&&pos.y>=top&&pos.y<=bottom&&visiblePoint(p,doc,result);
+    }).map(p=>({type:'point',id:p.id}));
+  }
   function itemsInRect(start,end,doc=last.doc,result=last.result){
     const rect={left:Math.min(start.x,end.x),right:Math.max(start.x,end.x),top:Math.min(start.y,end.y),bottom:Math.max(start.y,end.y)},crossing=end.x<start.x;
     const eps=1e-6,inside=p=>p.x>=rect.left-eps&&p.x<=rect.right+eps&&p.y>=rect.top-eps&&p.y<=rect.bottom+eps;
@@ -3004,7 +3063,16 @@ window.FormaCanvas = (()=>{
     const picks=preview?[]:last.selectionBox?.items||(selected?.items|| (selected?[selected]:[])),isSelected=(type,id)=>picks.some(s=>s.type===type&&s.id===id);
     const marks=preview?null:boundaryMarks(doc);
     const usesOperationColor=item=>item.patternId||marks?.coloredOwners.has(item.operationId);
-    const selectedRelation=!preview&&!last.selectionBox&&selected?.type==='constraint'?doc.constraints.find(k=>k.id===selected.id):null;
+    const relationRefs=new Set();
+    for(const item of picks){
+      if(item.type==='constraint'){
+        const k=doc.constraints.find(k=>k.id===item.id);
+        if(k)for(const ref of E.constraintReferences(doc,k))relationRefs.add(ref.type+':'+ref.id);
+      }else if(item.sharedPoint){
+        relationRefs.add('point:'+item.id);
+        for(const s of doc.segments)if(!s.construction&&(s.a===item.id||s.b===item.id))relationRefs.add('segment:'+s.id);
+      }
+    }
     width=host.clientWidth;height=host.clientHeight;
     svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
     const content=[];let step=doc.view.step||50;
@@ -3049,7 +3117,7 @@ window.FormaCanvas = (()=>{
       }
     }
     for(const s of segments){
-      const sel=isSelected('segment',s.id)||s.featureId&&isSelected('feature',s.featureId)||s.patternId&&isSelected('pattern',s.patternId)||selectedRelation&&(selectedRelation.target===s.id||selectedRelation.reference===s.id||selectedRelation.refs?.some(ref=>ref.type==='segment'&&ref.id===s.id));
+      const sel=isSelected('segment',s.id)||s.featureId&&isSelected('feature',s.featureId)||s.patternId&&isSelected('pattern',s.patternId);
       if(sel){
         const selection=sketchSelectionStroke;
         content.push(line(s.p,s.q,selection.color,selection.width,selection.attributes));
@@ -3066,14 +3134,16 @@ window.FormaCanvas = (()=>{
         if(clipped)content.push(line(...clipped,definitionColors.repetition,weight,
           dash+` pointer-events="none" aria-hidden="true" data-rule-inactive="${s.ruleActive===false}" data-boundary-extension="${esc(s.id)}"`));
       }
+      if(relationRefs.has('segment:'+s.id)||s.featureId&&relationRefs.has('feature:'+s.featureId)){
+        content.push(constraintReferenceMark('segment',s.id,Math.max(3,weight+1),(w,attrs)=>line(s.p,s.q,'none',w,attrs)));
+      }
       if(!preview&&doc.view.labels)content.push(text({x:(s.p.x+s.q.x)/2,y:(s.p.y+s.q.y)/2},s.id,'#a9bac8',10,0,'dy="-12"'));
     }
-    const curvePicks=[...picks,...(selectedRelation?.refs||[]),...(selectedRelation?.arc?[{type:'arc',id:selectedRelation.arc}]:[])];
     const pickCurve=['select','pattern'].includes(tool)?()=>true:
       ['trim','extend','offset','mirror'].includes(tool)?window.FormaModifyUI?.canPickCurve:
       tool==='dimension'?window.FormaNativeUI?.canPickCurve:
       tool==='rules'?window.FormaRulesUI?.canPickCurve:null;
-    content.push(window.FormaNativeDrawing?.svg(doc,result,curvePicks.length===1?curvePicks[0]:{items:curvePicks},{screen,scale:camera.scale,pickCurve,usesOperationColor})||'');
+    content.push(window.FormaNativeDrawing?.svg(doc,result,picks.length===1?picks[0]:{items:picks},{screen,scale:camera.scale,pickCurve,usesOperationColor,relationRefs})||'');
     for(const p of doc.points){
       if(!visiblePoint(p,doc))continue;
       const pt=result.points[p.id],s=screen(pt),sel=isSelected('point',p.id),status=E.entityDefinition(doc,result,'point',p,definition);
@@ -3085,16 +3155,26 @@ window.FormaCanvas = (()=>{
       }else{
         content.push(`<rect ${bounds} class="${gripClass}" fill="${color}" stroke="${sel?sketchAccentLight:definitionColors.background}" data-point="${id}"/>`);
       }
+      if(relationRefs.has('point:'+p.id)){
+        const box=gripSquare(s.x,s.y,gripSize+7);
+        content.push(constraintReferenceMark('point',p.id,2.5,(w,attrs)=>`<rect ${box} fill="none" stroke-width="${w}" ${attrs}/>`));
+      }
       content.push(`<rect ${gripSquare(s.x,s.y,Math.max(20,gripSize))} fill="transparent" data-point="${id}" class="point-hit"/>`);
       if(doc.view.labels||sel)content.push(text({x:pt.x+(gripSize/2+6)/camera.scale,y:pt.y+(gripSize/2+11)/camera.scale},p.id,sel?sketchAccentLight:'#a9bac8',10));
     }
     const occupied=[];
     if(!preview&&(doc.view.relations!==false||definition.constraints.size)){
       function badge(point,type,id,title,preferred={x:15,y:-18},implicit=false){
-        const p=screen(point);let pos={x:p.x+preferred.x,y:p.y+preferred.y};
+        const p=screen(point);
         const candidates=[preferred,{x:preferred.x,y:preferred.y-25},{x:preferred.x+25,y:preferred.y},{x:preferred.x-25,y:preferred.y},{x:preferred.x,y:preferred.y+25},{x:preferred.x+30,y:preferred.y-30},{x:preferred.x-30,y:preferred.y-30}];
-        for(const q of candidates){const trial={x:p.x+q.x,y:p.y+q.y};if(!occupied.some(k=>Math.abs(k.x-trial.x)<22&&Math.abs(k.y-trial.y)<22)){pos=trial;break;}}
-        occupied.push(pos);const active=isSelected('constraint',id),excess=definition.constraints.has(id);
+        const free=q=>!occupied.some(k=>Math.abs(k.x-p.x-q.x)<22&&Math.abs(k.y-p.y-q.y)<22);
+        let slot=candidates.find(free);
+        for(let radius=50;!slot;radius+=25){
+          slot=[{x:radius,y:0},{x:-radius,y:0},{x:0,y:-radius},{x:0,y:radius}]
+            .map(q=>({x:preferred.x+q.x,y:preferred.y+q.y})).find(free);
+        }
+        const pos={x:p.x+slot.x,y:p.y+slot.y};
+        occupied.push(pos);const active=implicit?picks.some(p=>p.sharedPoint&&p.id===id):isSelected('constraint',id),excess=definition.constraints.has(id);
         content.push(`<g ${implicit?`data-shared-point="${esc(id)}"`:`data-relation="${esc(id)}"`} class="relation-badge ${active?'active':''} ${excess?'redundant':''}" transform="translate(${pos.x} ${pos.y})"><title>${esc(title+(excess?' · Vincolo eccedente':''))}</title><rect ${badgeRect} fill="${excess?'#513820':active?'#24527e':'#273b42'}" stroke="${excess?definitionColors.over:active?sketchAccentLight:'#85bbaa'}" stroke-width="1"/><path d="${constraintGlyphs[type]||constraintGlyphs.length}" stroke="${excess?definitionColors.over:active?'#fff':'#a5d7c5'}" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>`);
       }
       for(const k of doc.constraints){
@@ -3128,7 +3208,7 @@ window.FormaCanvas = (()=>{
           continue;
         }
         const s=result.segments.find(s=>s.id===k.target)||result.segments.find(s=>s.id===k.reference);
-        const caption=(window.FormaEngine.relationLabels?.[k.type]||k.type)+(k.target?' · '+k.target:'')+(k.reference?' / '+k.reference:'')+(k.type==='origin'?' · '+k.point+' → (0, 0)':'')+' · Clic per selezionare';
+        const caption=(window.FormaEngine.relationLabels?.[k.type]||k.type)+(k.target?' · '+k.target:'')+(k.reference?' / '+k.reference:'')+(k.points?.length?' · '+k.points.join(' / '):'')+(k.type==='origin'?' · '+k.point+' → (0, 0)':'')+' · Clic per selezionare';
         if(s){if(!excess&&(E.collapsedSegment(s)||s.construction&&doc.view.construction===false))continue;badge({x:(s.p.x+s.q.x)/2,y:(s.p.y+s.q.y)/2},k.type,k.id,caption);}
         else if(k.points?.length){const pts=k.points.map(id=>result.points[id]).filter(Boolean);if(pts.length)badge({x:pts.reduce((s,p)=>s+p.x,0)/pts.length,y:pts.reduce((s,p)=>s+p.y,0)/pts.length},k.type,k.id,caption,{x:-17,y:-16});}
         else if(k.point&&result.points[k.point])badge(result.points[k.point],k.type,k.id,caption);
@@ -3286,7 +3366,7 @@ window.FormaCanvas = (()=>{
       if(item.type==='pattern'){const p=d.patterns.find(p=>p.id===item.id);if(p)pts.push(...referencePoints([...p.objects,...['segments','circles','arcs','texts','dimensions'].flatMap(k=>(r[k]||[]).filter(e=>e.patternId===p.id).map(e=>({type:{segments:'segment',circles:'circle',arcs:'arc',texts:'text',dimensions:'dimension'}[k],id:e.id})))]));continue}
       if(item.type==='position'){if(item.point)pts.push(item.point);continue}
       if(item.type==='point'){if(r.points[item.id])pts.push(r.points[item.id]);continue}
-      if(item.type==='constraint'){const k=d.constraints.find(k=>k.id===item.id);if(k)pts.push(...referencePoints([...(k.points||[]).map(id=>({type:'point',id})),...[k.point].filter(Boolean).map(id=>({type:'point',id})),...[k.target,k.reference].filter(Boolean).map(id=>({type:'segment',id})),...(k.refs||[]),...(k.arc?[{type:'arc',id:k.arc}]:[])]));continue}
+      if(item.type==='constraint'){const k=d.constraints.find(k=>k.id===item.id);if(k)pts.push(...referencePoints(E.constraintReferences(d,k)));continue}
       const e=(item.type==='segment'?r.segments:item.type==='dimension'?r.dimensions:item.type==='circle'?r.circles:item.type==='arc'?r.arcs:item.type==='feature'?[...(r.arcs||[]),...r.segments.filter(s=>s.featureId)]:r.texts||[]).find(e=>e.id===item.id);if(!e)continue;
       if(e.start!==undefined)pts.push(...FormaNativeDrawing.arcBounds(e));
       else if(e.radius!==undefined)pts.push({x:e.p.x-e.radius,y:e.p.y-e.radius},{x:e.p.x+e.radius,y:e.p.y+e.radius});else{if(e.p)pts.push(e.p);if(e.q)pts.push(e.q)}
@@ -3316,7 +3396,7 @@ window.FormaCanvas = (()=>{
     if(overlay)overlay.outerHTML=referenceSVG(items);
   }
   function focusItems(items){const pts=referencePoints(items);if(!pts.length)return;const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);camera.x=(Math.min(...xs)+Math.max(...xs))/2;camera.y=(Math.min(...ys)+Math.max(...ys))/2;const span=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));if(span>1e-6)camera.scale=Math.max(.0001,Math.min(20,Math.min(width,height)*.55/span));render()}
-  function hit(ev){const el=ev.target.closest('[data-point],[data-segment],[data-dimension],[data-relation],[data-shared-point],[data-circle],[data-feature],[data-arc],[data-text]');if(!el)return null;const item=el.dataset.arc?{type:'arc',id:el.dataset.arc}:el.dataset.circle?{type:'circle',id:el.dataset.circle}:el.dataset.feature?{type:'feature',id:el.dataset.feature}:el.dataset.text?{type:'text',id:el.dataset.text}:el.dataset.relation?{type:'constraint',id:el.dataset.relation}:el.dataset.point||el.dataset.sharedPoint?{type:'point',id:el.dataset.point||el.dataset.sharedPoint}:el.dataset.segment?{type:'segment',id:el.dataset.segment}:{type:'dimension',id:el.dataset.dimension};const s=(item.type==='segment'?last.result.segments:item.type==='dimension'?last.result.dimensions:item.type==='circle'?last.result.circles:item.type==='arc'||item.type==='feature'?last.result.arcs:item.type==='text'?last.result.texts:[]).find(s=>s.id===item.id);return s?.patternId?{type:'pattern',id:s.patternId}:s?.featureId?{type:'feature',id:s.featureId}:item;}
+  function hit(ev){const el=ev.target.closest('[data-point],[data-segment],[data-dimension],[data-relation],[data-shared-point],[data-circle],[data-feature],[data-arc],[data-text]');if(!el)return null;const item=el.dataset.arc?{type:'arc',id:el.dataset.arc}:el.dataset.circle?{type:'circle',id:el.dataset.circle}:el.dataset.feature?{type:'feature',id:el.dataset.feature}:el.dataset.text?{type:'text',id:el.dataset.text}:el.dataset.relation?{type:'constraint',id:el.dataset.relation}:el.dataset.sharedPoint?{type:'point',id:el.dataset.sharedPoint,sharedPoint:true}:el.dataset.point?{type:'point',id:el.dataset.point}:el.dataset.segment?{type:'segment',id:el.dataset.segment}:{type:'dimension',id:el.dataset.dimension};const s=(item.type==='segment'?last.result.segments:item.type==='dimension'?last.result.dimensions:item.type==='circle'?last.result.circles:item.type==='arc'||item.type==='feature'?last.result.arcs:item.type==='text'?last.result.texts:[]).find(s=>s.id===item.id);return s?.patternId?{type:'pattern',id:s.patternId}:s?.featureId?{type:'feature',id:s.featureId}:item;}
   function setDraft(draft,hover=null){last.draft=draft;last.dimensionDraft=null;last.hover=hover;render();}
   function setInteraction(dimensionDraft=null,hover=null){last.dimensionDraft=dimensionDraft;last.hover=hover;render();}
   function setSelectionBox(box=null){last.selectionBox=box;render();}
@@ -3325,7 +3405,7 @@ window.FormaCanvas = (()=>{
     if(mode)host.dataset.cursorMode=mode;
     else if(host.dataset.cursorMode)delete host.dataset.cursorMode;
   }
-  return {setReferenceHighlight,focusItems,init,render,fit,zoom,pan,snap,tangentReference,nearestPoint,screen,world,local,hit,setDraft,setInteraction,itemsInRect,setSelectionBox,setPatternPreview,setCursorMode,getCamera:()=>({...camera}),getSize:()=>({width,height})};
+  return {setReferenceHighlight,focusItems,init,render,fit,zoom,pan,snap,tangentReference,nearestPoint,screen,world,local,hit,setDraft,setInteraction,itemsInRect,pointsInRect,setSelectionBox,setPatternPreview,setCursorMode,getCamera:()=>({...camera}),getSize:()=>({width,height})};
 })();
 
 window.FormaExport = (()=>{
@@ -3856,7 +3936,7 @@ window.FormaLispExport=(()=>{
     const patterns=window.FormaPatternLisp?window.FormaPatternLisp.build(P,doc,result,{pt,ref,num,str,expr:source=>expression(source,ref,P)},withDimensions):{runtime:'',draw:[],check:'(defun '+P+':check-patterns (v) T)'};
     const natives=window.FormaNativeLisp?.build(P,doc,result,{pt,ref,num,str,expr:source=>expression(source,ref,P)})||{runtime:'',draw:[],xs:[],ys:[],check:'(defun '+P+':check-native (v) T)'};
     const lines=[
-      '; Forma 3.27.5 - programma AutoLISP autonomo - '+doc.units,
+      '; Forma 3.27.6 - programma AutoLISP autonomo - '+doc.units,
       '; Progetto: '+str(doc.name),
       '; Caricare con APPLOAD; eseguire '+command+'. '+(config.inputMode==='dialog'?'Parametri in finestra DCL incorporata.':'Invio mantiene il valore proposto.'),
       '; Quote AutoCAD DIMENSION; vincoli risolti dal programma a ogni esecuzione.',
@@ -4520,10 +4600,17 @@ window.FormaUI = (()=>{
     ins.innerHTML=html;
     document.getElementById('delete-selection').disabled=!selected;
     const pickedSegments=picks.filter(p=>p.type==='segment'),pickedPoints=picks.filter(p=>p.type==='point');
+    const singlePoint=picks.length===1&&pickedPoints.length===1;
+    const canAlign=!!pickedSegments.length||pickedPoints.length>=2||singlePoint&&doc.points.some(p=>p.id!==pickedPoints[0].id);
     let actionCount=0;
     document.querySelectorAll('[data-constraint]').forEach(el=>{
       const type=el.dataset.constraint,pair=pickedSegments.length===2&&pickedPoints.length===0,canPickRef=picks.length===1&&pickedSegments.length===1&&doc.segments.length>1,pointLine=pickedPoints.length===1&&(pickedSegments.length===1||picks.length===1&&doc.segments.some(s=>s.a!==pickedPoints[0].id&&s.b!==pickedPoints[0].id));
-      const allowed=type==='tangent'?E.canTangent(doc,picks):type==='origin'?picks.length===1&&pickedPoints.length===1:type==='fixed'?!!(pickedSegments.length||pickedPoints.length):type==='horizontal'||type==='vertical'?!!pickedSegments.length||picks.length===2&&pickedPoints.length===2:type==='midpoint'?(pointLine||pair||canPickRef):type==='pointOnLine'?pointLine:type==='coincident'?pickedPoints.length===2:type==='collinear'?pair||canPickRef||pointLine&&pickedSegments.length===1:pair||canPickRef;
+      const axis=type==='horizontal'||type==='vertical';
+      const allowed=type==='tangent'?E.canTangent(doc,picks):type==='origin'?singlePoint:type==='fixed'?!!(pickedSegments.length||pickedPoints.length):axis?canAlign:type==='midpoint'?(pointLine||pair||canPickRef):type==='pointOnLine'?pointLine:type==='coincident'?pickedPoints.length===2:type==='collinear'?pair||canPickRef||pointLine&&pickedSegments.length===1:pair||canPickRef;
+      if(axis){
+        if(singlePoint)el.setAttribute('aria-pressed',String(state.axisPick?.type===type));
+        else el.removeAttribute('aria-pressed');
+      }
       const originAnchor=type==='origin'?E.originConstraint(doc):null;
       if(type==='origin')el.title=originAnchor?'Origine già vincolata a '+originAnchor.point+'. Per un altro punto usa Coincidente.':'Vincola questo punto all’origine (0, 0)';
       el.disabled=runner||doc.view.mode==='render'||!allowed||!!originAnchor;
@@ -4532,7 +4619,7 @@ window.FormaUI = (()=>{
     const ks=doc.constraints.filter(k=>!selected||picks.some(p=>p.type==='constraint'?p.id===k.id:k.refs?.some(r=>r.type===p.type&&r.id===p.id)||p.type==='arc'&&k.arc===p.id|| (p.type==='segment'?k.target===p.id||k.reference===p.id||doc.segments.some(s=>s.id===p.id&&(s.a===k.point||s.b===k.point||(k.points||[]).some(id=>s.a===id||s.b===id))):p.type==='point'?k.point===p.id||k.points?.includes(p.id)||doc.segments.some(s=>(s.id===k.target||s.id===k.reference)&&(s.a===p.id||s.b===p.id)):false)));
 
     const names=E.relationLabels||{};
-    document.getElementById('constraint-list').innerHTML=ks.map(k=>`<div class="constraint-row ${selected?.type==='constraint'&&selected.id===k.id?'active':''} ${definition.constraints.has(k.id)?'redundant':''}"><button class="relation-select" data-select-relation="${esc(k.id)}">${constraintIcon(k.type)}<span>${esc(names[k.type]||k.type)}${k.reference?' · '+esc(k.reference):''}</span></button><button class="icon-btn" data-remove-constraint="${esc(k.id)}" title="Rimuovi vincolo" aria-label="Rimuovi vincolo ${esc(k.id)}">${icon('trash')}</button></div>`).join('')||'<p class="property-help">Nessun vincolo applicato alla selezione.</p>';
+    document.getElementById('constraint-list').innerHTML=ks.map(k=>`<div class="constraint-row ${picks.some(p=>p.type==='constraint'&&p.id===k.id)?'active':''} ${definition.constraints.has(k.id)?'redundant':''}"><button class="relation-select" data-select-relation="${esc(k.id)}">${constraintIcon(k.type)}<span>${esc(names[k.type]||k.type)}${k.points?.length?' · '+esc(k.points.join(' · ')):k.reference?' · '+esc(k.reference):''}</span></button><button class="icon-btn" data-remove-constraint="${esc(k.id)}" title="Rimuovi vincolo" aria-label="Rimuovi vincolo ${esc(k.id)}">${icon('trash')}</button></div>`).join('')||'<p class="property-help">Nessun vincolo applicato alla selezione.</p>';
     for(const [id,hidden]of [['constraints-section',!selected||!actionCount&&!ks.length],['constraint-actions',!actionCount]]){const el=document.getElementById(id);if(el)el.hidden=hidden;}
     const applied=document.getElementById('applied-constraints-title');if(applied)applied.textContent='Applicati alla selezione · '+ks.length;
     const dimension=!multi&&selected?.type==='dimension'?doc.dimensions.find(d=>d.id===selected.id):null;
@@ -4563,6 +4650,7 @@ window.FormaUI = (()=>{
     document.getElementById('document-name').textContent=state.doc.name;
     document.title=state.doc.name+' — Forma';
     document.getElementById('canvas-hint').textContent=state.tool==='select'?'':state.runner?'Modifica le misure a sinistra e premi Invio.':window.FormaModifyUI?.boundaryHint(state.tool)||hints[state.tool]||({circle:'Centro → raggio · Configura nel pannello destro',chamfer:'Scegli due segmenti · Imposta D1 e D2',fillet:'Scegli due segmenti · Imposta il raggio',text:'Clicca il punto di inserimento del testo'})[state.tool]||'';
+    if(state.axisPick)document.getElementById('canvas-hint').textContent=E.relationLabels[state.axisPick.type]+' da '+state.axisPick.anchor+' · Clicca i vertici o trascina un riquadro · Invio termina · Esc deseleziona';
     document.getElementById('canvas-hint').title=document.getElementById('canvas-hint').textContent;
     document.querySelectorAll('.tool[data-tool]').forEach(el=>el.classList.toggle('active',el.dataset.tool===state.tool));
     for(const key of ['grid','snap','labels','dimensions','relations','autoRelations'])document.getElementById('view-'+key).checked=state.doc.view[key]!==false;
@@ -5375,6 +5463,8 @@ window.FormaApp=(()=>{
   function redraw(){
     for(const key of Object.keys(state.pendingParams))if(!(key.startsWith('numeric:')?state.doc.params:state.doc.choiceParams||[]).some(p=>p.id===key.slice(key.indexOf(':')+1)))delete state.pendingParams[key];
     if(state.selected){const collections={point:'points',segment:'segments',dimension:'dimensions',constraint:'constraints',pattern:'patterns',circle:'circles',feature:'features',arc:'arcs',text:'texts'},items=(state.selected.items||[state.selected]).filter(s=>state.doc[collections[s.type]]?.some(k=>k.id===s.id));state.selected=items.length?{...items[items.length-1],items}:null;}
+    if(state.axisPick&&(state.tool!=='select'||state.doc.view.mode==='render'||state.selected?.items?.length!==1||state.selected.type!=='point'||state.selected.id!==state.axisPick.anchor))state.axisPick=null;
+    $('canvas').toggleAttribute('data-axis-pick',!!state.axisPick);
     U.render(state);C.render(state.doc,state.result,state.selected,draft,state.tool);
     patternsUI?.refresh();window.FormaNativeUI?.refresh(state);window.FormaModifyUI?.refresh(state);window.FormaRulesUI?.refresh(state);window.FormaDimensionUI?.refresh();window.FormaWorkspaceUI?.refresh(state);
     if(state.tool==='dimension'&&dimensionDraft)$('canvas-hint').textContent=dimensionDraft.b?'Sposta il mouse per orientare e distanziare la quota · Clic per confermare · Esc per annullare':'Primo punto selezionato · Clicca il secondo punto · Esc per annullare';
@@ -5382,7 +5472,7 @@ window.FormaApp=(()=>{
   function apply(mutator,label='Modifica',options={}){
     const focusedParam=document.activeElement?.dataset?.paramValue;
     const next=E.clone(state.doc);mutator(next);let result;
-    try{result=E.settle(next);}catch(err){showDiagnostic(err,next);throw err;}
+    try{result=E.settle(next,options.solve);}catch(err){showDiagnostic(err,next);throw err;}
     if(Array.isArray(next.parameterDisplayOrder)){
       const ids=new Set([...next.params,...(next.choiceParams||[])].map(p=>p.id));
       next.parameterDisplayOrder=next.parameterDisplayOrder.filter(id=>ids.has(id));
@@ -5408,28 +5498,42 @@ window.FormaApp=(()=>{
     if(!editField(el,d=>{for(const [key,raw]of Object.entries(pending)){const id=key.slice(key.indexOf(':')+1);if(key.startsWith('numeric:')){const p=d.params.find(p=>p.id===id);if(!p||p.kind!=='input'||raw.trim()===''||!Number.isFinite(Number(raw)))throw new Error('Inserisci un numero valido per '+id+'.');p.value=Number(raw);}else{const p=d.choiceParams.find(p=>p.id===id);if(!p||!p.choices.some(r=>r.id===raw))throw new Error('Scelta non valida per '+id+'.');p.selectedId=raw;}}}))state.pendingParams=pending;
   }
   function select(item,multiple=false){
-    let items=multiple?(state.selected?.items|| (state.selected?[{type:state.selected.type,id:state.selected.id}]:[])):[];
-    if(item){const has=items.some(p=>p.type===item.type&&p.id===item.id);items=has?items.filter(p=>p.type!==item.type||p.id!==item.id):[...items,{type:item.type,id:item.id}];}
-    else items=[];
+    state.axisPick=null;
+    let items=multiple&&item?(state.selected?.items||[]):[];
+    if(item){
+      const existing=items.find(p=>p.type===item.type&&p.id===item.id);
+      items=items.filter(p=>p!==existing);
+      if(!existing||!!item.sharedPoint!==!!existing.sharedPoint){
+        const pick={type:item.type,id:item.id};
+        if(item.sharedPoint)pick.sharedPoint=true;
+        items.push(pick);
+      }
+    }
     state.selected=items.length?{...items[items.length-1],items}:null;redraw();
   }
   function clearDimensionDraft(){dimensionDraft=null;C.setInteraction();}
-  function clearSelectionBox(){if(gesture?.type==='box'){gesture=null;C.setSelectionBox();}}
+  function clearSelectionBox(){if(gesture?.type==='box'||gesture?.type==='axis-pick'){gesture=null;C.setSelectionBox();}}
   function boxItems(action,end){
-    const seen=new Set();return [...action.base,...C.itemsInRect(action.start,end)].filter(item=>{const key=item.type+':'+item.id;if(seen.has(key))return false;seen.add(key);return true;});
+    const geometry=C.itemsInRect(action.start,end);
+    const hits=geometry.some(item=>item.type!=='point')?geometry:C.pointsInRect(action.start,end);
+    const seen=new Set();return [...action.base,...hits].filter(item=>{const key=item.type+':'+item.id;if(seen.has(key))return false;seen.add(key);return true;});
+  }
+  function axisWindow(start,end){
+    return C.pointsInRect(start,end).filter(p=>p.id!==state.axisPick.anchor&&(!FormaModify.generated(state.doc,p)||FormaModify.isArcCenter(state.doc,p.id)));
   }
   const repeatableTools=new Set(['line','polyline','construction','circle','dimension','pattern','chamfer','fillet','trim','extend','offset','mirror','rules','text']);
   let lastTool=null;
   function rememberTool(tool){if(repeatableTools.has(tool))lastTool=tool;}
   function setTool(tool){
     if((runner||state.doc.view.mode==='render')&&tool!=='pan')return;
+    state.axisPick=null;
     if(patternsUI?.active())patternsUI.close(false);
     clearSelectionBox();
     if(tool==='construction')state.doc.view.construction=true;
     rememberTool(tool);
     state.tool=tool;draft=null;polyFirst=null;clearDimensionDraft();redraw();
   }
-  function history(back=true){if(patternsUI?.active())patternsUI.close(false);clearSelectionBox();const from=back?state.history:state.future,to=back?state.future:state.history;if(!from.length)return;to.push(E.clone(state.doc));state.doc=from.pop();state.pendingParams={};state.result=E.evaluate(state.doc);draft=null;polyFirst=null;clearDimensionDraft();clearError();persist();redraw();}
+  function history(back=true){if(patternsUI?.active())patternsUI.close(false);clearSelectionBox();const from=back?state.history:state.future,to=back?state.future:state.history;if(!from.length)return;state.axisPick=null;to.push(E.clone(state.doc));state.doc=from.pop();state.pendingParams={};state.result=E.evaluate(state.doc);draft=null;polyFirst=null;clearDimensionDraft();clearError();persist();redraw();}
   function replaceDoc(doc){const result=E.settle(doc);if(patternsUI?.active())patternsUI.close(false);clearSelectionBox();clearDimensionDraft();state.history.push(E.clone(state.doc));state.future=[];state.doc=doc;state.pendingParams={};state.result=result;state.selected=null;draft=null;polyFirst=null;clearError();persist();redraw();C.fit(state.doc,state.result);}
   const dialogExpression=(source,self)=>E.expression(source,key=>{if(key===self)throw Error('Il parametro non può riferirsi a sé stesso.');const m=key.match(/^(.+)\.([xy])$/);if(m&&state.result.points[m[1]])return state.result.points[m[1]][m[2]];if(Object.hasOwn(state.result.params,key))return state.result.params[key];throw Error('Riferimento sconosciuto: '+key);});
   function parameterDialog(id){
@@ -5533,8 +5637,24 @@ window.FormaApp=(()=>{
     clearDimensionDraft();redraw();
     newDimension(existing?.a||pending.a,existing?.b||pending.b,existing?.id||null,pending.segment,pending);
   }
+  function applyAlignment(items,type){
+    const points=items.filter(i=>i.type==='point'),anchor=points[0]?.id;
+    const drag=points.length>=2?{id:anchor,...state.result.points[anchor],derived:true}:null;
+    return safely(()=>apply(d=>E.addRelation(d,state.result,items,type),E.relationLabels[type],{solve:drag?{drag}:undefined}));
+  }
   function constraint(type){
     const items=state.selected?.items|| (state.selected?[state.selected]:[]),segments=items.filter(i=>i.type==='segment');
+    if(type==='horizontal'||type==='vertical'){
+      if(items.length===1&&items[0].type==='point'){
+        const anchor=items[0].id;
+        if(FormaModify.generated(state.doc,items[0])&&!FormaModify.isArcCenter(state.doc,anchor)){U.toast('Scegli un vertice della geometria originale.',true);return;}
+        if(state.tool!=='select')setTool('select');
+        state.axisPick=state.axisPick?.type===type?null:{type,anchor};
+        redraw();$('canvas').focus({preventScroll:true});
+      }else applyAlignment(items,type);
+      return;
+    }
+    if(state.axisPick){state.axisPick=null;redraw();}
     if(segments.length===1&&!items.some(i=>i.type==='point')&&['perpendicular','parallel','equal','collinear'].includes(type)){
       const refs=state.doc.segments.filter(s=>s.id!==segments[0].id);if(!refs.length){U.toast('Disegna prima un secondo segmento.',true);return;}
       U.modal(E.relationLabels[type],U.select('Secondo segmento','reference',refs.map(s=>[s.id,s.id+' · '+(s.name||'Segmento')]),refs[0].id)+'<p>Puoi selezionare entrambi i segmenti sul disegno e applicare il vincolo.</p>',data=>apply(d=>E.addRelation(d,state.result,[segments[0],{type:'segment',id:data.reference}],type)));return;
@@ -5570,10 +5690,11 @@ window.FormaApp=(()=>{
       const derived=items.some(item=>FormaModify.generated(d,item)&&!(item.type==='point'&&FormaModify.isArcCenter(d,item.id)));
       const result=[];
       if(!derived){
-        if(items.length===1&&points.length)result.push('fixed','origin');
+        if(items.length===1&&points.length)result.push('horizontal','vertical','fixed','origin');
         if(items.length===1&&segments.length)result.push('horizontal','vertical','fixed');
         if(items.length===2&&segments.length===2)result.push('parallel','perpendicular','equal','collinear','horizontal','vertical','fixed');
         if(items.length===2&&points.length===2)result.push('coincident','horizontal','vertical','fixed');
+        if(items.length>2&&points.length+segments.length===items.length)result.push('horizontal','vertical','fixed');
       }
       if(items.length===2&&points.length===1&&segments.length===1){
         const segment=d.segments.find(s=>s.id===segments[0].id),point=points[0];
@@ -5922,7 +6043,7 @@ window.FormaApp=(()=>{
       U.toast('DXF esportato con geometrie, testi e quote AutoCAD · '+state.doc.units+'.');
     });
     if(type==='export-svg'){
-      const s=$('canvas').querySelector('svg').cloneNode(true);s.querySelectorAll('.dimension-preview,.point-snap-feedback,.segment-snap-feedback,.selection-window').forEach(el=>el.remove());s.setAttribute('xmlns','http://www.w3.org/2000/svg');s.setAttribute('width',C.getSize().width);s.setAttribute('height',C.getSize().height);s.setAttribute('font-family','Consolas, monospace');s.insertAdjacentHTML('afterbegin','<rect width="100%" height="100%" fill="'+(state.doc.view.mode==='render'?'#202830':E.getOptions(state.doc).colors.background)+'"/>');X.download(name+'.svg','<?xml version="1.0" encoding="UTF-8"?>\n'+s.outerHTML,'image/svg+xml');U.toast('Anteprima SVG esportata.');
+      const s=$('canvas').querySelector('svg').cloneNode(true);s.querySelectorAll('.dimension-preview,.point-snap-feedback,.segment-snap-feedback,.selection-window,.constraint-reference').forEach(el=>el.remove());s.setAttribute('xmlns','http://www.w3.org/2000/svg');s.setAttribute('width',C.getSize().width);s.setAttribute('height',C.getSize().height);s.setAttribute('font-family','Consolas, monospace');s.insertAdjacentHTML('afterbegin','<rect width="100%" height="100%" fill="'+(state.doc.view.mode==='render'?'#202830':E.getOptions(state.doc).colors.background)+'"/>');X.download(name+'.svg','<?xml version="1.0" encoding="UTF-8"?>\n'+s.outerHTML,'image/svg+xml');U.toast('Anteprima SVG esportata.');
     }
     if(type==='export-compiler'){X.compiler(state.doc);U.toast('Compilatore HTML creato: aprilo con il browser.');}
     if(type==='help')U.help();
@@ -6115,6 +6236,11 @@ window.FormaApp=(()=>{
       if(state.doc.view.mode!=='render'&&patternsUI?.pointerDown(ev))return;
       canvas.focus({preventScroll:true});canvas.setPointerCapture(ev.pointerId);
       if(state.doc.view.mode==='render'||state.tool==='pan'||ev.button===1){gesture={type:'pan',last:C.local(ev)};canvas.classList.add('panning');return;}
+      if(state.axisPick){
+        const pos=C.local(ev),hit=C.hit(ev);
+        gesture={type:'axis-pick',start:pos,point:hit?.type==='point'?hit.id:C.nearestPoint(pos,true)?.id};
+        return;
+      }
       if(['line','polyline','construction','dimension'].includes(state.tool)){gesture={type:'draw',pos:C.local(ev),hit:C.hit(ev)};return;}
       const hit=C.hit(ev),modified=ev.ctrlKey||ev.metaKey||ev.shiftKey,pos=C.local(ev);
       if(!hit){
@@ -6132,6 +6258,12 @@ window.FormaApp=(()=>{
       if(gesture?.type==='pan'){C.pan(pos.x-gesture.last.x,pos.y-gesture.last.y);gesture.last=pos;return;}
       if(state.doc.view.mode==='render')return;
       if(patternsUI?.pointerMove(ev))return;
+      if(gesture?.type==='axis-pick'){
+        if(!state.axisPick||!gesture.moved&&Math.hypot(pos.x-gesture.start.x,pos.y-gesture.start.y)<5)return;
+        gesture.moved=true;
+        C.setSelectionBox({start:gesture.start,end:pos,items:[{type:'point',id:state.axisPick.anchor},...axisWindow(gesture.start,pos)]});
+        return;
+      }
       if(gesture?.type==='box'){
         if(!gesture.moved&&Math.hypot(pos.x-gesture.start.x,pos.y-gesture.start.y)<4)return;
         gesture.moved=true;C.setSelectionBox({start:gesture.start,end:pos,items:boxItems(gesture,pos)});return;
@@ -6167,6 +6299,16 @@ window.FormaApp=(()=>{
     function finish(ev,cancel=false){
       if(patternsUI?.pointerUp(ev,cancel))return;
       const action=gesture;gesture=null;canvas.classList.remove('panning','geometry-dragging');if(!action)return;
+      if(action.type==='axis-pick'){
+        const pos=C.local(ev),pick=state.axisPick;
+        C.setSelectionBox();
+        if(cancel||!pick)return;
+        const box=action.moved||Math.hypot(pos.x-action.start.x,pos.y-action.start.y)>=5;
+        const targets=box?axisWindow(action.start,pos):action.point&&action.point!==pick.anchor?[{type:'point',id:action.point}]:[];
+        if(targets.length)applyAlignment([{type:'point',id:pick.anchor},...targets],pick.type);
+        else U.toast('Scegli almeno un vertice diverso da '+pick.anchor+'.');
+        return;
+      }
       if(action.type==='box'){
         C.setSelectionBox();
         if(!cancel){
@@ -6184,9 +6326,14 @@ window.FormaApp=(()=>{
       if(action.type==='draw'&&!cancel&&Math.hypot(C.local(ev).x-action.pos.x,C.local(ev).y-action.pos.y)<8)handleDraw(ev,action.hit);
     }
     canvas.addEventListener('pointerup',ev=>finish(ev));canvas.addEventListener('pointercancel',ev=>finish(ev,true));
-    canvas.addEventListener('lostpointercapture',ev=>{if(gesture?.type==='drag')finish(ev,true);});
+    canvas.addEventListener('lostpointercapture',ev=>{if(gesture?.type==='drag'||gesture?.type==='axis-pick')finish(ev,true);});
     document.addEventListener('keydown',ev=>{
       const typing=/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)||$('dialog').open;
+      if(state.axisPick&&!typing&&['Escape','Enter'].includes(ev.key)){
+        ev.preventDefault();clearSelectionBox();state.axisPick=null;
+        if(ev.key==='Escape')select(null);else redraw();
+        return;
+      }
       if(ev.key==='Escape'){
         if(patternsUI?.active()){ev.preventDefault();patternsUI.close();return;}
         if(gesture?.type==='drag'){ev.preventDefault();finish(ev,true);select(null);return;}
