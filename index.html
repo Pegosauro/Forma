@@ -323,7 +323,8 @@ input:disabled{background:var(--surface);color:var(--muted)}
 .left-panel,.right-panel{margin-top:0}
 .cad-document{display:flex;flex-direction:column;min-height:0;min-width:0}
 .cad-document .canvas-area{flex:1;border:1px solid #4c6074}.canvas-area>svg.drawing{position:absolute;inset:0}
-.canvas-area:focus-visible{outline:2px solid #7fbaff;outline-offset:-2px}
+.canvas-area:focus-visible{outline:none}
+.canvas-area:focus-visible > .canvas-coordinates{outline:1px solid currentColor;outline-offset:2px}
 .sketch-state{top:24px;left:22px;font-size:11px}.axis{bottom:25px;right:24px}.canvas-coordinates{bottom:16px;left:20px;font-size:11px}
 .left-panel .accordion-heading{min-height:43px;background:var(--title)}
 .left-panel .accordion-toggle{min-height:43px;font-size:14px;padding:9px 11px;color:var(--ink)}
@@ -722,7 +723,7 @@ dialog::backdrop{background:#080d1499}
 <body>
 <div id="app">
  <header class="topbar">
-  <div class="brand"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M3 13 19 4l10 5v21l-16 5-10-6V13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3 13 10 6 16-10M13 19v16M19 4v10" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>Forma</strong><small>Schizzo 2D · 3.27.12</small></div>
+  <div class="brand"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M3 13 19 4l10 5v21l-16 5-10-6V13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3 13 10 6 16-10M13 19v16M19 4v10" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>Forma</strong><small>Schizzo 2D · 3.27.13</small></div>
   <button id="document-name" class="document-name" title="Rinomina progetto">Struttura inclinata</button>
   <div class="top-actions">
    <button class="btn editor-only" id="open-project" title="Apri progetto" aria-label="Apri progetto"><i data-icon="folder"></i><span>Apri</span></button>
@@ -4094,7 +4095,7 @@ window.FormaLispExport=(()=>{
     const patterns=window.FormaPatternLisp?window.FormaPatternLisp.build(P,doc,result,{pt,ref,num,str,expr:source=>expression(source,ref,P)},withDimensions):{runtime:'',draw:[],check:'(defun '+P+':check-patterns (v) T)'};
     const natives=window.FormaNativeLisp?.build(P,doc,result,{pt,ref,num,str,expr:source=>expression(source,ref,P)})||{runtime:'',draw:[],xs:[],ys:[],check:'(defun '+P+':check-native (v) T)'};
     const lines=[
-      '; Forma 3.27.12 - programma AutoLISP autonomo - '+doc.units,
+      '; Forma 3.27.13 - programma AutoLISP autonomo - '+doc.units,
       '; Progetto: '+str(doc.name),
       '; Caricare con APPLOAD; eseguire '+command+'. '+(config.inputMode==='dialog'?'Parametri in finestra DCL incorporata.':'Invio mantiene il valore proposto.'),
       '; Quote AutoCAD DIMENSION; vincoli risolti dal programma a ogni esecuzione.',
