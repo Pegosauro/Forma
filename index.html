@@ -193,6 +193,8 @@ dialog{border:1px solid var(--line);border-radius:12px;box-shadow:0 30px 100px #
 .left-panel .accordion-body .param-identity{display:flex;align-items:center;gap:7px;min-width:0}
 .left-panel .accordion-body .param-code{flex-shrink:0;max-width:58%;min-width:0;gap:4px}
 .left-panel .accordion-body .param-code .param-kind{display:none}
+.left-panel .accordion-body .param-code .param-kind:is([data-kind="computed"],[data-kind="listed"],[data-kind="fixed"]){display:flex;color:var(--ink)}
+.left-panel .accordion-body .param-kind:is([data-kind="computed"],[data-kind="listed"],[data-kind="fixed"]) .icon{width:15px;height:15px}
 .left-panel .accordion-body .param-name{max-width:100%;padding:5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;min-width:15px}
 .left-panel .accordion-body .parameter-description{display:block;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;min-width:0;-webkit-line-clamp:unset}
 .left-panel .accordion-body .param-value input{height:29px;padding:4px 5px;font-size:12px}
@@ -719,7 +721,7 @@ dialog::backdrop{background:#080d1499}
 <body>
 <div id="app">
  <header class="topbar">
-  <div class="brand"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M3 13 19 4l10 5v21l-16 5-10-6V13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3 13 10 6 16-10M13 19v16M19 4v10" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>Forma</strong><small>Schizzo 2D · 3.27.8</small></div>
+  <div class="brand"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M3 13 19 4l10 5v21l-16 5-10-6V13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3 13 10 6 16-10M13 19v16M19 4v10" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>Forma</strong><small>Schizzo 2D · 3.27.9</small></div>
   <button id="document-name" class="document-name" title="Rinomina progetto">Struttura inclinata</button>
   <div class="top-actions">
    <button class="btn editor-only" id="open-project" title="Apri progetto" aria-label="Apri progetto"><i data-icon="folder"></i><span>Apri</span></button>
@@ -803,7 +805,7 @@ dialog::backdrop{background:#080d1499}
    <section class="panel-section inspector-section"><div class="section-head"><h2>Proprietà</h2><button class="icon-btn" id="delete-selection" title="Elimina selezione" aria-label="Elimina selezione"><i data-icon="trash"></i></button></div><div id="inspector"></div></section>
    <section class="panel-section editor-only" id="constraints-section"><div class="section-head"><h2>Vincoli</h2></div><div id="constraint-actions"><h3 class="property-subtitle">Aggiungi alla selezione</h3><div class="constraint-buttons"><button class="btn" data-constraint="horizontal"><i data-icon="horizontal"></i>Orizzontale</button><button class="btn" data-constraint="vertical"><i data-icon="vertical"></i>Verticale</button><button class="btn" data-constraint="perpendicular"><i data-icon="perpendicular"></i>Perpendicolare</button><button class="btn" data-constraint="parallel"><i data-icon="parallel"></i>Parallelo</button><button class="btn" data-constraint="equal"><i data-icon="equal"></i>Uguale</button><button class="btn" data-constraint="pointOnLine"><i data-icon="pointOnLine"></i>Punto su linea</button><button class="btn" data-constraint="collinear"><i data-icon="line"></i>Collineare</button><button class="btn" data-constraint="midpoint"><i data-icon="midpoint"></i>Punto medio</button><button class="btn" data-constraint="coincident"><i data-icon="coincident"></i>Coincidente</button><button class="btn" data-constraint="tangent"><i data-icon="tangent"></i>Tangente</button><button class="btn" data-constraint="origin"><i data-icon="origin"></i>Origine del cartiglio</button><button class="btn" data-constraint="fixed"><i data-icon="lock"></i>Fisso</button></div></div><h3 class="property-subtitle" id="applied-constraints-title">Applicati alla selezione</h3><div id="constraint-list"></div></section>
    <section class="panel-section editor-only dimension-display-panel" id="dimension-display-panel" hidden></section>
-   <section class="panel-section editor-only" id="dimension-section" hidden><div class="section-head"><h2>Tipo di quota</h2></div><div id="dimension-types" class="color-types"></div><p class="panel-note" id="dimension-note">Lucchetto: fissa · Matita: modificabile · Occhio: pilotata · Senza icona: calcolata.</p></section>
+   <section class="panel-section editor-only" id="dimension-section" hidden><div class="section-head"><h2>Tipo di quota</h2></div><div id="dimension-types" class="color-types"></div><p class="panel-note" id="dimension-note">Lucchetto per le fisse · Lucchetto con elenco per le fisse collegate · ƒx per le calcolate</p></section>
   </aside>
   <div id="resize-left-panel" class="panel-resizer left" role="separator" aria-orientation="vertical" aria-label="Larghezza pannello parametri" aria-valuemin="200" aria-valuemax="440" tabindex="0"></div><div id="resize-right-panel" class="panel-resizer right" role="separator" aria-orientation="vertical" aria-label="Larghezza pannello proprietà" aria-valuemin="200" aria-valuemax="440" tabindex="0"></div>
   <div class="mobile-panels"><button data-panel="left">Parametri</button><button data-panel="right" class="editor-only">Proprietà</button></div>
@@ -2717,6 +2719,11 @@ window.FormaParameterNames=(()=>{
 
 /* Canvas primitives use the same evaluated geometry as DXF and AutoLISP. */
 const sketchAccent='#80bdff',sketchAccentLight='#bde0ff';
+const calculatedQuoteGlyph='<path d="M11 4.5H9.3C8 4.5 7 5.4 6.7 6.8l-2 10.5C4.5 18.7 3.5 19.5 2 19.5M3.1 10.5H10" stroke="#dfeaf8"/><path d="m13 10 7.5 8.5m0-8.5L13 18.5" stroke="#82c5ff"/>';
+const listedQuoteGlyph='<rect x="2.5" y="11.5" width="10.5" height="8.5" rx="1.2"/><path d="M5 11.5V8a2.75 2.75 0 1 1 5.5 0v3.5m-2.75 3.2v2M16 7h5.5M16 12h5.5M16 17h5.5"/>';
+function listedQuoteOwner(doc,dimension){
+  return dimension?.param&&FormaEngine.dimensionKind(dimension)==='fixed'?FormaEngine.choiceOwner(doc,dimension.param):null;
+}
 const sketchReferenceColors=['#6bcfff','#83aaff','#a4d9ff'];
 const sketchSelectionStroke={color:sketchAccent,width:6,attributes:'class="sketch-selection" opacity=".24" pointer-events="none"'};
 function constraintReferenceMark(type,id,width,paint){
@@ -2938,10 +2945,13 @@ window.FormaCanvas = (()=>{
   // Selection uses the visible geometry, rather than its bounding box: a crossing
   // window inside an angle or beside a diagonal must not select empty space.
   let measureContext;
-  function labelShape(p,value,angle=0,size=11){
+  function labelWidth(value,size){
     if(measureContext===undefined){try{measureContext=document.createElement('canvas').getContext('2d');}catch{measureContext=null;}}
     if(measureContext)measureContext.font=size+'px Consolas, "SFMono-Regular", monospace';
-    const width=measureContext?measureContext.measureText(value).width:value.length*size*.61;
+    return measureContext?measureContext.measureText(value).width:value.length*size*.61;
+  }
+  function labelShape(p,value,angle=0,size=11){
+    const width=labelWidth(value,size);
     const at=screen(p),a=-angle,c=Math.cos(a),s=Math.sin(a);
     return {kind:'polygon',points:[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>({x:at.x+x*width/2*c-y*size*.55*s,y:at.y+x*width/2*s+y*size*.55*c}))};
   }
@@ -3026,10 +3036,19 @@ window.FormaCanvas = (()=>{
     for(const p of doc.points)if(!vertices.has(p.id)&&visiblePoint(p,doc)&&shapeMatches({kind:'circle',center:screen(result.points[p.id]),radius:3.4}))items.push({type:'point',id:p.id});
     const seen=new Set();return items.map(o=>{const s=(o.type==='segment'?result.segments:o.type==='dimension'?result.dimensions:[]).find(s=>s.id===o.id);return s?.patternId?{type:'pattern',id:s.patternId}:o;}).filter(o=>{const k=o.type+':'+o.id;if(seen.has(k))return false;seen.add(k);return true;});
   }
-  function kindMarker(p,label,kind,angle=0,color='#dce3ea'){
-    if(kind==='computed'||!label.trim())return '';
+  function kindMarker(p,label,kind,angle,color,owner){
+    if(!label.trim())return '';
     const at=screen(p);let a=-angle;while(a>Math.PI/2)a-=Math.PI;while(a<-Math.PI/2)a+=Math.PI;
-    const offset=label.length*screenStyle(last.doc).textHeight*.291+13,x=at.x-Math.cos(a)*offset,y=at.y-Math.sin(a)*offset;
+    const height=screenStyle(last.doc).textHeight;
+    const glyph=owner?listedQuoteGlyph:kind==='computed'?calculatedQuoteGlyph:null;
+    if(glyph){
+      const size=Math.min(20,Math.max(14,height+4));
+      const offset=labelWidth(label,height)/2+size/2*(Math.abs(Math.cos(a))+Math.abs(Math.sin(a)))+4;
+      const x=at.x-Math.cos(a)*offset-size/2,y=at.y-Math.sin(a)*offset-size/2;
+      const title=owner?'Quota fissa controllata da '+owner.id:'Quota calcolata da formula';
+      return `<g class="dimension-kind-marker" data-kind="${owner?'listed':'computed'}" pointer-events="none" transform="translate(${x} ${y}) scale(${size/24})" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>${esc(title)}</title>${glyph}</g>`;
+    }
+    const offset=label.length*height*.291+13,x=at.x-Math.cos(a)*offset,y=at.y-Math.sin(a)*offset;
     const path=kind==='driven'?'M -6 0 C -3 -5 3 -5 6 0 C 3 5 -3 5 -6 0 Z M 0 -2 V 2':kind==='fixed'?'M -4 0 H 4 V 6 H -4 Z M -2 0 V -3 A 2 2 0 0 1 2 -3 V 0':'M -5 5 -3 0 3 -6 6 -3 0 3 Z M 2 -5 5 -2';
     return '<g class="dimension-kind-marker" data-kind="'+kind+'" pointer-events="none" transform="translate('+x+' '+y+')"><title>'+(kind==='driven'?'Quota pilotata':kind==='fixed'?'Quota fissa':'Quota modificabile')+'</title><path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="1.3" stroke-linejoin="round"/></g>';
   }
@@ -3115,7 +3134,8 @@ window.FormaCanvas = (()=>{
       content.push(`<defs><pattern id="grid" width="${px}" height="${px}" patternUnits="userSpaceOnUse" x="${origin.x%px}" y="${origin.y%px}"><path d="M ${px} 0 H 0 V ${px}" fill="none" stroke="#c0d4df" stroke-opacity=".065" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)"/>`);
     }
     for(const d of choicePick?[]:visibleDimensions(doc,result)){
-      const sel=isSelected('dimension',d.id)||d.patternId&&isSelected('pattern',d.patternId),status=E.entityDefinition(doc,result,'dimension',d,definition),color=preview?E.layerColor(doc,d,'dimension'):status==='over'?definitionColors.over:d.patternId?definitionColors.repetition:E.dimensionKind(d)==='driven'?definitionColors.driven:status==='under'?definitionColors.under:E.dimensionKind(d)==='fixed'?definitionColors.fixedDimension:definitionColors.dimension;
+      const kind=E.dimensionKind(d),owner=preview?null:listedQuoteOwner(doc,d);
+      const sel=isSelected('dimension',d.id)||d.patternId&&isSelected('pattern',d.patternId),status=E.entityDefinition(doc,result,'dimension',d,definition),color=preview?E.layerColor(doc,d,'dimension'):status==='over'?definitionColors.over:d.patternId?definitionColors.repetition:kind==='driven'?definitionColors.driven:status==='under'?definitionColors.under:kind==='fixed'?definitionColors.fixedDimension:definitionColors.dimension;
       content.push(`<g data-dimension="${esc(d.id)}" data-rule-inactive="${d.ruleActive===false}" class="dimension ${!preview&&status==='over'?'redundant':''}" data-definition="${status}" opacity="1">`);
       if(d.mode==='angle'){
         const vertex=result.points[d.vertex],a={x:d.p.x-vertex.x,y:d.p.y-vertex.y},b={x:d.q.x-vertex.x,y:d.q.y-vertex.y};
@@ -3124,11 +3144,14 @@ window.FormaCanvas = (()=>{
         const r=Math.max(35/camera.scale,Math.abs(d.offset)),p1={x:vertex.x+Math.cos(start)*r,y:vertex.y+Math.sin(start)*r},p2={x:vertex.x+Math.cos(start+sweep)*r,y:vertex.y+Math.sin(start+sweep)*r};
         const u=screen(p1),v=screen(p2);content.push(`<path d="M ${u.x} ${u.y} A ${r*camera.scale} ${r*camera.scale} 0 0 0 ${v.x} ${v.y}" fill="none" stroke="${color}" stroke-width="${style.dimensionWidth}"/>`);
         content.push(arrow(p1,start-Math.PI/2,color,style.arrowSize),arrow(p2,start+sweep+Math.PI/2,color,style.arrowSize));
-        const mid=start+sweep/2;content.push(text({x:vertex.x+Math.cos(mid)*(r+(style.textHeight+4)/camera.scale),y:vertex.y+Math.sin(mid)*(r+(style.textHeight+4)/camera.scale)},E.dimensionText(doc,d),color,style.textHeight,mid-Math.PI/2));
+        const mid=start+sweep/2,radius=r+(style.textHeight+4)/camera.scale,angle=mid-Math.PI/2;
+        const at={x:vertex.x+Math.cos(mid)*radius,y:vertex.y+Math.sin(mid)*radius},label=E.dimensionText(doc,d);
+        content.push(text(at,label,color,style.textHeight,angle));
+        if(!preview&&(owner||kind==='computed'))content.push(kindMarker(at,label,kind,angle,color,owner));
       }else{
         for(const item of quotePicture(doc,d,result,screenStyle(doc).textHeight/camera.scale)){
           if(item.type==='line')content.push(line(item.p,item.q,color,sel?Math.max(1.6,style.dimensionWidth):style.dimensionWidth));
-          if(item.type==='text'){content.push(text(item.p,item.text,color,style.textHeight,item.angle,`data-dimension="${esc(d.id)}"`));if(!preview)content.push(kindMarker(item.p,item.text,E.dimensionKind(d),item.angle,color));}
+          if(item.type==='text'){content.push(text(item.p,item.text,color,style.textHeight,item.angle,`data-dimension="${esc(d.id)}"`));if(!preview)content.push(kindMarker(item.p,item.text,kind,item.angle,color,owner));}
           if(item.type==='arrow')content.push(arrow(item.p,item.angle,color,style.arrowSize));
         }
       }
@@ -3972,7 +3995,7 @@ window.FormaLispExport=(()=>{
     const patterns=window.FormaPatternLisp?window.FormaPatternLisp.build(P,doc,result,{pt,ref,num,str,expr:source=>expression(source,ref,P)},withDimensions):{runtime:'',draw:[],check:'(defun '+P+':check-patterns (v) T)'};
     const natives=window.FormaNativeLisp?.build(P,doc,result,{pt,ref,num,str,expr:source=>expression(source,ref,P)})||{runtime:'',draw:[],xs:[],ys:[],check:'(defun '+P+':check-native (v) T)'};
     const lines=[
-      '; Forma 3.27.8 - programma AutoLISP autonomo - '+doc.units,
+      '; Forma 3.27.9 - programma AutoLISP autonomo - '+doc.units,
       '; Progetto: '+str(doc.name),
       '; Caricare con APPLOAD; eseguire '+command+'. '+(config.inputMode==='dialog'?'Parametri in finestra DCL incorporata.':'Invio mantiene il valore proposto.'),
       '; Quote AutoCAD DIMENSION; vincoli risolti dal programma a ogni esecuzione.',
@@ -4312,6 +4335,8 @@ window.FormaLispExport=(()=>{
 window.FormaUI = (()=>{
   const relationGlyph=path=>`<g transform="translate(12 12) scale(1.5)"><path d="${path}"/></g>`;
   const paths={
+    calculatedQuote:calculatedQuoteGlyph,
+    listedQuote:listedQuoteGlyph,
     equal:'<path d="M5 8h14M5 16h14"/>',
     rules:'<path d="M5 3v12a4 4 0 0 0 4 4h6M5 7h10"/><circle cx="18" cy="7" r="3"/><rect x="15" y="16" width="6" height="6" rx="1"/><circle cx="5" cy="3" r="1"/>',
     midpoint:'<path d="M3 17h18M12 6l5 8H7Z"/><circle cx="3" cy="17" r="1"/><circle cx="21" cy="17" r="1"/>',panelLeft:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/>',panelRight:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/>',maximize:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',
@@ -4454,8 +4479,10 @@ window.FormaUI = (()=>{
     const row=p=>{
       const value=state.pendingParams?.['numeric:'+p.id]??result.params[p.id],computed=p.kind==='computed'||p.kind==='driven',fixed=p.kind==='fixed',driven=p.kind==='driven'||p.kind==='computed'&&doc.dimensions.some(d=>d.param===p.id&&E.dimensionKind(d)==='driven'),owner=E.choiceOwner(doc,p.id),quantity=window.FormaUnits?.quantity(doc,p)||p.quantity||(doc.dimensions.some(d=>d.param===p.id&&d.mode==='angle')?'angle':'length'),unit=quantity==='length'?doc.units:quantity==='angle'?'°':'';
       const kindLabel=driven?'Quota pilotata':owner?'Controllato da '+owner.id:fixed?'Valore fisso':computed?'Calcolato da formula':'Parametro modificabile';
+      const marker=driven?'driven':owner?'listed':p.kind;
+      const markerIcon={driven:'driven',listed:'listedQuote',fixed:'lock',computed:'calculatedQuote',input:'pencil'}[marker];
       const description=p.kind==='input'&&p.label&&p.label!==p.id?p.label:'';
-      return `<div class="param-row ${p.kind}" data-parameter-row="${esc(p.id)}" data-parameter-order="${esc(p.id)}"><div class="param-identity">${runner?'':orderHandle(p.id)}<div class="param-code"><span class="param-kind" title="${esc(kindLabel)}">${icon(driven?'driven':fixed?'lock':computed?'function':'pencil')}</span><button class="param-name" data-param-edit="${p.id}" title="${esc(p.kind==='input'?p.label||p.id:p.id)}${computed?' · = '+esc(p.expr):''}${E.isIntegerParameter(p)?' · Numero intero':''}${owner?' · Controllato da '+esc(owner.id):runner?'':' · Modifica parametro'}" ${runner?'disabled':''}>${esc(p.id)}</button></div>${description?`<small class="parameter-description" title="${esc(description)}">${esc(description)}</small>`:''}</div><div class="param-value ${unit?'has-unit':''}"><input class="${state.pendingParams?.['numeric:'+p.id]!==undefined?'pending-param':''}" title="${computed||fixed?esc(kindLabel):'Premi Invio per applicare i parametri'}" aria-label="${esc(p.id)}${unit?' · '+unit:''}" ${computed||fixed?'readonly aria-readonly="true"':`data-param-value="${p.id}"`} type="${computed?'text':'number'}" step="any" value="${computed?value.toFixed(E.isIntegerParameter(p)?0:2):value}">${unit?`<span class="value-unit" aria-hidden="true">${unit}</span>`:''}</div>${runner?'':`<button class="icon-btn param-delete" data-param-delete="${p.id}" aria-label="Elimina parametro ${p.id} e quote associate" title="Elimina parametro e quote associate">${icon('trash')}</button>`}${computed||owner?`<div class="parameter-detail">${E.isIntegerParameter(p)?'<span class="parameter-badge">Intero</span>':''}${driven?'<span class="parameter-badge">Misurata</span>':owner?`<span class="parameter-owner">Da ${esc(owner.id)}</span>`:`<span class="parameter-formula" title="${esc(p.expr)}">= ${esc(p.expr)}</span>`}</div>`:''}</div>`;
+      return `<div class="param-row ${p.kind}" data-parameter-row="${esc(p.id)}" data-parameter-order="${esc(p.id)}"><div class="param-identity">${runner?'':orderHandle(p.id)}<div class="param-code"><span class="param-kind" data-kind="${marker}" title="${esc(kindLabel)}">${icon(markerIcon)}</span><button class="param-name" data-param-edit="${p.id}" title="${esc(p.kind==='input'?p.label||p.id:p.id)}${computed?' · = '+esc(p.expr):''}${E.isIntegerParameter(p)?' · Numero intero':''}${owner?' · Controllato da '+esc(owner.id):runner?'':' · Modifica parametro'}" ${runner?'disabled':''}>${esc(p.id)}</button></div>${description?`<small class="parameter-description" title="${esc(description)}">${esc(description)}</small>`:''}</div><div class="param-value ${unit?'has-unit':''}"><input class="${state.pendingParams?.['numeric:'+p.id]!==undefined?'pending-param':''}" title="${computed||fixed?esc(kindLabel):'Premi Invio per applicare i parametri'}" aria-label="${esc(p.id)}${unit?' · '+unit:''}" ${computed||fixed?'readonly aria-readonly="true"':`data-param-value="${p.id}"`} type="${computed?'text':'number'}" step="any" value="${computed?value.toFixed(E.isIntegerParameter(p)?0:2):value}">${unit?`<span class="value-unit" aria-hidden="true">${unit}</span>`:''}</div>${runner?'':`<button class="icon-btn param-delete" data-param-delete="${p.id}" aria-label="Elimina parametro ${p.id} e quote associate" title="Elimina parametro e quote associate">${icon('trash')}</button>`}${computed||owner?`<div class="parameter-detail">${E.isIntegerParameter(p)?'<span class="parameter-badge">Intero</span>':''}${driven?'<span class="parameter-badge">Misurata</span>':owner?`<span class="parameter-owner">Da ${esc(owner.id)}</span>`:`<span class="parameter-formula" title="${esc(p.expr)}">= ${esc(p.expr)}</span>`}</div>`:''}</div>`;
     };
     const inputs=doc.params.filter(p=>p.kind==='input'&&!owned.has(p.id)),fixed=doc.params.filter(p=>p.kind==='fixed'),computed=doc.params.filter(p=>(p.kind==='computed'||p.kind==='driven')&&!owned.has(p.id)&&(!p.hidden||showMore));
     const orderedMarkup=entries=>{
@@ -4670,8 +4697,9 @@ window.FormaUI = (()=>{
     const displayPanel=document.getElementById('dimension-display-panel');
     if(displayPanel){const visible=!!dimension&&!runner&&state.tool==='select';displayPanel.hidden=!visible;if(visible){const show=E.dimensionDisplay(doc,dimension),measured=result.dimensions.find(q=>q.id===dimension.id),preview=E.dimensionText(doc,measured);displayPanel.innerHTML='<div class="section-head"><h2>Testo della quota</h2></div><div class="dimension-display-choices" role="group" aria-label="Contenuto della quota">'+[['value','Valore'],['name','Nome'],['units','Unità di misura']].map(([key,label])=>'<label class="check-line"><input type="checkbox" data-dimension-display="'+key+'" '+(show[key]?'checked':'')+'>'+label+'</label>').join('')+'</div><output class="dimension-display-preview" aria-live="polite">'+(preview?esc(preview):'<span>Testo nascosto</span>')+'</output><div class="dimension-display-footer"><small>'+(dimension.textDisplay?'Personalizzato per questa quota':'Segue le opzioni generali')+'</small><button type="button" class="subtle-action" id="dimension-display-reset" '+(!dimension.textDisplay?'disabled':'')+'>Ripristina predefinito</button></div>';}}
     const quoteSection=document.getElementById('dimension-section');if(quoteSection)quoteSection.hidden=!dimension;
-    document.getElementById('dimension-types').innerHTML=kinds.map(([kind,label])=>'<button class="color-type '+(dimension&&E.dimensionKind(dimension)===kind?'active':'')+'" data-dimension-kind="'+kind+'" '+(!dimension||dimension.modifyDriven&&kind!=='driven'?'disabled':'')+' aria-pressed="'+!!(dimension&&E.dimensionKind(dimension)===kind)+'">'+(kind==='driven'?icon('driven'):kind==='fixed'?icon('lock'):kind==='input'?icon('pencil'):icon('function'))+'<b>'+label+'</b></button>').join('');
-    const note=document.getElementById('dimension-note');if(note)note.textContent=dimension?({input:'Modificabile: il parametro pilota la misura.',fixed:'Fissa: mantiene la misura impostata.',computed:'Calcolata: il valore è determinato da una formula.',driven:'Pilotata: misura la geometria senza aggiungere vincoli.'})[E.dimensionKind(dimension)]:'';
+    const listOwner=listedQuoteOwner(doc,dimension);
+    document.getElementById('dimension-types').innerHTML=kinds.map(([kind,label])=>'<button class="color-type '+(dimension&&E.dimensionKind(dimension)===kind?'active':'')+'" data-dimension-kind="'+kind+'" '+(!dimension||dimension.modifyDriven&&kind!=='driven'?'disabled':'')+' aria-pressed="'+!!(dimension&&E.dimensionKind(dimension)===kind)+'">'+(kind==='driven'?icon('driven'):kind==='fixed'?icon(listOwner?'listedQuote':'lock'):kind==='input'?icon('pencil'):icon('calculatedQuote'))+'<b>'+label+'</b></button>').join('');
+    const note=document.getElementById('dimension-note');if(note)note.textContent=listOwner?'Fissa: il valore dipende dalla scelta nell’elenco '+listOwner.id+'.':dimension?({input:'Modificabile: il parametro pilota la misura.',fixed:'Fissa: mantiene la misura impostata.',computed:'Calcolata: il valore è determinato da una formula.',driven:'Pilotata: misura la geometria senza aggiungere vincoli.'})[E.dimensionKind(dimension)]:'';
   }
   const hints={offset:'Seleziona gli oggetti · Imposta distanza o formula · Inverti lato nell’anteprima',mirror:'Seleziona gli oggetti e l’asse · Copie associate agli originali',pattern:'Ripetizione lineare · Seleziona oggetti e riferimenti dal pannello Proprietà · Esc annulla',select:'',line:'Linee consecutive · Invio termina la serie · Agganci agli estremi · H/V automatici facoltativi · Esc per terminare',construction:'Costruzioni consecutive · Invio termina la serie · Tratteggiata ed esclusa dal DXF · Esc per terminare',polyline:'Fai clic per aggiungere vertici · Invio per chiudere · Esc per lasciare aperta',dimension:'Clicca un segmento, due punti, due segmenti, un cerchio o un arco · Sposta il mouse per posizionare e orientare · Clic per confermare',pan:'Trascina per spostare la vista · Rotella per lo zoom'};
   function renderDiagnostics(state){
