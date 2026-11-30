@@ -600,6 +600,7 @@ dialog::backdrop{background:#080d1499}
 .canvas-area{--sketch-active-pointer:var(--sketch-pick,crosshair)}
 .canvas-area[data-tool=select]{--sketch-active-pointer:var(--sketch-select,crosshair)}
 .canvas-area[data-tool=select][data-axis-pick]{--sketch-active-pointer:var(--sketch-pick,crosshair)}
+.canvas-area .point-handle:hover .point-visual{opacity:1}
 .canvas-area[data-axis-pick] .point-hit:hover{fill:#65e1ff24;stroke:#a2edff;stroke-width:1.5}
 [data-constraint][aria-pressed=true]{background:#254b65;border-color:#77d6ff;color:#d9f5ff}
 .constraint-reference{pointer-events:none}
@@ -620,7 +621,7 @@ dialog::backdrop{background:#080d1499}
   --sketch-active-pointer:var(--sketch-cross,crosshair)
 }
 .canvas-area[data-view-mode=edit]:not([data-tool=pan]):not(.panning) > .drawing,
-.canvas-area[data-view-mode=edit]:not([data-tool=pan]):not(.panning) > .drawing :is([data-point],.segment-hit,.dimension,.dimension text,[data-text],[data-relation],[data-shared-point]){cursor:var(--sketch-active-pointer)}
+.canvas-area[data-view-mode=edit]:not([data-tool=pan]):not(.panning) > .drawing :is([data-point],.segment-hit,.dimension,.dimension text,[data-text],[data-relation],[data-shared-point],[data-segment-midpoint]){cursor:var(--sketch-active-pointer)}
 .canvas-area:is(.geometry-dragging,.dimension-dragging):not(.panning){cursor:var(--sketch-active-pointer)}
 .operation-badge .icon{width:14px;height:14px}
 .cursor-options{display:grid;grid-template-columns:minmax(0,1fr) 102px;align-items:center;gap:14px}
@@ -721,7 +722,7 @@ dialog::backdrop{background:#080d1499}
 <body>
 <div id="app">
  <header class="topbar">
-  <div class="brand"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M3 13 19 4l10 5v21l-16 5-10-6V13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3 13 10 6 16-10M13 19v16M19 4v10" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>Forma</strong><small>Schizzo 2D · 3.27.11</small></div>
+  <div class="brand"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M3 13 19 4l10 5v21l-16 5-10-6V13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3 13 10 6 16-10M13 19v16M19 4v10" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>Forma</strong><small>Schizzo 2D · 3.27.12</small></div>
   <button id="document-name" class="document-name" title="Rinomina progetto">Struttura inclinata</button>
   <div class="top-actions">
    <button class="btn editor-only" id="open-project" title="Apri progetto" aria-label="Apri progetto"><i data-icon="folder"></i><span>Apri</span></button>
@@ -2777,6 +2778,18 @@ function constraintReferenceMark(type,id,width,paint){
     paint(width+3,'class="ref-halo"')+paint(width,'class="ref-ink"')+'</g>';
 }
 const sketchHitWidth=15;
+function midpointDragNormal(doc,result,segment){
+  if(!segment||FormaEngine.collapsedSegment(segment)||FormaModify.derivedReference(doc,{type:'segment',id:segment.id}))return null;
+  const direction=FormaEngine.segmentDirection(segment),normal={x:-direction.y,y:direction.x};
+  for(const id of [segment.a,segment.b]){
+    const point=doc.points.find(p=>p.id===id),mobile=result.sketch?.mobile[id];
+    if(!point)return null;
+    for(const axis of ['x','y']){
+      if(Math.abs(normal[axis])>1e-7&&(!FormaEngine.free(point[axis])||mobile?.[axis]===false))return null;
+    }
+  }
+  return normal;
+}
 const sketchHoverStroke=dash=>`class="segment-prehighlight" color="${sketchAccent}" pointer-events="none" stroke-linecap="round"`+dash;
 window.FormaNativeDrawing=(()=>{
  const E=FormaEngine,N=FormaNative,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),TAU=2*Math.PI;
@@ -3192,6 +3205,7 @@ window.FormaCanvas = (()=>{
       const emphasis=!preview&&(sel?repeated?definitionColors.repetition:sketchAccent:status==='over'?definitionColors.over:null);
       const edge=outlineInk(color),labelStyle=emphasis?sketchTextEmphasis(emphasis):edge;
       const dimensionStroke=paint=>{
+        if(!preview)content.push(paint('transparent',Math.max(10,style.dimensionWidth), 'class="dimension-hit" pointer-events="stroke"'));
         if(emphasis)content.push(paint(emphasis,style.dimensionWidth+3,sel?(repeated?sketchOperationStroke:sketchSelectionStroke.attributes):sketchWarningStroke));
         content.push(paint(color,style.dimensionWidth,edge));
       };
@@ -3225,6 +3239,8 @@ window.FormaCanvas = (()=>{
       ['dimension','chamfer','fillet'].includes(tool)?window.FormaNativeUI?.canPickSegment:
       tool==='rules'?window.FormaRulesUI?.canPickSegment:null;
     const segments=choicePick?choiceSegments(doc,result):visibleSegments(doc,result);
+    const pickedSegments=segments.filter(s=>!s.patternId&&isSelected('segment',s.id));
+    const pickedEnds=new Set(pickedSegments.flatMap(s=>[s.a,s.b]));
     const choicePreview=choicePick&&new Set(last.selectionBox?.items.map(item=>item.id)||choicePick.ids);
     if(marks?.removed.size)for(const s of segments){
       for(const cut of marks.removed.get(s.id)||[]){
@@ -3269,23 +3285,36 @@ window.FormaCanvas = (()=>{
       tool==='dimension'?window.FormaNativeUI?.canPickCurve:
       tool==='rules'?window.FormaRulesUI?.canPickCurve:null;
     content.push(window.FormaNativeDrawing?.svg(doc,result,picks.length===1?picks[0]:{items:picks},{screen,scale:camera.scale,pickCurve,operation,definition,outlineInk,relationRefs})||'');
-    for(const p of choicePick?[]:doc.points){
-      if(!visiblePoint(p,doc))continue;
+    for(const p of preview||choicePick?[]:doc.points){
+      if(!pickedEnds.has(p.id)&&!visiblePoint(p,doc,result))continue;
       const pt=result.points[p.id],s=screen(pt),sel=isSelected('point',p.id),status=E.entityDefinition(doc,result,'point',p,definition);
-      const id=esc(p.id),arcCenter=window.FormaModify.isArcCenter(doc,p.id),color=sel?sketchAccent:definitionColors[status];
+      const id=esc(p.id),arcCenter=window.FormaModify.isArcCenter(doc,p.id),color=sel||pickedEnds.has(p.id)?sketchAccent:definitionColors[status];
       const bounds=gripSquare(s.x,s.y,gripSize),gripClass='point-grip'+(sel?' active':'');
+      const reference=relationRefs.has('point:'+p.id),shown=sel||pickedEnds.has(p.id)||reference;
+      content.push(`<g class="point-handle"><rect ${gripSquare(s.x,s.y,Math.max(20,gripSize))} fill="transparent" data-point="${id}" class="point-hit"/><g class="point-visual" opacity="${shown?1:0}" pointer-events="none">`);
       if(arcCenter){
         const arm=gripSize/2-1;
         content.push(`<g data-point="${id}" class="arc-center"><title>Centro dell’arco · ${id}</title><rect ${bounds} class="${gripClass}" fill="${definitionColors.background}" stroke="${color}"/><path d="M ${s.x-arm} ${s.y} h ${2*arm} M ${s.x} ${s.y-arm} v ${2*arm}" fill="none" stroke="${color}" stroke-width="1"/></g>`);
       }else{
         content.push(`<rect ${bounds} class="${gripClass}" fill="${color}" stroke="${sel?sketchAccentLight:definitionColors.background}" data-point="${id}"/>`);
       }
-      if(relationRefs.has('point:'+p.id)){
+      if(reference){
         const box=gripSquare(s.x,s.y,gripSize+7);
         content.push(constraintReferenceMark('point',p.id,2.5,(w,attrs)=>`<rect ${box} fill="none" stroke-width="${w}" ${attrs}/>`));
       }
-      content.push(`<rect ${gripSquare(s.x,s.y,Math.max(20,gripSize))} fill="transparent" data-point="${id}" class="point-hit"/>`);
       if(doc.view.labels||sel)content.push(text({x:pt.x+(gripSize/2+6)/camera.scale,y:pt.y+(gripSize/2+11)/camera.scale},p.id,sel?sketchAccentLight:'#a9bac8',10));
+      content.push('</g></g>');
+    }
+    if(tool==='select'&&!last.selectionBox&&!host.hasAttribute('data-axis-pick')){
+      for(const segment of pickedSegments){
+        const {p,q}=segment,at=screen({x:(p.x+q.x)/2,y:(p.y+q.y)/2});
+        const canMove=!!midpointDragNormal(doc,result,segment);
+        const ink=canMove?sketchAccentLight:'#a0acb7';
+        const span=Math.hypot(q.x-p.x,q.y-p.y)*camera.scale;
+        const size=Math.min(Math.max(6,gripSize),Math.max(4,span/2));
+        const hitSize=Math.min(Math.max(16,size),Math.max(4,span*.65));
+        content.push(`<g class="segment-midpoint" data-segment-midpoint="${esc(segment.id)}" data-movable="${canMove}"><title>${canMove?'Punto medio · Trascina perpendicolarmente':'Punto medio · Spostamento vincolato'}</title><rect ${gripSquare(at.x,at.y,hitSize)} fill="transparent"/><rect ${gripSquare(at.x,at.y,size)} fill="${definitionColors.background}" stroke="${ink}" stroke-width="1.5"/><circle cx="${at.x}" cy="${at.y}" r="1.2" fill="${ink}"/></g>`);
+      }
     }
     const occupied=[];
     if(!preview&&!choicePick&&(doc.view.relations!==false||definition.constraints.size)){
@@ -3521,7 +3550,7 @@ window.FormaCanvas = (()=>{
     if(overlay)overlay.outerHTML=referenceSVG(items);
   }
   function focusItems(items){const pts=referencePoints(items);if(!pts.length)return;const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);camera.x=(Math.min(...xs)+Math.max(...xs))/2;camera.y=(Math.min(...ys)+Math.max(...ys))/2;const span=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));if(span>1e-6)camera.scale=Math.max(.0001,Math.min(20,Math.min(width,height)*.55/span));render()}
-  function hit(ev){const el=ev.target.closest('[data-point],[data-segment],[data-dimension],[data-relation],[data-shared-point],[data-circle],[data-feature],[data-arc],[data-text]');if(!el)return null;const item=el.dataset.arc?{type:'arc',id:el.dataset.arc}:el.dataset.circle?{type:'circle',id:el.dataset.circle}:el.dataset.feature?{type:'feature',id:el.dataset.feature}:el.dataset.text?{type:'text',id:el.dataset.text}:el.dataset.relation?{type:'constraint',id:el.dataset.relation}:el.dataset.sharedPoint?{type:'point',id:el.dataset.sharedPoint,sharedPoint:true}:el.dataset.point?{type:'point',id:el.dataset.point}:el.dataset.segment?{type:'segment',id:el.dataset.segment}:{type:'dimension',id:el.dataset.dimension};const s=(item.type==='segment'?last.result.segments:item.type==='dimension'?last.result.dimensions:item.type==='circle'?last.result.circles:item.type==='arc'||item.type==='feature'?last.result.arcs:item.type==='text'?last.result.texts:[]).find(s=>s.id===item.id);return s?.patternId?{type:'pattern',id:s.patternId}:s?.featureId?{type:'feature',id:s.featureId}:item;}
+  function hit(ev){const midpoint=ev.target.closest('[data-segment-midpoint]');if(midpoint)return {type:'segment',id:midpoint.dataset.segmentMidpoint,midpoint:true};const el=ev.target.closest('[data-point],[data-segment],[data-dimension],[data-relation],[data-shared-point],[data-circle],[data-feature],[data-arc],[data-text]');if(!el)return null;const item=el.dataset.arc?{type:'arc',id:el.dataset.arc}:el.dataset.circle?{type:'circle',id:el.dataset.circle}:el.dataset.feature?{type:'feature',id:el.dataset.feature}:el.dataset.text?{type:'text',id:el.dataset.text}:el.dataset.relation?{type:'constraint',id:el.dataset.relation}:el.dataset.sharedPoint?{type:'point',id:el.dataset.sharedPoint,sharedPoint:true}:el.dataset.point?{type:'point',id:el.dataset.point}:el.dataset.segment?{type:'segment',id:el.dataset.segment}:{type:'dimension',id:el.dataset.dimension};const s=(item.type==='segment'?last.result.segments:item.type==='dimension'?last.result.dimensions:item.type==='circle'?last.result.circles:item.type==='arc'||item.type==='feature'?last.result.arcs:item.type==='text'?last.result.texts:[]).find(s=>s.id===item.id);return s?.patternId?{type:'pattern',id:s.patternId}:s?.featureId?{type:'feature',id:s.featureId}:item;}
   function setDraft(draft,hover=null){last.draft=draft;last.dimensionDraft=null;last.hover=hover;render();}
   function setInteraction(dimensionDraft=null,hover=null){last.dimensionDraft=dimensionDraft;last.hover=hover;render();}
   function setSelectionBox(box=null){last.selectionBox=box;render();}
@@ -4065,7 +4094,7 @@ window.FormaLispExport=(()=>{
     const patterns=window.FormaPatternLisp?window.FormaPatternLisp.build(P,doc,result,{pt,ref,num,str,expr:source=>expression(source,ref,P)},withDimensions):{runtime:'',draw:[],check:'(defun '+P+':check-patterns (v) T)'};
     const natives=window.FormaNativeLisp?.build(P,doc,result,{pt,ref,num,str,expr:source=>expression(source,ref,P)})||{runtime:'',draw:[],xs:[],ys:[],check:'(defun '+P+':check-native (v) T)'};
     const lines=[
-      '; Forma 3.27.11 - programma AutoLISP autonomo - '+doc.units,
+      '; Forma 3.27.12 - programma AutoLISP autonomo - '+doc.units,
       '; Progetto: '+str(doc.name),
       '; Caricare con APPLOAD; eseguire '+command+'. '+(config.inputMode==='dialog'?'Parametri in finestra DCL incorporata.':'Invio mantiene il valore proposto.'),
       '; Quote AutoCAD DIMENSION; vincoli risolti dal programma a ogni esecuzione.',
@@ -5637,7 +5666,7 @@ window.FormaApp=(()=>{
   let stored;try{stored=localStorage.getItem(storageKey);if(stored){const candidate=JSON.parse(stored);E.evaluate(candidate);state.doc=candidate;}}catch{}
   try{state.result=E.settle(state.doc);}catch{state.doc=E.template();state.result=E.settle(state.doc);}
   if(!state.doc.points.some(p=>p.id===state.selected?.id))state.selected=null;
-  let draft=null,dimensionDraft=null,gesture=null,polyFirst=null,toastTimer,draftError=false,patternsUI=null,conflictContext=null,conflictWorker=null,conflictWorkerURL=null;
+  let draft=null,dimensionDraft=null,gesture=null,textTap=null,polyFirst=null,toastTimer,draftError=false,patternsUI=null,conflictContext=null,conflictWorker=null,conflictWorkerURL=null;
   document.body.classList.toggle('runner',runner);U.hydrate();U.initModal();C.init($('canvas'));
   function persist(){try{localStorage.setItem(storageKey,JSON.stringify(state.doc));$('save-status').textContent='Salvato su questo dispositivo';}catch{$('save-status').textContent='Salvataggio browser non disponibile: usa Salva progetto';}}
   function stopConflictCheck(){if(conflictWorker)conflictWorker.terminate();if(conflictWorkerURL)URL.revokeObjectURL(conflictWorkerURL);conflictWorker=null;conflictWorkerURL=null;}
@@ -6084,6 +6113,17 @@ window.FormaApp=(()=>{
     const start=data=>({type:'drag',original:E.clone(d),start:pos,worldStart:at,moved:false,...data});
     const points=ids=>ids.map(id=>({id,...r.points[id],derived:M.isArcCenter(d,id)}));
     const canMove=id=>{const p=d.points.find(p=>p.id===id),m=r.sketch?.mobile[id];return !!p&&(M.isArcCenter(d,id)||E.free(p.x)&&E.free(p.y)&&(!m||m.x||m.y))};
+    if(hit.type==='text'&&d.texts.some(t=>t.id===hit.id))return start({textId:hit.id});
+    if(hit.midpoint){
+      const segment=r.segments.find(s=>s.id===hit.id),normal=midpointDragNormal(d,r,segment);
+      if(!normal)return null;
+      const ends=points([segment.a,segment.b]);
+      for(const end of ends){
+        const point=d.points.find(p=>p.id===end.id);
+        end.derived||=!E.free(point.x)||!E.free(point.y);
+      }
+      return start({points:ends,normal,originalResult:r});
+    }
     if(hit.type==='point'){
       if(!canMove(hit.id))return null;
       const arc=d.arcs.find(a=>a.center===hit.id&&M.editableArc(d,a)&&!M.radiusConstraint(d,a.id));
@@ -6108,8 +6148,34 @@ window.FormaApp=(()=>{
     const anchors=op?.type==='tangentArc'?op.inputPoints.filter(id=>id!==op.guards[0].end):op?[g.center]:[];
     return start({points:[],curve:{type:hit.type,id:g.id,source:g.radius,radius:shape.radius,nx:nx/length,ny:ny/length,anchors:points(anchors)}});
   }
+  function translateTextPosition(source,delta){
+    const round=n=>Number(n.toFixed(9)),shift=round(delta);
+    if(!shift)return source;
+    if(E.free(source))return String(round(Number(source)+shift));
+    const offset=source.match(/^\((.+)\) \+ \(([^()]*)\)$/s);
+    if(offset&&E.free(offset[2])){
+      const total=round(Number(offset[2])+shift);
+      return total?`(${offset[1]}) + (${total})`:offset[1];
+    }
+    return `(${source}) + (${shift})`;
+  }
   function moveGeometryDrag(action,at){
-    const next=E.clone(action.original),dx=at.x-action.worldStart.x,dy=at.y-action.worldStart.y;
+    const next=E.clone(action.original);
+    let dx=at.x-action.worldStart.x,dy=at.y-action.worldStart.y;
+    if(action.textId){
+      const text=next.texts.find(t=>t.id===action.textId);
+      const x=translateTextPosition(text.x,dx),y=translateTextPosition(text.y,dy);
+      const unchanged=text.x===x&&text.y===y;
+      text.x=x;text.y=y;
+      return {doc:next,result:E.settle(next),unchanged};
+    }
+    let distance;
+    if(action.normal){
+      const {x,y}=action.normal;
+      distance=dx*x+dy*y;
+      dx=x*distance;dy=y*distance;
+      if(Math.abs(distance)<1e-7)return {doc:next,result:action.originalResult,unchanged:true};
+    }
     const drags=action.points.map(p=>({...p,x:p.x+dx,y:p.y+dy})),curve=action.curve;
     let radiusDrag=action.keepRadius;
     if(curve){
@@ -6120,7 +6186,12 @@ window.FormaApp=(()=>{
         drags.push(...curve.anchors.map(p=>({...p,derived:true,weight:.12})));
       }
     }
-    return {doc:next,result:E.settle(next,{drags,radiusDrag})};
+    const result=E.settle(next,{drags,radiusDrag});
+    if(action.normal){
+      const tolerance=Math.max(3e-5,Math.abs(distance)*1e-5);
+      if(drags.some(p=>Math.hypot(result.points[p.id].x-p.x,result.points[p.id].y-p.y)>tolerance))return null;
+    }
+    return {doc:next,result};
   }
   function bindOrdering(container,selector,{onReorder,scrollContainer=container}={}){
     let dragged=null,target=null,after=false,keyboard=false,original=null,touchId=null,originalNodes=null;
@@ -6255,7 +6326,7 @@ window.FormaApp=(()=>{
       U.toast('DXF esportato con geometrie, testi e quote AutoCAD · '+state.doc.units+'.');
     });
     if(type==='export-svg'){
-      const s=$('canvas').querySelector('svg').cloneNode(true);s.querySelectorAll('.dimension-preview,.point-snap-feedback,.segment-snap-feedback,.selection-window,.constraint-reference').forEach(el=>el.remove());s.setAttribute('xmlns','http://www.w3.org/2000/svg');s.setAttribute('width',C.getSize().width);s.setAttribute('height',C.getSize().height);s.setAttribute('font-family','Consolas, monospace');s.insertAdjacentHTML('afterbegin','<rect width="100%" height="100%" fill="'+(state.doc.view.mode==='render'?'#202830':E.getOptions(state.doc).colors.background)+'"/>');X.download(name+'.svg','<?xml version="1.0" encoding="UTF-8"?>\n'+s.outerHTML,'image/svg+xml');U.toast('Anteprima SVG esportata.');
+      const s=$('canvas').querySelector('svg').cloneNode(true);s.querySelectorAll('.dimension-preview,.point-snap-feedback,.segment-snap-feedback,.selection-window,.constraint-reference,.segment-midpoint,.dimension-hit').forEach(el=>el.remove());s.setAttribute('xmlns','http://www.w3.org/2000/svg');s.setAttribute('width',C.getSize().width);s.setAttribute('height',C.getSize().height);s.setAttribute('font-family','Consolas, monospace');s.insertAdjacentHTML('afterbegin','<rect width="100%" height="100%" fill="'+(state.doc.view.mode==='render'?'#202830':E.getOptions(state.doc).colors.background)+'"/>');X.download(name+'.svg','<?xml version="1.0" encoding="UTF-8"?>\n'+s.outerHTML,'image/svg+xml');U.toast('Anteprima SVG esportata.');
     }
     if(type==='export-compiler'){X.compiler(state.doc);U.toast('Compilatore HTML creato: aprilo con il browser.');}
     if(type==='help')U.help();
@@ -6470,6 +6541,7 @@ window.FormaApp=(()=>{
       }
       if(['line','polyline','construction','dimension'].includes(state.tool)){gesture={type:'draw',pos:C.local(ev),hit:C.hit(ev)};return;}
       const hit=C.hit(ev),modified=ev.ctrlKey||ev.metaKey||ev.shiftKey,pos=C.local(ev);
+      if(hit?.type!=='text'||modified)textTap=null;
       if(!hit){
         const base=state.selected?.items||(state.selected?[state.selected]:[]);
         gesture={type:'box',start:pos,moved:false,base,keepOnClick:modified};
@@ -6477,7 +6549,7 @@ window.FormaApp=(()=>{
       }
       if(!modified&&!ev.target.closest('[data-relation],[data-shared-point]'))gesture=beginGeometryDrag(hit,pos);
       if(gesture)gesture.hit=hit;
-      else select(hit,true);
+      else if(!hit.midpoint)select(hit,true);
     });
     canvas.addEventListener('pointermove',ev=>{
       if($('dialog').open)return;
@@ -6505,13 +6577,15 @@ window.FormaApp=(()=>{
       if(gesture?.type==='drag'){
         if(!gesture.started){
           if(Math.hypot(pos.x-gesture.start.x,pos.y-gesture.start.y)<3)return;
-          gesture.started=true;canvas.classList.add('geometry-dragging');
+          gesture.started=true;textTap=null;canvas.classList.add('geometry-dragging');
         }
         try{
           const next=moveGeometryDrag(gesture,pt);
-          state.doc=next.doc;state.result=next.result;gesture.moved=true;
+          if(!next){gesture.blocked=true;return;}
+          state.doc=next.doc;state.result=next.result;gesture.moved=!next.unchanged;
+          gesture.blocked=false;
           C.render(state.doc,state.result,state.selected,null,state.tool);
-        }catch{}
+        }catch(error){if(gesture.normal||gesture.textId)gesture.blocked=error;}
         return;
       }
       if(state.tool==='dimension'){
@@ -6565,10 +6639,23 @@ window.FormaApp=(()=>{
         }redraw();return;
       }
       if(action.type==='drag'){
-        if(!cancel&&!action.started){select(action.hit,true);return;}
+        if(!cancel&&!action.started){
+          if(action.textId){
+            const pos=C.local(ev),time=performance.now(),id=action.textId;
+            if(textTap?.id===id&&time-textTap.time<400&&Math.hypot(pos.x-textTap.pos.x,pos.y-textTap.pos.y)<6){
+              textTap=null;window.FormaNativeUI?.editText(id);return;
+            }
+            textTap={id,time,pos};
+          }
+          if(!action.hit.midpoint)select(action.hit,true);
+          return;
+        }
         if(cancel&&action.moved){state.doc=action.original;state.result=E.evaluate(state.doc);}
         else if(action.moved){state.history.push(action.original);state.future=[];persist();}
         redraw();
+        if(!cancel&&!action.moved&&action.blocked){
+          U.toast(action.normal?'I vincoli bloccano lo spostamento perpendicolare.':action.blocked.message);
+        }
       }
       if(action.type==='draw'&&!cancel&&Math.hypot(C.local(ev).x-action.pos.x,C.local(ev).y-action.pos.y)<8)handleDraw(ev,action.hit);
     }
@@ -6843,7 +6930,12 @@ window.FormaNativeUI=(()=>{
    C.setCursorMode(C.nearestPoint(pos,true)||['point','segment','circle','arc'].includes(hit?.type)?'reference':'placement');
   }
   hover=C.snap(pos);const w=C.world(pos);$('coordinates').textContent='X '+w.x.toFixed(2)+'   Y '+w.y.toFixed(2);if(context.tool==='circle'&&context.center&&!context.radiusPicked&&!context.manual.has('value')){input('value').value=fmt(Math.hypot(hover.x-context.center.x,hover.y-context.center.y)*(get('radial')==='diameter'?2:1));try{context.lastValidRadius=N.val(get('value'),state().result)/(get('radial')==='diameter'?2:1)}catch{}}C.setInteraction(null,hover.id||hover.segment?hover:null)},true);
- canvas.addEventListener('dblclick',ev=>{if(state().doc.view.mode==='render')return;const item=C.hit(ev);if(item?.type==='text'){A.select(item);openInline(state().result.texts.find(t=>t.id===item.id).p,state().doc.texts.find(t=>t.id===item.id));ev.stopImmediatePropagation()}},true);
+ function editText(id){
+  const {doc,result}=state(),text=doc.texts.find(t=>t.id===id),evaluated=result.texts.find(t=>t.id===id);
+  if(!text||!evaluated)return;
+  A.select({type:'text',id});openInline(evaluated.p,text);
+ }
+ canvas.addEventListener('dblclick',ev=>{if(state().doc.view.mode==='render'||state().tool==='select')return;const item=C.hit(ev);if(item?.type==='text'){editText(item.id);ev.stopImmediatePropagation()}},true);
  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&context&&!$('dialog').open){closeInline();context=null;key='';A.setTool('select');return}if(ev.key==='Enter'&&interactive()&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(ev.target.tagName)){ev.preventDefault();ev.stopImmediatePropagation();commit()}},true);
  function previewSVG({screen,scale}){if(!context||context.tool==='properties')return '';const out=[],color=context.previewInvalid?E.getOptions(state().doc).colors.over:'#7db9ff',line=(a,b,dash=true)=>{const p=screen(a),q=screen(b);return `<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="${color}" stroke-width="2" ${dash?'stroke-dasharray="6 4"':''}/>`};
   try{if(context.tool==='circle'&&context.center){const p=screen(context.center);let r=context.lastValidRadius;try{const n=N.val(get('value'),state().result)/(get('radial')==='diameter'?2:1);if(n>N.EPS)r=n}catch{}out.push(`<circle cx="${p.x}" cy="${p.y}" r="3" fill="${color}" pointer-events="none"/>`);if(r!==undefined)out.push(`<circle cx="${p.x}" cy="${p.y}" r="${r*scale}" fill="none" stroke="${color}" stroke-width="1.5" stroke-dasharray="5 4"/>`)}
@@ -6857,7 +6949,7 @@ window.FormaNativeUI=(()=>{
   if(segment.patternId)return false;
   return context?.tool==='dimension'||['chamfer','fillet'].includes(context?.tool)&&!segment.featureId&&state().doc.segments.some(s=>s.id===segment.id);
  }
- refresh(state());A.redraw();return {refresh,previewSVG,canPickSegment,canPickCurve:(ref,curve)=>['arc','circle'].includes(ref.type)&&!curve.patternId,
+ refresh(state());A.redraw();return {refresh,previewSVG,editText,canPickSegment,canPickCurve:(ref,curve)=>['arc','circle'].includes(ref.type)&&!curve.patternId,
  dimensionSession:()=>context?.tool==='dimension'&&cache?{id:get('param'),mode:cache.measureType||cache.radial||context.placement?.mode||cache.mode,unit:cache.mode==='angle'?'°':unit(),value:get('value'),readOnly:!!cache.arc||context.refs.some(ref=>window.FormaModify?.derivedReference(state().doc,ref)),arcRadius:!!cache.arc,kind:get('kind'),point:hover||cache.q}:null,
  dimensionName:raw=>{if(context?.tool==='dimension'){input('param').value=raw;context.dirty=true;}},
  dimensionValue:raw=>{if(context?.tool!=='dimension'||!cache||cache.arc)return;input('value').value=raw;context.manual.add('value');context.dirty=true;if(get('kind')==='driven')input('kind').value='input';if(!E.free(raw)&&raw.trim())input('kind').value='computed';syncKind();C.render();},
