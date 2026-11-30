@@ -723,7 +723,7 @@ dialog::backdrop{background:#080d1499}
 <body>
 <div id="app">
  <header class="topbar">
-  <div class="brand"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M3 13 19 4l10 5v21l-16 5-10-6V13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3 13 10 6 16-10M13 19v16M19 4v10" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>Forma</strong><small>Schizzo 2D · 3.27.14</small></div>
+  <div class="brand"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M3 13 19 4l10 5v21l-16 5-10-6V13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3 13 10 6 16-10M13 19v16M19 4v10" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>Forma</strong><small>Schizzo 2D · 3.27.15</small></div>
   <button id="document-name" class="document-name" title="Rinomina progetto">Struttura inclinata</button>
   <div class="top-actions">
    <button class="btn editor-only" id="open-project" title="Apri progetto" aria-label="Apri progetto"><i data-icon="folder"></i><span>Apri</span></button>
@@ -4095,7 +4095,7 @@ window.FormaLispExport=(()=>{
     const patterns=window.FormaPatternLisp?window.FormaPatternLisp.build(P,doc,result,{pt,ref,num,str,expr:source=>expression(source,ref,P)},withDimensions):{runtime:'',draw:[],check:'(defun '+P+':check-patterns (v) T)'};
     const natives=window.FormaNativeLisp?.build(P,doc,result,{pt,ref,num,str,expr:source=>expression(source,ref,P)})||{runtime:'',draw:[],xs:[],ys:[],check:'(defun '+P+':check-native (v) T)'};
     const lines=[
-      '; Forma 3.27.14 - programma AutoLISP autonomo - '+doc.units,
+      '; Forma 3.27.15 - programma AutoLISP autonomo - '+doc.units,
       '; Progetto: '+str(doc.name),
       '; Caricare con APPLOAD; eseguire '+command+'. '+(config.inputMode==='dialog'?'Parametri in finestra DCL incorporata.':'Invio mantiene il valore proposto.'),
       '; Quote AutoCAD DIMENSION; vincoli risolti dal programma a ogni esecuzione.',
@@ -7367,7 +7367,7 @@ window.FormaExcelExport = (() => {
   const E = window.FormaEngine;
   const X = window.FormaExport;
   const template = {"[Content_Types].xml":"<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"vml\" ContentType=\"application/vnd.openxmlformats-officedocument.vmlDrawing\"/><Default Extension=\"bin\" ContentType=\"application/vnd.ms-office.vbaProject\"/><Override PartName=\"/docProps/app.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.extended-properties+xml\"/><Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/><Override PartName=\"/xl/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml\"/><Override PartName=\"/xl/theme/theme1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.theme+xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.ms-excel.sheet.macroEnabled.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/></Types>","_rels/.rels":"<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"xl/workbook.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties\" Target=\"docProps/core.xml\"/><Relationship Id=\"rId3\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties\" Target=\"docProps/app.xml\"/></Relationships>","xl/_rels/workbook.xml.rels":"<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme\" Target=\"theme/theme1.xml\"/><Relationship Id=\"rId3\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/><Relationship Id=\"rId4\" Type=\"http://schemas.microsoft.com/office/2006/relationships/vbaProject\" Target=\"vbaProject.bin\"/></Relationships>","xl/worksheets/sheet1.xml":"<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetPr codeName=\"Sheet1\"><pageSetUpPr fitToPage=\"1\"/></sheetPr><dimension ref=\"A1:H8\"/><sheetViews><sheetView showGridLines=\"0\" tabSelected=\"1\" workbookViewId=\"0\"><pane ySplit=\"8\" topLeftCell=\"A9\" activePane=\"bottomLeft\" state=\"frozen\"/><selection pane=\"bottomLeft\"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight=\"15\"/><cols><col min=\"1\" max=\"1\" width=\"26.7109375\" customWidth=\"1\"/><col min=\"2\" max=\"2\" width=\"34.7109375\" customWidth=\"1\"/><col min=\"3\" max=\"3\" width=\"14.7109375\" customWidth=\"1\"/><col min=\"4\" max=\"4\" width=\"46.7109375\" customWidth=\"1\"/><col min=\"5\" max=\"5\" width=\"3.7109375\" customWidth=\"1\"/><col min=\"6\" max=\"6\" width=\"0\" hidden=\"1\" customWidth=\"1\"/><col min=\"7\" max=\"7\" width=\"3.7109375\" customWidth=\"1\"/><col min=\"8\" max=\"16384\" width=\"0\" hidden=\"1\" customWidth=\"1\"/></cols><sheetData><row r=\"1\" spans=\"8:8\"><c r=\"H1\" s=\"1\"><v>1</v></c></row><row r=\"2\" spans=\"8:8\"><c r=\"H2\" s=\"2\"><v>2</v></c></row><row r=\"3\" spans=\"8:8\"><c r=\"H3\" s=\"3\"><v>3</v></c></row><row r=\"4\" spans=\"8:8\"><c r=\"H4\" s=\"4\"><v>4</v></c></row><row r=\"5\" spans=\"8:8\"><c r=\"H5\" s=\"5\"><v>5</v></c></row><row r=\"6\" spans=\"8:8\"><c r=\"H6\" s=\"6\"><v>6</v></c></row><row r=\"7\" spans=\"8:8\"><c r=\"H7\" s=\"7\"><v>7</v></c></row><row r=\"8\" spans=\"8:8\"><c r=\"H8\" s=\"8\"><v>8</v></c></row></sheetData><sheetProtection sheet=\"1\" objects=\"1\" scenarios=\"1\"/><mergeCells count=\"4\"><mergeCell ref=\"A1:D1\"/><mergeCell ref=\"A2:D2\"/><mergeCell ref=\"A6:D6\"/><mergeCell ref=\"A7:D7\"/></mergeCells><pageMargins left=\"0.7\" right=\"0.7\" top=\"0.75\" bottom=\"0.75\" header=\"0.3\" footer=\"0.3\"/><pageSetup fitToHeight=\"0\" orientation=\"landscape\"/><legacyDrawing r:id=\"rId1\"/></worksheet>","xl/workbook.xml":"<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><fileVersion appName=\"xl\" lastEdited=\"4\" lowestEdited=\"4\" rupBuild=\"4505\" codeName=\"{28389E77-7640-9E18-AD5C-E98E2F4A8B83}\"/><workbookPr codeName=\"ThisWorkbook\" defaultThemeVersion=\"124226\"/><bookViews><workbookView xWindow=\"240\" yWindow=\"15\" windowWidth=\"16095\" windowHeight=\"9660\"/></bookViews><sheets><sheet name=\"Parametri\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr calcId=\"124519\" fullCalcOnLoad=\"1\"/></workbook>","xl/drawings/vmlDrawing1.vml":"<xml xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:x=\"urn:schemas-microsoft-com:office:excel\"><o:shapelayout v:ext=\"edit\"><o:idmap v:ext=\"edit\" data=\"1\"/></o:shapelayout><v:shapetype id=\"_x0000_t201\" coordsize=\"21600,21600\" o:spt=\"201\" path=\"m,l,21600r21600,l21600,xe\"><v:stroke joinstyle=\"miter\"/><v:path shadowok=\"f\" o:extrusionok=\"f\" strokeok=\"f\" fillok=\"f\" o:connecttype=\"rect\"/><o:lock v:ext=\"edit\" shapetype=\"t\"/></v:shapetype><v:shape id=\"_x0000_s1025\" type=\"#_x0000_t201\" alt=\"Crea un disegno DXF\" style=\"position:absolute;margin-left:322.5pt;margin-top:45pt;width:156pt;height:25.5pt;z-index:1;mso-wrap-style:tight\" o:button=\"t\" fillcolor=\"buttonFace [67]\" strokecolor=\"windowText [64]\" o:insetmode=\"auto\"><v:fill color2=\"buttonFace [67]\" o:detectmouseclick=\"t\"/><o:lock v:ext=\"edit\" rotation=\"t\"/><v:textbox style=\"mso-direction-alt:auto\" o:singleclick=\"f\"><div style=\"text-align:center\"><font face=\"Calibri\" size=\"220\" color=\"#000000\">Crea DXF</font></div></v:textbox><x:ClientData ObjectType=\"Button\"><x:Anchor>2, 0, 3, 0, 3, 105, 4, 14</x:Anchor><x:PrintObject>False</x:PrintObject><x:AutoFill>False</x:AutoFill><x:FmlaMacro>[0]!CreaDXF</x:FmlaMacro><x:TextHAlign>Center</x:TextHAlign><x:TextVAlign>Center</x:TextVAlign></x:ClientData></v:shape></xml>","xl/styles.xml":"<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><numFmts count=\"2\"><numFmt numFmtId=\"164\" formatCode=\"0.###############\"/><numFmt numFmtId=\"165\" formatCode=\"@\"/></numFmts><fonts count=\"6\"><font><sz val=\"11\"/><color theme=\"1\"/><name val=\"Calibri\"/><family val=\"2\"/><scheme val=\"minor\"/></font><font><b/><sz val=\"19\"/><color rgb=\"FF153350\"/><name val=\"Calibri\"/><family val=\"2\"/><scheme val=\"minor\"/></font><font><sz val=\"11\"/><color rgb=\"FF46586B\"/><name val=\"Calibri\"/><family val=\"2\"/><scheme val=\"minor\"/></font><font><sz val=\"11\"/><color rgb=\"FF123D60\"/><name val=\"Calibri\"/><family val=\"2\"/><scheme val=\"minor\"/></font><font><b/><sz val=\"11\"/><color rgb=\"FFFFFFFF\"/><name val=\"Calibri\"/><family val=\"2\"/><scheme val=\"minor\"/></font><font><b/><sz val=\"11\"/><color rgb=\"FF153350\"/><name val=\"Calibri\"/><family val=\"2\"/><scheme val=\"minor\"/></font></fonts><fills count=\"5\"><fill><patternFill patternType=\"none\"/></fill><fill><patternFill patternType=\"gray125\"/></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FFD8EFFF\"/><bgColor indexed=\"64\"/></patternFill></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FFFFFFFF\"/><bgColor indexed=\"64\"/></patternFill></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FF264967\"/><bgColor indexed=\"64\"/></patternFill></fill></fills><borders count=\"3\"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style=\"thin\"><color rgb=\"FFA7CBE4\"/></left><right style=\"thin\"><color rgb=\"FFA7CBE4\"/></right><top style=\"thin\"><color rgb=\"FFA7CBE4\"/></top><bottom style=\"thin\"><color rgb=\"FFA7CBE4\"/></bottom><diagonal/></border><border><left style=\"thin\"><color rgb=\"FFDFE5EB\"/></left><right style=\"thin\"><color rgb=\"FFDFE5EB\"/></right><top style=\"thin\"><color rgb=\"FFDFE5EB\"/></top><bottom style=\"thin\"><color rgb=\"FFDFE5EB\"/></bottom><diagonal/></border></borders><cellStyleXfs count=\"1\"><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\"/></cellStyleXfs><cellXfs count=\"9\"><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\"/><xf numFmtId=\"0\" fontId=\"1\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment vertical=\"center\"/></xf><xf numFmtId=\"0\" fontId=\"2\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment vertical=\"center\"/></xf><xf numFmtId=\"164\" fontId=\"3\" fillId=\"2\" borderId=\"1\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\" applyProtection=\"1\"><alignment vertical=\"center\"/><protection locked=\"0\"/></xf><xf numFmtId=\"164\" fontId=\"0\" fillId=\"3\" borderId=\"2\" xfId=\"0\" applyNumberFormat=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment vertical=\"center\"/></xf><xf numFmtId=\"0\" fontId=\"4\" fillId=\"4\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment vertical=\"center\"/></xf><xf numFmtId=\"0\" fontId=\"5\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment vertical=\"center\"/></xf><xf numFmtId=\"165\" fontId=\"2\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyAlignment=\"1\"><alignment vertical=\"center\" wrapText=\"1\"/></xf><xf numFmtId=\"165\" fontId=\"3\" fillId=\"2\" borderId=\"1\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\" applyProtection=\"1\"><alignment vertical=\"center\"/><protection locked=\"0\"/></xf></cellXfs><cellStyles count=\"1\"><cellStyle name=\"Normal\" xfId=\"0\" builtinId=\"0\"/></cellStyles><dxfs count=\"0\"/><tableStyles count=\"0\" defaultTableStyle=\"TableStyleMedium9\" defaultPivotStyle=\"PivotStyleLight16\"/></styleSheet>","xl/theme/theme1.xml":"<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<a:theme xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" name=\"Office Theme\"><a:themeElements><a:clrScheme name=\"Office\"><a:dk1><a:sysClr val=\"windowText\" lastClr=\"000000\"/></a:dk1><a:lt1><a:sysClr val=\"window\" lastClr=\"FFFFFF\"/></a:lt1><a:dk2><a:srgbClr val=\"1F497D\"/></a:dk2><a:lt2><a:srgbClr val=\"EEECE1\"/></a:lt2><a:accent1><a:srgbClr val=\"4F81BD\"/></a:accent1><a:accent2><a:srgbClr val=\"C0504D\"/></a:accent2><a:accent3><a:srgbClr val=\"9BBB59\"/></a:accent3><a:accent4><a:srgbClr val=\"8064A2\"/></a:accent4><a:accent5><a:srgbClr val=\"4BACC6\"/></a:accent5><a:accent6><a:srgbClr val=\"F79646\"/></a:accent6><a:hlink><a:srgbClr val=\"0000FF\"/></a:hlink><a:folHlink><a:srgbClr val=\"800080\"/></a:folHlink></a:clrScheme><a:fontScheme name=\"Office\"><a:majorFont><a:latin typeface=\"Cambria\"/><a:ea typeface=\"\"/><a:cs typeface=\"\"/><a:font script=\"Jpan\" typeface=\"ＭＳ Ｐゴシック\"/><a:font script=\"Hang\" typeface=\"맑은 고딕\"/><a:font script=\"Hans\" typeface=\"宋体\"/><a:font script=\"Hant\" typeface=\"新細明體\"/><a:font script=\"Arab\" typeface=\"Times New Roman\"/><a:font script=\"Hebr\" typeface=\"Times New Roman\"/><a:font script=\"Thai\" typeface=\"Tahoma\"/><a:font script=\"Ethi\" typeface=\"Nyala\"/><a:font script=\"Beng\" typeface=\"Vrinda\"/><a:font script=\"Gujr\" typeface=\"Shruti\"/><a:font script=\"Khmr\" typeface=\"MoolBoran\"/><a:font script=\"Knda\" typeface=\"Tunga\"/><a:font script=\"Guru\" typeface=\"Raavi\"/><a:font script=\"Cans\" typeface=\"Euphemia\"/><a:font script=\"Cher\" typeface=\"Plantagenet Cherokee\"/><a:font script=\"Yiii\" typeface=\"Microsoft Yi Baiti\"/><a:font script=\"Tibt\" typeface=\"Microsoft Himalaya\"/><a:font script=\"Thaa\" typeface=\"MV Boli\"/><a:font script=\"Deva\" typeface=\"Mangal\"/><a:font script=\"Telu\" typeface=\"Gautami\"/><a:font script=\"Taml\" typeface=\"Latha\"/><a:font script=\"Syrc\" typeface=\"Estrangelo Edessa\"/><a:font script=\"Orya\" typeface=\"Kalinga\"/><a:font script=\"Mlym\" typeface=\"Kartika\"/><a:font script=\"Laoo\" typeface=\"DokChampa\"/><a:font script=\"Sinh\" typeface=\"Iskoola Pota\"/><a:font script=\"Mong\" typeface=\"Mongolian Baiti\"/><a:font script=\"Viet\" typeface=\"Times New Roman\"/><a:font script=\"Uigh\" typeface=\"Microsoft Uighur\"/></a:majorFont><a:minorFont><a:latin typeface=\"Calibri\"/><a:ea typeface=\"\"/><a:cs typeface=\"\"/><a:font script=\"Jpan\" typeface=\"ＭＳ Ｐゴシック\"/><a:font script=\"Hang\" typeface=\"맑은 고딕\"/><a:font script=\"Hans\" typeface=\"宋体\"/><a:font script=\"Hant\" typeface=\"新細明體\"/><a:font script=\"Arab\" typeface=\"Arial\"/><a:font script=\"Hebr\" typeface=\"Arial\"/><a:font script=\"Thai\" typeface=\"Tahoma\"/><a:font script=\"Ethi\" typeface=\"Nyala\"/><a:font script=\"Beng\" typeface=\"Vrinda\"/><a:font script=\"Gujr\" typeface=\"Shruti\"/><a:font script=\"Khmr\" typeface=\"DaunPenh\"/><a:font script=\"Knda\" typeface=\"Tunga\"/><a:font script=\"Guru\" typeface=\"Raavi\"/><a:font script=\"Cans\" typeface=\"Euphemia\"/><a:font script=\"Cher\" typeface=\"Plantagenet Cherokee\"/><a:font script=\"Yiii\" typeface=\"Microsoft Yi Baiti\"/><a:font script=\"Tibt\" typeface=\"Microsoft Himalaya\"/><a:font script=\"Thaa\" typeface=\"MV Boli\"/><a:font script=\"Deva\" typeface=\"Mangal\"/><a:font script=\"Telu\" typeface=\"Gautami\"/><a:font script=\"Taml\" typeface=\"Latha\"/><a:font script=\"Syrc\" typeface=\"Estrangelo Edessa\"/><a:font script=\"Orya\" typeface=\"Kalinga\"/><a:font script=\"Mlym\" typeface=\"Kartika\"/><a:font script=\"Laoo\" typeface=\"DokChampa\"/><a:font script=\"Sinh\" typeface=\"Iskoola Pota\"/><a:font script=\"Mong\" typeface=\"Mongolian Baiti\"/><a:font script=\"Viet\" typeface=\"Arial\"/><a:font script=\"Uigh\" typeface=\"Microsoft Uighur\"/></a:minorFont></a:fontScheme><a:fmtScheme name=\"Office\"><a:fillStyleLst><a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill><a:gradFill rotWithShape=\"1\"><a:gsLst><a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:tint val=\"50000\"/><a:satMod val=\"300000\"/></a:schemeClr></a:gs><a:gs pos=\"35000\"><a:schemeClr val=\"phClr\"><a:tint val=\"37000\"/><a:satMod val=\"300000\"/></a:schemeClr></a:gs><a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:tint val=\"15000\"/><a:satMod val=\"350000\"/></a:schemeClr></a:gs></a:gsLst><a:lin ang=\"16200000\" scaled=\"1\"/></a:gradFill><a:gradFill rotWithShape=\"1\"><a:gsLst><a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:shade val=\"51000\"/><a:satMod val=\"130000\"/></a:schemeClr></a:gs><a:gs pos=\"80000\"><a:schemeClr val=\"phClr\"><a:shade val=\"93000\"/><a:satMod val=\"130000\"/></a:schemeClr></a:gs><a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:shade val=\"94000\"/><a:satMod val=\"135000\"/></a:schemeClr></a:gs></a:gsLst><a:lin ang=\"16200000\" scaled=\"0\"/></a:gradFill></a:fillStyleLst><a:lnStyleLst><a:ln w=\"9525\" cap=\"flat\" cmpd=\"sng\" algn=\"ctr\"><a:solidFill><a:schemeClr val=\"phClr\"><a:shade val=\"95000\"/><a:satMod val=\"105000\"/></a:schemeClr></a:solidFill><a:prstDash val=\"solid\"/></a:ln><a:ln w=\"25400\" cap=\"flat\" cmpd=\"sng\" algn=\"ctr\"><a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill><a:prstDash val=\"solid\"/></a:ln><a:ln w=\"38100\" cap=\"flat\" cmpd=\"sng\" algn=\"ctr\"><a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill><a:prstDash val=\"solid\"/></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst><a:outerShdw blurRad=\"40000\" dist=\"20000\" dir=\"5400000\" rotWithShape=\"0\"><a:srgbClr val=\"000000\"><a:alpha val=\"38000\"/></a:srgbClr></a:outerShdw></a:effectLst></a:effectStyle><a:effectStyle><a:effectLst><a:outerShdw blurRad=\"40000\" dist=\"23000\" dir=\"5400000\" rotWithShape=\"0\"><a:srgbClr val=\"000000\"><a:alpha val=\"35000\"/></a:srgbClr></a:outerShdw></a:effectLst></a:effectStyle><a:effectStyle><a:effectLst><a:outerShdw blurRad=\"40000\" dist=\"23000\" dir=\"5400000\" rotWithShape=\"0\"><a:srgbClr val=\"000000\"><a:alpha val=\"35000\"/></a:srgbClr></a:outerShdw></a:effectLst><a:scene3d><a:camera prst=\"orthographicFront\"><a:rot lat=\"0\" lon=\"0\" rev=\"0\"/></a:camera><a:lightRig rig=\"threePt\" dir=\"t\"><a:rot lat=\"0\" lon=\"0\" rev=\"1200000\"/></a:lightRig></a:scene3d><a:sp3d><a:bevelT w=\"63500\" h=\"25400\"/></a:sp3d></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill><a:gradFill rotWithShape=\"1\"><a:gsLst><a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:tint val=\"40000\"/><a:satMod val=\"350000\"/></a:schemeClr></a:gs><a:gs pos=\"40000\"><a:schemeClr val=\"phClr\"><a:tint val=\"45000\"/><a:shade val=\"99000\"/><a:satMod val=\"350000\"/></a:schemeClr></a:gs><a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:shade val=\"20000\"/><a:satMod val=\"255000\"/></a:schemeClr></a:gs></a:gsLst><a:path path=\"circle\"><a:fillToRect l=\"50000\" t=\"-80000\" r=\"50000\" b=\"180000\"/></a:path></a:gradFill><a:gradFill rotWithShape=\"1\"><a:gsLst><a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:tint val=\"80000\"/><a:satMod val=\"300000\"/></a:schemeClr></a:gs><a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:shade val=\"30000\"/><a:satMod val=\"200000\"/></a:schemeClr></a:gs></a:gsLst><a:path path=\"circle\"><a:fillToRect l=\"50000\" t=\"50000\" r=\"50000\" b=\"50000\"/></a:path></a:gradFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements><a:objectDefaults/><a:extraClrSchemeLst/></a:theme>","xl/worksheets/_rels/sheet1.xml.rels":"<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/vmlDrawing\" Target=\"../drawings/vmlDrawing1.vml\"/></Relationships>","docProps/core.xml":"<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:dcmitype=\"http://purl.org/dc/dcmitype/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><dc:creator></dc:creator><cp:lastModifiedBy></cp:lastModifiedBy><dcterms:created xsi:type=\"dcterms:W3CDTF\">2026-11-26T14:08:09Z</dcterms:created><dcterms:modified xsi:type=\"dcterms:W3CDTF\">2026-11-26T14:08:09Z</dcterms:modified></cp:coreProperties>","docProps/app.xml":"<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<Properties xmlns=\"http://schemas.openxmlformats.org/officeDocument/2006/extended-properties\" xmlns:vt=\"http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes\"><Application>Microsoft Excel</Application><DocSecurity>0</DocSecurity><ScaleCrop>false</ScaleCrop><HeadingPairs><vt:vector size=\"2\" baseType=\"variant\"><vt:variant><vt:lpstr>Worksheets</vt:lpstr></vt:variant><vt:variant><vt:i4>1</vt:i4></vt:variant></vt:vector></HeadingPairs><TitlesOfParts><vt:vector size=\"1\" baseType=\"lpstr\"><vt:lpstr>Parametri</vt:lpstr></vt:vector></TitlesOfParts><Company></Company><LinksUpToDate>false</LinksUpToDate><SharedDoc>false</SharedDoc><HyperlinksChanged>false</HyperlinksChanged><AppVersion>12.0000</AppVersion></Properties>"};
-  const VBA_PROJECT = "0M8R4KGxGuEAAAAAAAAAAAAAAAAAAAAAPgADAP7/CQAGAAAAAAAAAAAAAAABAAAALgAAAAAAAAAAEAAAMgAAAAEAAAD+////AAAAADMAAAD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8BNbIAQXR0cmlidXQAZSBWQl9OYW0AZSA9ICJUaGkAc1dvcmtib28QayINCgqMQmFzAQKMMHswMDAyMFA4MTktABAwAwhDBwAUAhIBJDAwNDZ9gQ18R2xvYmFsAdAQU3BhYwGSRmFsBHNlDGRDcmVhdAhhYmwVH1ByZWSQZWNsYQAGSWQAsQhUcnUNQkV4cG8Ec2UUHFRlbXBsAGF0ZURlcml2AwISkkJ1c3RvbWkGegREAzJPcHRpbwRuIAAvbGljaXQYCgpQACEAJSBTdQRiIAWaX1NoZWUAdENoYW5nZSgAQnlWYWwgU2gAIEFzIE9iamUQY3QsIIMJVGFyKGdldIELUoEUKQoCIAAARGltIHVsAHRpbWFSaWdhIQEOTG9uZwINSWYFACMugtI8PiAiUAxhcgDYgN8iIFRocmWBSWl0AUOCFQghPQAgOCArIENMbiBnKFNoLgI1KCIgSDMiKS4ATHVljjLDHQAXyAw8IDkQFVHACEFwcAA+YQFBLkBJbnRlcnMANCgNQzIsgSfEF0I5OkIIIiAmiDIpKSBJAHMgTm90aGluAmcQF0FnZ2lvciBuYVF1b4CjU2gwCkVuZIIzk1hPcAhlbiiHTGZvZ2xsaW+BSwFhc8FfwkFTWwBYxAY9AB0Hti7GCXMOKIhSQxRDDC5DYWx8Y3UBioISQD/EBcVQNwXGUCAAZDEgT3IggkxAJUNTdHIojAqCNodbKSA+IDACQD+CFQF9yz6DDgIHwUBJZgGGQgAAAAAAAAABFgMAAPAAAADSAgAA1AAAAAACAAD/////2QIAAC0DAAAAAAAAAQAAAJ9wZ2EAAP//IwEAAIgAAAC2AP//AQEAAAAA/////wAAAAD///////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAwAAAAUAAAAHAAAA//////////8BAQgAAAD/////eAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//AAAAAE1FAAD///////8AAAAA//8AAAAA//8BAQAAAADfAP//AAAAABgA//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8oAAAAAgBTTP////8AAAEAUxD/////AAABAFOU/////wAAAAACPP////8AAP//AQEAAAAAAQBOADAAewAwADAAMAAyADAAOAAyADAALQAwADAAMAAwAC0AMAAwADAAMAAtAEMAMAAwADAALQAwADAAMAAwADAAMAAwADAAMAAwADQANgB9AAAAAAAAAP////8BAUAAAAACgP7//////yAAAAD/////MAAAAAIB//8AAAAAAAAAAP//////////AAAAAAAAAAAdAAAAJQAAAP////9AAAAAAAD//wAAAQAAAAAAAAAAAP///////////////wAAAAD//////////////////////////wAAAAD//////////////////////////wAAAAAAAAAA//8AAP///////wAAAAD///////////////////////////////8AAP///////wAAAAAAAN8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+ygEAAAD/////AQEIAAAA/////3gAAAD/////AAABqLAAQXR0cmlidXQAZSBWQl9OYW0AZSA9ICJTaGVAZXQxIg0KCuhCBGFzAnQwezAwMMAyMDgyMC0AIAQIDkMAFAIcASQwMDQ2An0NfEdsb2JhbCEBxFNwYWMBkkZhCGxzZQxkQ3JlYRB0YWJsFR9QcmUgZGVjbGEABklkEQCrVHJ1DUJFeHAIb3NlFBxUZW1wAGxhdGVEZXJpBnYCJJJCdXN0b20MaXoERAMyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzGG1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEvsoABAAQAAAADADCqSgKQBgBIAgJICQDAIhQGSAMAAgBk5AQIBAAKABxWQkFQgHJvamVjdAUAGhgAAEACCgF2AAA9rQIWBwJyARQIBhIJAhKAJacxbAUADAJKEjwCChYAATlzdGQQb2xlPgIZcwB0AABkAG8AbABlUAANAGgAJV4AAyoAXEd7MDAwMjCwNDMwLQAIBARDAAoDAg4BEjAwNDZ9IwAyLjAjMCNDOgBcV2luZG93cwBcU3lzdGVtMwQyXANlMi50bGIAI09MRSBBdXSAb21hdGlvbgAwgwABg0VPZmZpY4RFiE8AZoAAaQBjgkUanoARlIABgUUyREYAOEQwNEMtNUIARkEtMTAxQi2QQkRFNYBFQUGAQxo0gAUyiEWAmGdyYQBtIEZpbGVzXEBDb21tb24EBk0AaWNyb3NvZnQAIFNoYXJlZFwAT0ZGSUNFMTYAXE1TTy5ETEwGI4cQg00gMTYuMAggT2KBwSBMaWKwcmFyeQBLAAEPgtSIAwATggOfcBmCqABUaGlzV29ya4Bib29rRwAYgBOCVICraQBzAFfAWaByAGsAYsABb8ABKhrOCzLaCxzAEgAAqkhCATHGeh5GAizCIag0JiJCCCtCARlCfIBTaGVldDFHwhsKU0AjZUBYdAAxANoaSAcyTgfPGzOAr80bFGdhyxsHwB1Nb2RodWxlABwOAQOAO2ScAHWCmIEcCAgyAA8IkWM5ImUhgBYAAEM5BhDCAgEBAAAAAAAAAAAAAAAAAFRoaXNXb3JrYm9vawBUAGgAaQBzAFcAbwByAGsAYgBvAG8AawAAAFNoZWV0MQBTAGgAZQBlAHQAMQAAAE1vZHVsZTEATQBvAGQAdQBsAGUAMQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASUQ9IntFNzNCMjQzRS0wOUE1LTRDQjAtQjI2MS1BMzczNTdCNDYxRDN9Ig0KRG9jdW1lbnQ9VGhpc1dvcmtib29rLyZIMDAwMDAwMDANCkRvY3VtZW50PVNoZWV0MS8mSDAwMDAwMDAwDQpNb2R1bGU9TW9kdWxlMQ0KTmFtZT0iVkJBUHJvamVjdCINCkhlbHBDb250ZXh0SUQ9IjAiDQpWZXJzaW9uQ29tcGF0aWJsZTMyPSIzOTMyMjIwMDAiDQpDTUc9IkRGREQ2MzQ2OURGQTc4RkU3OEZFNzhGRTc4RkUiDQpEUEI9IkJFQkMwMkE3M0U1OTFDNUExQzVBMUMiDQpHQz0iOUQ5RjIxODRERjYyRTA2MkUwOUQiDQoNCltIb3N0IEV4dGVuZGVyIEluZm9dDQomSDAwMDAwMDAxPXszODMyRDY0MC1DRjkwLTExQ0YtOEU0My0wMEEwQzkxMTAwNUF9O1ZCRTsmSDAwMDAwMDAwDQoNCltXb3Jrc3BhY2VdDQpUaGlzV29ya2Jvb2s9MzgsIDM4LCA0MTM0LCAxMDkwLCANClNoZWV0MT03NiwgNzYsIDQxNzIsIDExMjgsIA0KTW9kdWxlMT0xMTQsIDExNCwgNDIxMCwgMTE2NiwgWg0KAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXi2AEF0dHJpYnV0AGUgVkJfTmFtAGUgPSAiTW9kAHVsZTEiDQpPAHB0aW9uIEV4AHBsaWNpdAoKIFByaXZhALRUeQBwZSBJbnN0ciR1YwFECiAAAG9wCGVyYQJgQXMgTEhvbmcCKmEgCRpiBQoaYwoabnVtYmUCcgESRG91YmxlYApFbmQgAWkMd1OQaGFwZQJba2kAIY0AXlMAxQRubGF5A0MxChNiZWwBVwgTbW/kZGUMEngxAQiEPQFoMnkNCHgyjRANCHgzA40QDQhvZmZzZXQxjBJyb3SGnAhAc2kuegJSBAmPh26AYnMoBimBJojGLCBtZW0GbwMLAx0sIHNlZQ5ugwiBzIAHdGFtcAeBG4EDxnVpbml0aQRhbIsOdlJvb3QjRBlDUCwgctAEaW4ccHXFCUQsxYtwb2nAbnRDb3VuAj5DIAByZXNpZHVhbA2MBXbKA0YmZHJhdwGDJVZhcmlhbnQcLCCCesQlBgVjYWTgVGVtcGxBqUeGxSF+c4GOhTLBAgBCgQHMIHQAZXh0SGVpZ2iRyGksIHUAR3NDy42FBRZuQQxhbmRswmsBylRwYXR0ZXJuIEluZGV4DlxDbwEA0SBNZWFzdXIgZU9ubHlBCEluiHRlZ0CxPSAwxj8BAwpWaWV3QXNwDGVjCCaA7DEuMzQLRgrC5kSAS2luZ0KEb3gCymhhc1CBYAFBF0Jvb2xlYW7hwgVtaW5YYQLENYFeJUACWU0CYXiuBGF4l6kEJlPlIWJgPWRz4ggjJxFGFEZ1bsKGIFAAYXJ0KEJ5UmXAZiBmaWVsIwZmOQBCeVZhbCBpZE/GJgJdgishFUlmYgM8UD0gVULBDShDCClgIFRoZW5CC0AjQyhMbmcEAyggCSkpB6KKBRAni1N1YiBMyG9hZICfZWxAEiEPCHNoZSN1V29yawWCASmiJkRpbSBwsGllY2UCHEdPb+A2TG50ggLmZG93iwRoeGVhZAOU5gYuH4YMacMBKOEdLCBwb+IIgwE+Y8AdIkDBAaIFxBE9IAHCFC5SYW5nZSgAIkYxOkYiICYGIIIgKgNINCIpLmFgHHVlMikFAQIJRhBvciBpQUogVG9j5SqDCywgMcMfYS9juWUdPSBGAeAMwB4oowUsKGnhBQMGToBjIGlFwgty4SE9IFMAynQCKCUHLCB2Ykxmj2MF5CNFBOEFKDApIQTYVGFiQwSIiT1DG4MG7+AEAwTDI2sDMSA/AReHeJ/gA8EVZAfAIAIUUmWhO33loDChIOcNwwvgTkgQPn4ggAQATqIHIQzEOSoYMQ8rGMEEBS1MDCAtIDFnRgnhBEURaSmgMiA2KEBVQ2FzZSRmWinPBBthBQgtIXJJZiIJ47f3oAejLkIqMgsSRFeWNCMDuCkgK8QI414rBDMrBG/rXKFLEQmwEkyAZzIHM+gpKSDVEiDtAiQ8gwb3hwfjGGNuMcEYsh2QBxJu3RoBcxFuGAGyD3NibtUIH8otkgRCAoEKXxtzKGmP8A9cDqEC0whpKS4Hj/+0JkMEdijBAgAQ/wKAFIAK50kjegWEkD0g7x5gLEMo8QEDRWxzc5DBADEAlga+YRAGslUTCao7igJijQLWMucFigJjjQIzeAhQmB+0JhgoEUvRQUF/KyA0/5IWMheQBAJJQiFQAgQsox7/RH1SMdMCADGjBhoztgEWHO+UA3IymC5hCCsgTaAsCyv/rgqTAoMFhS/TAOQdDwuAYPOCie8KICDvCro9cgPPCv5zMCdxJxxDyArIiXUtSY88PSBlCpAExgxjb1N1ZmIXb0Z4RXYQn752LNogc3lYy6BDAVZJAVJ5mxiEAVRhon9ivCwgQr+BAwIsIGFuc3cDcP0VAW93qCEnEDMhf7ANg3zgRXhpdCAGexQCwj7/8XzAJDM+QX+2ICENkAFCQp9RAocBzgSIUoAIPSA0NIxkePg94gNTZWxxlzHRVyBvcBYF8gAxOi91DQoEgzyrAjKoAlgo7dgGYQc1MgUziAKktd8Ca+EQ0gI02AJWbwVxAiD/YwWZArmpawq+RSFFkiJJCMAsIFgsIFaHC2EGz38SwgdFAEIIMTbWBskBMaAfYSA8NmKkIj0gdX0HYnQHIFEKlxdtAmP37wnTBjIIMj8I0QE/COEq9D0gYrMonwgTEFILexB7wQSDBjfPDsABjwaDBjH/XA2PB7EpJhDhEo8Hggc+HA8hCTEAUV+SDEm1AG5vZGVzKGlkAHgpLmIsIFgsICBWKQogEABTZQBsZWN0IENhc3BlIG9wEogBagI+NQA6IGFuc3dlcgAgPSBhICsgYo0bXDYWHgFRSWYgCaOBAFIwIFRoZW4HYmAtYSBFbACWCHMtVR1zNwqiKh0XOAoXL5UdFzkKF14dFzEwiBdgQWJzKGGTwQawMaIxCBhTcXIfGDKdseBhIDwgYgxWzVXccQQxM0glTWF4aW2AdW0oYSwgYl0zAjTIDUJvb2xlKG9CI50NiZmFDT1fG4l+RjRpeN9OOOFOBKVFciByLlJhaUCjNSwAICwgIlF1b3QAYSBuZWdhdGnwdmEuIpoSB7CWCcLXojHJl1Npbp4wMgmYFENvH5gyCUxJbnRVPwwyaDgtIQYtnVgya8lF5Tc+/jcyskX/PjK10UU+/wYyaX/HTDC8U5YyaTTFBjzfGzMwWkQZv6FBdOFBLKJBdGHEbjJ/cWUgMwk/pgYDQYwFejAsIDEgLUHguiogYSkpvCAzt8lCwwl3CSwAChtfM0lGY8JSoMswLjW8EKHDOgIgTXNPcGVyYXoAaW9uZSBkaSAAY2FsY29sbyAAc2Nvbm9zY2mEdXS1dUVuZCCj4YeKFcwCzAFzZWVuouwh4NdzdGFtI+htZRxtb6UCg39CCkV2YQ5s4AQkAiEJRnVuY0J0QBUKClBy4Ih0FGUgJQIgY0tCeVYhYAZ4IEFzAwJhbgIpYQFEb3VibGU7ggogR3jjuyIG4AsxCpdcCwMbowV55wQsINgGAxMGzQZDb25zdCAMUElHA/AGMy4xNAAxNTkyNjUzNSA4OTc5M3cJPSAf81MSAWFuogcwA1NnbiAoeSkgKrEELyDuMvIB4RzSDD5fA2AuUAPBMTB5IC8geIMhBANmeSBubwZuMgoDoC1Q/klmBoIA+QiXBZAnhQIAISRJZs8UdmFwGlN1FGIgoBl1QJZCeVLgZWYgWCjIEqEUQQEGVkkBQwtEaW0gaeHxE0xvbmdyCHIjwAoRcwArIDFSAUZvcgNwAgIUbyB2Q291HG50MAyzAZELVihpBilAAzElKENMbmdAKHZSb290IJ8pHin9nkAV0YcRAykgPuggMTAGACOTIy00gA0Ab3JlIGZ1b3IAaSBkYWkgbGkQbWl0aWRuTmV4eHQgaXIRUBCnKyERUgBlc2lkdWFsKHVPEWVFEVJPEUERuhIs+TwSUmUjAnAe2RAjFXMYW0KurxNyFAkfFFIdFHK/HxSQFuwOjjoFVMMzYacxH/EOoAngl9A78zQsIE9ucPE+MD3jAmPnAsAcLeAxRSs5OU03BAbwAfZh4g3gHGJgHGUBQrM3ArvDnDACYz8CoptwBGNPLd9CLcZH4AScHGUUc8ob1wv/kgkxGrstWiyvGIEsMQDgCvMRKkcGaSmRKmgIgyoJAXw9IC4DQgj4GvUM71Ug/dCSdEQqVweYF00Yrw2vDXh1YWxfJoEGIBdiACt+IBkO0E/pAM8Lv2ETASAATGluZWFyU3SEZXAkDG1hdHIgrytIC8U2c0ACVhDeb3LzjhvyYmFucgfhDXBy8RxBcUksIHJvd8cAcNBpdm905wBqpQCmAzBmYWN08Ep4LnRtfnBRAmMvcgLxEiEGJE1wMG9pbnTvEqMGPSB/kAJSA9EhkQPxCFIB8Fkx8CBUbyD/A6ECMgDUJPtEEZADLOEEEiUhI3QBkgb/lQFCNLUHEAO2B9IkCQHLBeFKBDwgMC63VZEAkArhIe1FeGl0ln2mBZAEfxMH4KOBETEIxgGBDHEPannhOm9sGw9aApEC0RY9AiCJDRC2QCwgaikKIAwAbQBhdHJpeChwaYh2b3QBgCA9IARIOGNvbBnEBDwAXnRtAnAKrE5leHQgaoEGJEVuZCBJZgYcgEZvciByb3cANwEAQSArIDEgVG8AIHBvaW50Q2+AdW50IC0gMQYr4QGrZmFjdAAyBpYAO8QsIAA6KSAvCqkBEvsKOAFoahVmihQBMwR6gi5MaikAGwwILSAERCr/mY8MfQIHACmCNgIGgFICBgeHggt9AYYwIFN0ZfhwIC2Hg4CwjEiHGgfp3wV4ADigq8MUQQEtRTQADpGCgCogcwAgVmUBXv4oyIxCMAd2CAlADsFMQRM/RmVCEwEGRz9AAwIDTGkQbmVhckI5PSBUEHJ1ZQoBiUZ1bgBjdGlvbgoKUAByaXZhdGUgUwB1YiBTb2x2ZQAoQnlSZWYgeAAoKSBBcyBEb0B1YmxlLCADBVZDCQVDQ0RpbSCAtWG+bMsLCCzIEUIkQQxySwvAY2FuZGlkgCGLBQBqYWNvYmlhbgdLBUSLkRVpdGVyYQPBNYEuTG9uZywgammHAmqHAmuFAkYkaCNBBEU7c3VtiQNvckBpZ2luYWzJBGTAYW1waW5nhwRGEkBiZWZvcmVpBWEGZuASCQJ2YWxpZAhUcmlDCkJvb2wIZWFuAghDb25zMnRgQmF55wXgUTAukjAEADEK4gRSZcEouHgoMEt6YzKDA1aDA952Zn2JA0M2rQcsqVFYCwJyQwtyZXNpZHX0YWwiDClAhcY4YgfLA+fIFuY6zwQsIGICbW4jGu8kPywEVAZBdGlBJyskip4IeChpYWlpbml0b2AxgAGCFGJvaeQVIxwgMHgsIHIiAqQ7PSDAQ29zdChyYyqFQbw9IAQ144lCEEZSPeOvDDcw4ggBoUlmIE2YYXhSpCiACSA8JghAMDEgT3IgBQs+A4AHBEAwMCMgVGgAZW4gRXhpdCC/QAzGCcINPB7BDsZZPaB8bmkjGOECYQBo4AdgEmkQbXVtKGMZMSwgEEFicyiFBikgKjmFHDAxawekKcYLKyD+aGYTYQsFHYEpJn4qBCwI+2oDoRtrpRtKS+7YgQ1mTJZrYICBPCiHjGspQAZwcihrKQHbaxRiP2tfBg9IQYEKPyyhBCChMiD98XBpvyc6DdECsUZQH34Bb/8OlTb/DlMHIKMEUQAr2iD8DyoKAc+JIIwPFAV70IQQVD3ADCInCQalKSvX0kruC7Q6aVJuPaEJLwL985BqBBrABSoCEgkncBEJ//MHBzQxAX8SfxJxAjQAIwT7UQA/EiAxIT8I5yAxBIcNa0hKcCktMQUtwhAgMij5oiwtIKdFtzKCDfNFAQWhUEBOb3Qgh3ooIwb9yVgpLz+hA4ImT06fneNe58JOgglBG2VwZIcoQKwJ73hqwYOAgeNQKPIECF/HDf/QDFgDUiPjbxRTVjgvAwRx8zCsEwM8IMRWUQRqGTEf728Pbw8xEvIOPTSK3E7sDt/hAqoFb0YhAjkAchNkt0X5HwZ0ILceoQMWZFIOeg39NTU9cWE4WKRfoFgVAkFYwjInFEVsc2WfBOCJ4j0mZCogMYcziMIzEK9VakIEMBx8aT40XzJ0KAByci5SYWlzZQAgNSwgLCAiUSB1ZXN0YaDCbWIFcJJ6gKVlIG5vbjAgcmlzIaUgRHZpAm7wuGkgZGVsIABwcm9nZXR0b8QuItIGVmFs4ANBYf5WsqmQqGephaqgq9cnw6j/NxeooJWqlRvDBQmkwgIpl5JPoHRycnDPR2/g0YhOb24wA2lkb7IJPyZrxgZwgPR6owViAlRyr8YJkEBStnYEOgu3UPS2QYYNRmllbGSyBCiVcw1mAQFz4Z9WYSCi8m6w4kJ5AAJQFAC5U639kwJYi7FDATu6V6SCCscGBXAKRYA6KENMbmcOKCMHoCxAnFgsIFYGKTsLSsJNYWtlU+BoYXBlc/QKXwjgw2WfwiByv293EQlDDGbcaXKwrjYNmLpj4umWASceEbIM8QR1eAcOLCBidUizLCBhugEJtSzAIGxlbmd0KL8GBYpuSgNuCgVsaW0QlxtQCWXCZFCY6ABvZmYIc2V0AgnetYBvdWJsZQogAAAARGltIHN0ZXAAU2l6ZSBBcyACRALQLCBkaXJlIGN0aW9uCVByZWhxdWUAtGQHUAKIUgJlAoxoYXBlcygAMSBUbyA1MDAUMCkCNnMBKkNvdUBudCA9IDACJHAAYXR0ZXJuSW4IZGV4BhRzdGFtRnAADQMHKyAxAipyDG93ABMDC0RvIFcgaGlsZSABFDw9CCBVQgBVZChkcgxhdwNqAc9maWVsbGRzADMBFigAKQcaSURmIAMdKDApABAigFAiIFRoZW6CM/MBHQMfcnMBVAExhUGFDf2BCT0AIYAQihmGSwY5ATDAPD4gIkUiChQBJIcDIoECDS9Mb29wChcFgFdGgWZWYWx1ZQIoA10sIDEsIFigLCBWKSAAMDAPYC2BMXWBqhAdNAUdLSDNUAcyRAeOLHV5QEsQDAo1mhMzlRNsZW5nhHRogBRTcXIogCpkKiAAASsgQBlAAnkfh2tBMsEAgEGEDDwgMB4uwJWBAACZgG4gRXIAci5SYWlzZSChACMsICJEQK16AK0AZSBkZWxsYSBAcmlwZXRpQwRuAcCydmFsaWRhLmuPZYe7PdFGNhUzgC495cEvKgjMLyDDKxNSwjlfhxsWC4DZA+USJDGWV3LfxugTDgWBrhPUTTdEHwA2kDAgT3KxIzE4ZQQPd1IkOacTQAVGaXgoTQYCKYELyAMgMQsCPvNhiuJdIF9uF6ELYQDtQYFAjGljYSBkYaAJgmECCGlzdGFuQJ20aW5AkGUwQcEIY8SVMENMbmcoFM4ORW5wZCBJZs4CPSm7JGF9tHc5hSyyd8U0jhHhGWG5NHgxMHoKxTpyCm7BFMx1eHMD4Q11eXIDgCPjwipEsTExKVmZoRdhAOuiDXCQMaWWILIiBhxSEfcCC1Qjuy0xpbDyCtRCwQ04ZGVuAGmgGaSebnkOIKGe0gggJUFicygHQAYgJF6fUmlmZXJAaW1lbnRvkJ9wAGFyYWxsZWxvwTReb2Zmc2WBbz8WHCAxhV5fCiANbGltSmmBAyhwKyogkA0rhiDgJpAAeSkgL5AI+G4gKz9DYGwlVfAPwwf/3wXQBTAQAwa6X2BIBAtgASMzQZ0/U3BhYF8gaQBuc3VmZmljaYFwEWUgcGVyIFth++8QQAcgQD0/CzALf05PC0fyAxIEU0Q8IDIfCiAFsGpM62lyaWNoacBlZGUgYWxAHDAcuHVlIMRKTwpEBiCnm0Q9IHMSLyAocwctjCAxv3RxA0Vsc6Of/0YEiADwFoZnIJYDhm52oAtCc/EVYXR1ctBVZQB2ZSBlc3NlcoEQFm9zaXRpdi92CzcGN149UFkrIElu6HQoKMMLK1gu0SOlCH+PDOUE8Ar3BChi7SDMFnP6daAgYXB6OWFvFkYLIxX8PSAPYSYChgDfP6IBbwH3YgEADMMFPMAQcC3DAJMMB+AAzxjOGE51bWVyhfAiadiOaSBvIBgadaaPaT8OIKG7YDJgcWMhEsBMb25nbi1Gb/5ysTRDAnEbML6jCnAmTzDfoA1MvhUGvwKwAnO/v1AB5y0AMgjQU2ZpMboACFG0A+8HZwNBcHBlbmRKUwHIILK5aSnzbiz9twwqJzQhWZ8BcdEvWkQGwE5leHQgaT4NYwHybmANbmO/Nu/PJwuSAH/vEAkCjCTuPFkPRcMRwyy+INB+A9jhBGwEsRQ9ktW/dcn2yCAqS9z/TPFMTiBAwHVuIGVsZUNoQN4caXZwKQBCALpnbmEGcuGWYQdTdWIKCgRQcmBCdGUgRnUGbnPmchpMYWJlbGAoQnlSZcXaoeZWAGFyaWFudCwgjEJ5wNAQG2FydHEBPaEqLO+g2RIgA7EEWChuKQED1e0DBlZJAfIBUzh0cmnUL2IxRwZudRxtYtBjEPIzAiwgbRhhc2vxAfUAZGVjYGltYWxzNQNSIWkz8CrgHHJ00gCW4mkgn/frMxonTuAWIwEoaWLqfm5v6mB1tAYkSQUDsHYyBinbUmIKPSAiMCIDIgizEee1ACAgSWYgZGVjAGltYWxzID4gADAgVGhlbgogAQwAbWFzayA9IAECGCYgIi4iICYAIFN0cmluZyQCKAV6LCBJSWYoAGZpZWxkcyhpICArIDMpAGQiMSAiLCAiIwEIMCLEKSkKskVuZAD8ChJAbnVtYmVyADdGAG9ybWF0JChGQQFPVmFsdWUEWiwCIAFbMSwgWCwgOFYpLAKTC1YGQ1JlQHBsYWNlKAMQLDAgTWlkAFAEWDAuEjUAmDAugEosIDJ4LCAxgCUAbAslAI5S2GlnaIBDhSExAmoAgI2BkyCDCgBXTGVmCBKITGVuBDopIC2ALAEKcVNoYXBlTGHYYmVsgBsIBiaEJgoWFmmAEYF3NIYKRWxzvmUKEZcngncFyABvMgtuDYUtMccWB2RMb29wAgoBaEZ1bmN0aQBvbgoKUHJpdgBhdGUgU3ViIEBBcHBlbmSCHihAQnlSZWYgwxkgAEFzIFZhcmlhEG50LCADBlgoKYFBBURvdWJsZQUFxlYNBYB4IGR4CwrCBP55xwSDL8BkEIUFhMBLw7DgIEV4aXTBKkI3AA0Cc8FdQ291bnQgQD49IDUwMMUJcgByLlJhaXNlIAMAhICESWwgRFhGACBoYSBwafkgBGRpgwplbGVtZWBudGkuIsITCBM9EiAIAysgQ1NXaXQyaMMFcyiHB8dfLmtiacBaPSBDQNHFzDBhiMcubGF5wsEJCDKZCQh4MYA6QEwrIFBDTjOEx8IqwfIueYILeSuA5ZALNM0FU8AdY3T4IENhoCJCFQYJgQnCAnQiQ2F6QcMhoQJlAC7Ab2Zmc2V0oBMwDT9ALOJ26gkhBwA0ZSIiQUYis5DhBC54MvgeNmcNGUEGZQAueUIHdCA36VoHeDO4Dji7DkIHtA6+OVUHcKPhGMEk5Cs8hLUEIEUPWHJhZ2dpAm8Au3ZlIGVzcwBlcmUgcG9zaXB0aXZvBFiFIo8KLvkgYzAyIjApW8pcgJowQsJNkEFzaXplQCdfQScHEmEcwgY8PVUcTCeAYWx0ZXp6YUAcQGwgdGVzdJIdYcGQHS5yb3RhAZqzEmE2SC5tb2QhGQlyN38IcuUXIHdNuybXEkWjaVKffydI4NpoYye/Q2Rlv0P7UA3nGCDQcsAhvyG/IdUQ/3QATxcafU8XdQNEF5GFLyQyIDU7IDyQi6BbZGlAYW1ldGVykUlywGFkaXVzIidXJAV+IP9JiBUfGpUIckc/CCCPHzwVA+JGHwMgMTBPP2szA78jbLYjMRVujzci6kQBD0dBAExvJB9TyZSbnyTqC2R/S+CdLCAfG79kA9EitG1gCX9cZAIg7zT8cyjvNNMCHxsfG38esQNvDxUHFY8b0wYgEZZpDEfj72iUAiAgLo9huAk/ZfuGA6ADeY9hR66PKKkDL3b3lwN/DZkDbI6nFyZ/KZQDNRQRKKEkLTAPQLBeINoysIQoMXUQAXkUATBp8+JjIWQwNN8flQgYk79D/0UCdACccOEA44mCMOEAwZYHsqqQqVqqU2F2ZUQ4cmF3cMpQquGkZiABAKpJbnRlZ2VyDw+qD6pTq8MlRGltIMByZWNvcmRBBFauQmnRAExvbmeQyXQEZW26AWFkZGVkGkyhnHNXAkIBQmxvDGNrRgGiDHRleHQMSGXhxqBpRXZhbIAoQ0xuZyhkAAzAKDApKDEpILzHkx8QKggDhRe0WaoEMi41hfIFbvEFYW5kbGFsGDgxOZOqgNYgRWEQY2ggacELSW4gHZKncxIDERhwBk5ld50yDCiyb3EC8AgpKeId2iApDj3aALWwTnAH0gWHMgXxBpHHMSBUb/iFifkGSXOgFmVuc1DH/8Oz8OTqBsQT5AbUAOsGtgYHsg1kG9ANU3BsaXQiKEQhVGVtEOJ0ZfIokBUifLhi+a9CDwMEA0tGg3tAVU5JVFMwQCI6IPDRsMUjZgAsIHVuaXRzQw/wglYNkRT0AkxBWUX+UvACugHxAZ8YgiN+ArEC718Z0BtYGfIaUsMqAAmKGwQsIOcAbLYgMSkpCiAMAE5lgHh0IGl0ZW0KyABDYXNlICJAQgBMT0NLX1JFQ0BPUkRAIjoO8EYAb3IgaSA9IDEAIFRvIHNoYXDAZUNvdW50Dk4B5gBJZiBJc0RpbYBlbnNpb24oAi0AcyhpKSkgVGgAZW4gQmxvY2sAUmVjb3JkIGZ4LCBpDkMDqAoWCaVTuVyfV3IAkgJSAk8sA3cDAWCoVEVOVElUSTZFvlUCRlOBtzZGRWwMc2VOLsBoTGVmdAgkKHICYiwgMTMCKYB3IkBDT1VOAFRfTEFZRVJADiICbM4OwXhQcmluCHQgI8BvQ1N0cgAoYWRkZWRMYQB5ZXJzICsgVkBhbChNaWQIFzTOKRCkASbOITIwySGLpferI4JwkiMygMfPx9JJ0DqDQ0zQD25kIElmRkuCRYADU2VsZWMDyQsCtYMOCoIGdWIKCgFAUXZhdGUgRnUIbmN0wMogRHJhAHdpbmdUZW1wAmwABigpIEFzID8AWMAEAhZA1YDhwARMbwBuZywgdmlld0BIZWlnaHTBCUQAb3VibGUsIHKwZXN1bCICKAdiwHUAZHMuaGFzUG/hQTc9IEZhBUOde4A0Dxh6Jh5hJcZ+UGljdAB1cmUgTWVhcwHgAE9ubHksICLeIrFpDi+IXsoHabIHxy7DCIdAFk5vdCCtHgOQQ0EhoyAwLCAw4hdXeGl0aKQF5hmoKwCfLgAyICogTWF4aaBtdW0oNGABdOCpBYMvLOYCLm1heFkAIC0gLm1pblkoLCAo4QFY5AFYKRAgLyBWIDZBc3CHoEIIYgQ2PSBSZcA+wGNlKGNhZEVAgCaAQE1JTl9YQGAn4k4ACmluWFkHYwmlBppZpwZZvwaiBkFYZw30YXh/DXSlBmYNQCB/DeGhBlZJRVeFDSMbgId7QiZBJTKfCIYIZA+CCFn9hAhZiQhBbmE8gjvuLYcmgUISQVNQRUNUQycfDjZMdICmpTasCEhFSfxHSKQIR0mAGmERJX5ngCBTdWIgQiZTKEKyeaCoIHjpekMCeUcC/2OQUVfEX+c+gS+GLYE6ESr6WMALeFwBIB9fAdEsUAEaeb4CWV8BGEZUcnVHl2dePjAKeCA8ojJYs5JdpAA9IDsJcgI+wAFPoQkCPFM1fwIgefQEWef3BB8K8AR5IPMEdgJRO/w9IPcNIRq0XKEAkiOBAANAGh8bZEN1cnZlGR8bLCAeGyUBcmFk6Gl1c8kdX7oVERo0AGEzBGZpcnNKXmMBbAJhXwFsIGlzQXICY8EFQm9vbGVhIm5zIkNvbsACUmEGZGcH0BswLjAxNwA0NTMyOTI1MWA5OTQzM4IIgWZjgGFyZGluYWzxAv/zZhgIUgKgFFFW8wYqJpcs6TAsLSDzDiwAGrUA8gP7IQ6aAiuYArUAkgLaI2AHOYIPPCBjEUIhEgE9IOFiACsgMzZzXR8GFAYhAFxDb3MoAwQqIB1gESnhCUUH4AFTaW7/6gFyCP8E+wTiB+8E5ATYAQfWBMF3lhY9IC1Jboh0KC1jCS8gOdCQvwC3MQGyAxIBpgPBCHQwHP3mAyoAA6AGwAw6Ai8WwScUKiABEHRvD24odP8TI/EFMnUFBlIFcTCwMe8wfQVMVIBx3zDfMKCKUyxoFy6M3zCxCCAENWFuZ4xsZVcslQVjYXBClAMmk4UBYXR0YWNoH/DI8iuhLPMNQS5saW4CZYI4VmFyaWFuMdBscGFycgIGAWNvsGx1bW5CAmMwbMCXdmWDNwMBaSUyAhJhBXccaWQAhZAIRZl0b3TMYWy/mrDQYWyRuOkMgUIBQm90dG9taQHecFC2gKAnAdYGZHJiBgv+ZDJi9wtJBGIMQwniA7A0uExlbhCHshOxtzDDU2BFeGl0IPFOkRcnCaCJc2VQTiBhbiAAZW52ZWxvcGVEIGZA4XRoZQCqYRxuZMBCAAEBFGFjYw1wbHShChECTVRFWARUIHEWIGJyZWEEa3MwBGQgRFhGiCBlcyAbZXMugggBgxg9IFNwbGl0TiiXkHIJgH5cXACQIoRYIvAqIlxQIhMclcEzRbAdIEIbSW5iBu5z8gRhC5UbPVSeMQFS7IEWAkRvIFdoadAk4GkgPD0gkRCRBMMFP9ECMQAgEtLMkQHw6iwgcaPSXFUrD9IyAyEGab1QiDdmBmEBIUyuBDLSzvwlJZ8EmgRDWSIBQADKUAtFAUUHMUEHKLcCIAUARW5kIElmBgoG8ABAY29sdW0gbnMgPSAFJCsgQjEGhExvb3AGMEkCZgZGPiBsb25nAGVzdCBUaGVuBwYYBogCZk5leHQgEHBhcnQCGndpZAR0aABmaGVpZ2gIdCAqBjQqIDEuBDM1AiN0b3RhbBJIAyA9IAYpKDEuAjcAMFVCb3VuZAAobGluZXMpIDEApi41KQI2AJhhdAB0YWNobWVudAUAYjkFlWNhbExlGmYBEi0CP5IWNSBPFHIgih84lR8gLyASMoIhbG8ALUJvdAh0b22ANy0wLjR/gE+DV5QxhJMKGwl3hSxjAYAnQ29zKGFuZ4xsZQNvAc5TaW4JCRAnIEZvAHViZWGAcmluZ3MgYQDsQYGLIHNwYWOACCAQZGVwZYAJb24gIHRoZSBmAQtzdQBic3RpdHV0ZRBkIGJ5wgVDQUQAIHJlYWRlci6hgi1wYWRkQQ89gGQEMjWLNEZvciBFAcBYIGR4IEluIMBBcnJheSjCQYJYdi1AegIPLAB2QDkCBSt6IEN9KwUHAzTBn4cTec+ME4RVDRSEBSsgSU0QFqMBFwKKUG9pgEh4AIoBQCwqIGMgLSBkQnnANHMsIHkFBXM7AQIBBWPCP8EOQq1keRPCA8MCeArBzVN1YgAKClByaXZhdABlIEZ1bmN0aQFAV05ld0xheWUAcihCeVZhbCACbMECIEFzIFN0BQFmKYECQm9vbGUMYW4CFMMHPSBVQ+Bhc2UkKIIDw0QFEgOAf4MFIDw+ICIwOCIgQYF2ghUBBERFAEZQT0lOVFMiDilCJQUikCZJc0RpDQDEc4ApoBNSZWYgwnMiE2hhcGUOE4gFISEQcy5raeAOPSBYIkQiwWPnAUfsAVIFHxFCoERrTmFtZfWEJGnBEEzgh6IQIyWiIxMGBUAQIiogDyYgQ5nAAyhpfh0iB0lkHwwgb2NrSWTAC0hlwHgkKDI1NuA/tgsQU3ViIII7UmVjFG9yhQtmoRdJbnTAZWdlciwg0j7FAi8gqoBmp0GCHG6gokhhcG5kbGXAEIgBxa5UAGFnIGYsIDAsACAiTEFZRVIi46IGpAI1LCAiF+cGo0cpxAMzM8EGMUoGMTABYQJBY0RiU3ltAGJvbFRhYmxl7yMa9ARiHtUEMuB7oVGpEuo3IQwwqgk24ATCH+kECjZgGkNAkWludW+UdXPqBTNiCC0zgwKCJwGwIE5vcm1gagBwbG90IHN0eQUAJmnDmWVtYmVkAmTAmEFDMTAxNUAgdGVtcGzAciwgIGFsc28gmmZlsHJlbmPjnENuMAOc9eUkOSEWMaANLnuBPqJJD54+x1hpHAELQkxPQwBLX1JFQ09SRL+qHMA3JVWgTqGNCjc5igX/HzcjRecEYgsYN/IBgjg0LwfADodDkQ9Xcml0ZediAqQ03y5sIIYPcS58RQOiEHBHIG93bmVynaEyU5JQcgEzAT0gAgbT0Do0EEVuYGl5QS8CAvAsIHMuQhvQIpIUXxEGIuEsUgRCZWdpbn8KAoAnkgF1DlgWMibUMVD6dAEHMeAaIQDiCbUYYA13FkskCqQBMSAJwwamVVCgaWN0dXIgdiwjDw/QC8IETw1GDUVORELcTEtKCzwcUCkiT2cBGn99B28aRknTFtZHzxqjQ1PAZWxlY3QgAWmAFx9hX/ILYRMyARBgOiBQymGwdEyAl2FyeRqcAvRHIpQCQcGLjwIwBSMFwlKFAlJhZGkgPvBOf6UfIgVSOXIJXxBREGIqU/+BbP8P9g9vKuIo4m9SBrAUiCBheEEBRG91QFH14EN52QBiugEgk7AUlQI+cpCqAoA4AbCXcJFzIGMzAiYGZmlycLJ5AneoZWVwiQZyUBB1wnkvqAN/GRIFdxlMQBRTZYZnMq8AFCIxNyKoM4hzLnjQKnMueVIAXnhQMbAAw6snBEMgBEM4dXJ24isPBAgEb2aQZnNldGJpMzYQM+pGkFZlDAlBIy3hBTEAAXMPPSBEZWdyZQBlcyhBdGFuMj4oUQiQmGAAhAnCAHgxNinTKMUDczISzwN5M//JA8MAzgMvDRFrwRE5ESUNB3IKwAERBywgVHJ1zX0NTXsNwidNVMHNYBcec0wQ9Hp1DDEmcmltoljqHmltWfkAdHomDnQ4KLYF4QRQbGFjJmUEMzCsYXjxKiwgQ9EFUgBZLCB0MAF0B6OrBQiw0XMubW9kBdGGIsA2bWV0ZXKeIgLO2gXxAsAKZW7xovZIMsEBPGmAEXAGtAbzBXlAUDM1OxHRAzVS9oZENmkwn9BfY3YFSwNFbF5zpxYRBDEAPwggPwh0+nkxCDY/CD4I8xIPCOIGf2FG7PBkYYB6dxV6EhQGNMEwME4oQWJzAC2DJG8ILHVTigPiG0wjVOgbYt2gFWLgDAVF8BZwxMIyCgdAACEcMAEgPCAwLgowAAAy0hsgRXhpPHQg0FBaBu8T4BN6tkAgcywgYngAMHmALCAoYXggKwBooCkgLyAyAXB5AXACeQQ4SUlmKHMuAG1vZGUgPSAiAGFsaWduZWQiICwgIjMzAgoyIggpCiAIAFRhZyBAZiwgMTAwAEZBEGNEYkEDZERpbYBlbnNpb24iClwEUHQCLTMsIHMupHgxAQV5MREgNAIgIQCecy55MgogSWYTADoCnzw+B6AgVGhcZW4KJwGjBJw1AJtOwChyb3RhdABIi19LCBOHYVIBFWVklGFFIG5kIElmBjZDYSBzZSAiR4xzbGGAY2VBbmdsZQG9IGZpcnN0gGh3ZQBlcCwgcmFkacp1AMhhAMhheQpaAW6BARIgPCAwLjABAAIxgmwgRXhpdCAYU3ViihaGT0hlYShkZXKBrGmAMiwgY4MshwMiMzeLJ05tMyBQb2ludAAsdWz8YXLUPcpukWYECMNugnhseTMKLAQINQApWn82B4UuQg/BW1NlbGVjDHQKggJAQQpQcmkQdmF0ZYFEIFdyAGl0ZU1UZXh0AChCeVZhbCBmACBBcyBJbnRlAGdlciwgQnlSBmXAjMEEU2hhcGUTw3/AOCBpwQRMb24WZ4IZwF5mwLxNZWEAc3VyZU9ubHnBC5VCb3VuZEEZiK7hATJzaXplwQHFl8ECAGxhYmVsLCBD+ExuZ0TTR52KcgE0xJJARW50aXR5AXEiBDE3wNpzLmxheYEBMCJNVEVYVANwfw5uwj3DBkRXALvM1gQNNLnCYHMuARbDEQQDNwJxz2FqAiGlAkA8IjFKC+AEGENvcyAaZmksIFOMaW4JAiIIRm9ygCuEPSCAV28gTGUBBAEiIikgLSAyNTDgIFN0ZXABAYIFKHDhYEZNaWQk4AkEKMBZy+AFgxVOADwgaUIGJBSrwBHMBSkzRFChcVLAbnxhbEBEy0EFRKCioEZEMG91YmzAOYNGYXl7IURlAl/GFUEWaQCjBXJYaW1Y6QWmAlmvAnReeHACqA1DHoFUZCoFZD8qEiAig6yHCWIUYAY9ILssNQMDeSBcMTagHz3iWj/CBOAeoQFEs4GSJsJkaYBhbWV0ZXIii2PT4geAAC0gYA8qIAmBTJ9iCeEk4gmAAKADeSCqA7/oX8IngxAA0s0IoANZYBcdwMExoQPMCAchPSBNAGF4aW11bShBAmIhVW9mZnNldBApLCB0YARIZWloZ2h0IBA04yugMD16IOIOK+MW5whEFaoGMt8gD0Br49FAdWIHWcURZwc/hAlwB2DZIR4BuUqYUGGPoK8GVHGYYQJvd26gvIGgVFN0cmluZ1mb/0AxqFlAL9gAAg/7ABoquymPcA62AgIdQSljYXChdINhJ7UIcHJlZmmyKn8TAbICiDdxcHVpEQhwcGksbVlwGVBwdFNwU2X+Z0CDEoKiDpNUMlCfA/IFDx8DVlM/BhIDQXJyb353QVYdBvkCT05LTtwkMPwuNrIFjzKPMv8HVF4VDvotzgctDDvfB9IHgTZ1Gbg9IE5AVDE4wC4ywy6H8QFEGpCdJSVjImIDcEVsc2X/A/YDvwMgPCJSlAN3kJAPal49IHAwIE9yYEByXHA7Ipw8PhxDpwpECSYgJAHjbwm3AlJlcLFcF2KBBf4slQPDCjhFcjUyezCqHR9ydJInLCBgcZUHzzl1/GIgAC9TVmOWT4ZChgE68waFrzksIO9jERk1AJOLf7peIwEKXyMBCzo0AX8CIPxraRAawDsDOcURX4ZThgBESU1FTlNJT35O0x01doa9ZhD6AUCCQiBsb2NrTmBhKGkHMwakA9B8IkZPUk3+QQMD54lwFwM/JAFwfLMYe5If1AM3YBkBDDoBkAIivjX6BxABIT/glq9/U8AbgRJITGluZWFyr39/tKHLUmN7K1O/G3cb4YRif4wbMgEcGTEBdZOBU6uGc/hwYW5XAXMUEBdhaeZXvCwg6X+CEWByInMykJV/UZ9DAVF+gdNCAVR8E7QgH9LKA96yAnEME8x2ZXLgdGljYWzjFfUNsBHHJ3URBkFZeDIponDDdfd2BDEDkBA98Mc6AbAUQQo7hAiVBWJVCroCFhI9IEw5MJoBEhI9IGF9ZA55AxKhBMMLaG9yabB6b2507gtBBi0lgfIt4YMsIGEAHwx6CXzZ11IQ9hWWAngSiXgL6hgMdw8MAAMCDHgNDJX2Lw894CBTcXIo8pBAALCF+HkgKoAgBwThCKFnESQNdeMy4plm47O2BAogCAByb3RhdABpb24gPSBEZQBncmVlcyhBdABhbjIoZHksIBBkeCkpCrRJZiABBsA+IDkwIEFuAmQHIjwgMjcwIFBUaGVuByY9BxQtkCAxODAKnGF4AHYAcy54MSAtIGQAeSAvIHNwYW4AICogcy5vZmYoc2V0Cyx5Aix5MawgKwCYHCxiBFkyIVkqYoQsMpksRYB0U2UgbGVjdAoCBXViAAoKUHJpdmF0AGUgU3ViIFBhAGludExpbmVhAHIoQnlWYWwgAGYgQXMgSW50QGVnZXIsIIMJbxB3bmVygQtTdHIIaW5nAQtSZWYgQnMCCWhhcGWDt0QYaW0gAI6AH0RvdYBibGUsIGF5AREfhQYAb4gNgF+IBmRpcn8AUgHpCAoCrIYHwlXBGG4aeEkVbsgYgghQbGGkY2XDNCBzwCB4wSFoLCBiwAFigYdFGiwPAm6CDECIwho8IDAuCjAAADLDg0V4aXQDgUnCCFNlZ21lbmB0IGYsIMJDgA8uOGxheUFJAYOBA3kxe4UbYAwyQgxAAQMmXQxhR4oxQgvAQT0gKEBVLd2AXSnElkMGwYYoQFhABoJ5SgZBcnJvd9EwFcUXbsAZboBJdGV4gHRIZWlnaHSAtrgwLjbCFVYPBVctgQ+2LdYPgptUQBZRICjAjp4rgGnBK0HAAHYqII0h2CwgXyIRgYEowEsABh8CHKFg4CERBkZLLCBSJGVwgUMocyA3YmUAbCwgIjw+IiwoIE4oAF4oIkAqIIgxMDAgajAuNeEQD4ABgIlTZyEJQW5nbA5lIGfLYQZkdGFydAlpVUJ5AgV3ZWVwH8kCRxponEEB4wVyYWTcaXWCbSVp4wJ06mBkAgOoYaNyQ29uc3QgDFBJBw4gkjMuMTQAMTU5MjY1MzVgODk3OTOCKoFrZqBpbmlzaKkTYYkBYmKJAW1pZMcBIghhoWALU3FyKCAseGE4YSFjKSBeIMEzYAJ5WWMCeTFiAuMTYkgGM58An00GYwJKBsB1YSBndXBPciBiyAFCuUp3c8niMD0gY8RzLsYQQXB/5xQiGOQfiAUFEIIFgwF4SjFjF3MiOT0ghAYt/iAiDeIIQYqiA+AUo4mFBbXjACtgIirAMosFPgE1fwEYwgJBQGUXQwzHAiQPMj+gc2A7IA8BAsIDoVVJZgNCASRHPSBNYXhpEG11bSgAlEFic+8gMUPVBOXhOD1jF0Bf4xN4LyAyQgiATEADod0rAiDECSogQ29zKDuABoMgdATRQdwmBFNp/m4jBHNnwc5lZ7/Ovs5DEv+ZY+IRCAGECRgB2zNADLYBf3IPUmQiCkFkAgYAIGEFLJF0ECwgdLBSdHniAhPpHiJkMDE/ZCBDdfhydmW/T5IloBmQKVAA7aMKLJaNsgcp/AB1GnAB8FRydWUjC1EV31UzavezCmADH1Uwj1GKUSWWgiEGKQAnLlIgJiAiJfAlZCIpX4ZRhmIP/4V//4X3hUEh0nUBRmUBf1Ig/xSKnFDRA4hQ8VghAU8gNI88aXIgUrghjwaFBmxhg5sCAwRpc0FyY5EKgEJvb2xlYW6DMQUwIWbATU1lYXN1wHJlT25seSIhshrh0l1vdW5kIyGAJDB3JZUfZvEILCCxBiwgD7IFNgN6TZg+RW50aYcwLMeJpIlJSWYoEgQRsG5BUkPAbiJDSTBSQ0xFsBoxCFRhDmfxKBAdAQJjRGJDQGlyY2xlIgIHUL3SjjHwIfEJIgH0AjQwAfxOKPMKxg5yBisO7gVwEvuzBcgHNcIEQg+zBLkBADG8TiiREKMBJA9hAFPPrP/ArPEvryavJjUlAxyvJtIO74EIOwDjAu8mIO8mN8SYJcHzA3ZhbHVlly2jDfvvIu8iZOI90yKHPBBJBdECKhGsMTc0NTMyADkyNTE5OTQziDMsIPIGLCA1Rg0PbyQDY28k00MiVEVYvlSDGy4dIQmjAf8iINQC//MiFwsTD6UEBArSCTQBMyHLZdvqAjcwsyIxGgdAIi8dKhct9wm0BTcQESIywiK/SkZ1bmNi5RVP3dMaYUGe0RrjlymnABILB8QCkD6DAiogNTcuADI5NTc3OTUx4DMwODIzk3TwHaUCBzaBtwOVACsgMzYwL6IJ1QgG2+YJTgQubnXwbWVyb5wJgy2SCRAH+9F+YwIpJpIAziEABGpEBBQ9IFPuTnAMVHJpyG0kKIAEJCi0AwMYAfAETGVmdCQoTgQsICCcPSAiLiJFMiogUQMiMCJwYE6TlQeWAjIpIAUiLaoCoi2yAk1pZLIEMnNjDwYPKupAG+EOxbYAYWwgZiBBcyAASW50ZWdlciwQIEJ5VgCYY29kCGljZQHATG9uZyEFVGRhdG8BTFN0gHJpbmcpCiAAAAJQABR0ICNmLCA6QwAsKANwDTQBcApFAG5kIFN1YgoKIQBkdmF0ZQEYIFBcdCgDcRSFDoN4AYBEoG91YmxlBZZ5BxLhA3hUYWcgAJAAiwAjCE4oeA4VICsgMUAwLCBOKHkRGjIRAA0iMCITWEVudAhpdHkYWm93bmUecoFIAIeAkgVSbGF5eRELa2mAioC/AxaDRm4AZXh0SGFuZGzwZSA9IAgGAFoCuQRvB4BSgR4JCTUsIEhlmHgkKAcaim8zM4AZE4JPCRoxMEAFIkFjFERiwzYiCQc4LCADQi4TQ1NlZ21lbvuZcGVDXwIdAZTJAIOGm3wNBVh4kQmOhklmICgAeCAtIHh4KSBIXiAyAIIoeYADeYJ5gwM8IDAuMAUAADQgVGhlbiBFuHhpdAKuQSbAD2ZAZQBNZWFzdXJlTxhubHkCCUYvQm91AG5kUG9pbnQg8HgsIHnSBQEGRwaKF/nByElmQg0DY8GxwlDEYYAsICJMSU5FymghB3BMaW5lgwZQdM9BDgG5hiGEBDEsAD+AJoJ5k3RBcnJvd99bxHMg31thbCBdN9E+NYM+dVAHdcg5xT5zaQ56YoRDgsNdRGltILpi6gdiKAeiK8ADPaATZCsg4AwqIIEIwwJ5/YA7eaBCQA3IAr8+vj4ADqQtIKYKICoATTLAdf8AE2gQxAJCEaFNqEngBwAF3nkgBCIe6AfACnjLAuYHA39LbEtTT0xJRCKH4gekjIdLVHJhY79LDiwhLz8dABYwLjI1uyINBFMyQgefHFAHM18Hl2I8RQdF0VDAyGljAtEAQ3JlYURYRigBJ0hkZXN0aW5hEHppb24iTFZhcjBpYW50QhYhTGZvCGdsaeLhV29ya0BzaGVldAqCA1OWZYBvgwM9oINpc+EDIGJvb2suBgVzKIAiUGFyYW1lIOkGIkMOyg09IEFwcCBsaWNhdKAPLkcAZXRTYXZlQXMgRmlsZW6gBiggAQdnSW5pdGlhbGVBA05AAzo94vCDEy4AUmFuZ2UoIkgQMSIpLuD6dWUyHCksaAeBBjAAdGVyADo9IkRpc2VnCG5vIFAQICgqLhhkeGawAnIAIiwgIFRpdGxlQAJTYeBsdmEgZKcC1AsQMkHwEVR5cGUoiQwpAeA0dmJCb29sZQxhbpJS7lRMQ2FzAGUkKFJpZ2h0DCQowgsaBCwgNClAKSA8PiAiIQki70MEGQIgBuoAJpQCshhwCYBMZW4oRGlyvwXEZSmABT4gMCIF0gIBFF5Nc2dCb3goCCJTbxAgdHVpchBlIGlschFlc2kkc3QQb2U/MBF2YgRRdTEib24gT3IAIHZiWWVzTm+BAFpGb3JtYSIyCw9CASMLvzhzXkFnZ2nwb3JuYeUXkxvklIkNDikIW3cr5QNRdW90HmV1W58pMybQEENMblRnKNwhNdchIPUQIP9/CeEu4A2PkQI0/AKvCEUyb5VbShsskPE1bkGU46dxRacAbmAOUm93BwFpj6cAOaTyHGEEWCgpEQINJaNW6wAQmnJlc3MGaVMBJD4sIHJpczh1bHTQN3oBNgV0ZYBtcG9yYW5l6LAALCBjYXJ0ZWwMbGHhBtVxYXBlcudDs0QwNgRldnAkwguUAfgsIGWwd7AmthDjRIQCUStBRW5hELBFMQRzDSIFT4CK4QMgR29USG8gRZIER2WgqGk0Y28CAm5wMs8fIkj2M8cfcgJxfwIiREgi8wSJhBg9IF8FIkgyXAWBFCdDYWxjdWzAvwEiBExvYWRNb2ROZTDIEitCAVJlURtpQG5wdXRzKLA5b/QgbsYrbuYpogLhOuUCEmdjHDEg0A9uLCCdcgAxgwNhAjA5IGmQDa/zAdYDoQGkBmlgoDHxSqxMZRA51VlvtDIs0AO4KyA4BwWTA1QHaQAHl6EDqgRGBk7wvCBp4gAD9J2yAFNvbHZlIBBYLCBW4gBNYWtoZVNo8CJzNwHwOnFvLw8jDycqMg1xPw86D3GfQgZRCzEAxwOlC1YoaRySQ3Ascyi1NisgUAL+ORZkRxCfDcEFqWt5KuAXYEZhbHNlkggEIVXIbnBygCRjdEkBVWuKNkAkQ5BjckNv4OnsbnSTLkoRIHQEDQtQrhAyKS5S8Fp6ZSj/sRHVC0AIxg8yB+AEZyXrBPo5MBUwVgRRJVgElUOJC/5QvwwbL68RIzxQCWM+JQl/QWvKXxACg2oHdLICfz9y8mVCenRhgWUyAoZJsDoVYI5DdEpUUEyZtQBvcmFuZWEoZABlc3RpbmF6aUBvbmUpCiAAAHQIZW1wAuBvID0gAGNhcnRlbGxhACAmIEFwcGxpCGNhdACkLlBhdABoU2VwYXJhdARvcgA2ImRpc2UAZ25vLmR4ZiIFAopmAHhGcmVlRghpbGUCIE9wZW4KIAi2RgA4T3V0cAB1dCBBcyAjZkECJGFwZXJ0AXdUBHJ1AzZTYXZlRAByYXdpbmcgZkAsIFgsIFYCKUMQbG9zZQ42RmFshnMDNwF3Q29weQhyDCwgCewCRU1zZ0IAb3ggIkRYRiCQc2FsdgBnLiKAZ8B2YkNyTGYABIkYACwgdmJJbmZvRHJtAoIsICKAYW0CYYN3R29UbyBQAHVsaXppYQoKAEVycm9yZUdlgG5lcmljbzqCNQ5lggkAiwAOLkRlczBjcmlwAaYCDk9uAiCCGSBSZXN1bcBlIE5leHQCDIm6AEVuYWJsZUV2MGVudHMBrwZ2Zm8AZ2xpby5VbnBgcm90ZWODHAQKUgBhbmdlKCJINgAiKS5WYWx1ZUIyAB0iTW9kgHVvICBub24ggChhbOhjb2wBPyBBP0Mqgh8ASWYgcSA+IDBYIFRogG+EFEOADnMEKG6AGlJvdyArgCAxLCAyKS5ALgBpemUocSwgMQApLkNsZWFyQ7hvbnTBKkISxA5QTyi6Q0AfdUAfA24YPGVBPuJpxSVMZW5Lr8cpiXUxQThjcmUMN8FyRXgoY2xh5XJTQodhZ4xnaYRzxRhJbCBBj+GBGWUgc3TAGUaSAlP/THsWHsSOw4qWg8BjxMgCZC9KwcAGwUTH2ClHREtpPGxsiMLJUEV8qAVSbQhEaXJmfwpFbmQAIFN1YgoKUHICaUBkZSBGdW5jqUFXIEMAK0NEhFTlhnBhKEJ5IE2qbWF8UzR0cqB4KUcBohBEaQBtIHByZWZpc3Rzb0cDLCePoIMjBywEIGkBBExvbmcscCBlc2kAhWADwwFtcG90aXboB0ILxgo9QCBMZWZ0JMpFLIggSW7gClJldswCwwlQ6pwpKSBf4gqhpFAmICIuQoEtIWZIAGV4JChDTG5nAChUaW1lciAqYCAxMDAp46kBnWnDYG5gaG8gOTkmCEarLj3nH6AK4glDIBMoaX/jB6ENgUhCaqYHNkTBBU2ea+o3QQJhAGMmPSChCcBOdW1iZXLGCeQn32MDjZNhB+YNAp0wBgeATv/FCoOEJgOhBvNDgCGFH6oFcEV4aXRmSyYDoU9Jz8PDQQqkXAAcJCilCIFqAwACIJ9vcnkgT3JhALVIaWRkIJZiAVNseXOAYsA3PQSZqw5yMHIuUmHg12NKLCDcLCCjITEQ4bIgQ5ChKEnjBjc1gQYiSeDmcyhzaWIg3iAhjnJlICBpbCBmwQFkaQAgbGF2b3JvIOcA3KECQIYuIgJrZWmwaxRMZcCNUIDsbWV0HHJvpGrjqAFhV29yAGtzaGVldCwgYQNucmlnYSVkwmxEXG91AMbiGMFsdoEDViBhcmlhbmAGY2/wZGljZSEBwCaAOWIC2UQBPSASKLMGLvNe0QV4LCA4VWTDKdAYJgMi3EUiYmKCBKEadoAeLwScIDklBIYCUARJc/AUYG9yKHYp8RvQAG04cHR50QByTkInTm9ibmBFaWRveQPgDFTIeXBlkQI8PnAfIw8X42pfA1EJINAGdiA8FCAxgiIgUANGaXg5nwZhbJkGqxhwDUNERGJsQQMtIDHiCEXjhYePD2xzKLMTQHIADD8QeA8MDwzxdg8MBQxBYlxzKCQIcVvQRjAEACOHvw8bE/caUCIgQaBd9aUMPNQxIG8HYgc/EDMQf/MPgARUOms8VhuTbVczdnBiT2JqIDtyH1CEMuYwYzRRg3JvMaeRVf8jR+GFYxTwmSIgbsCIYfQgY1IAQhEDsRaRAf01AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFIAbwBvAHQAIABFAG4AdAByAHkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWAAUA//////////8MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAWbGHd6dwBAAAAAAAVAAAAAAAAVgBCAEEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAQD//////////wYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAWbGHd6dwBMBZsYd3p3AH+////AAAAAAAAAABUAGgAaQBzAFcAbwByAGsAYgBvAG8AawAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGgACAP///////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA5AgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////AAAAAAAAAABTAGgAZQBlAHQAMQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgACAQgAAAD//////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkAAADfAwAAAAAAAE0AbwBkAHUAbABlADEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAIBBQAAAAcAAAD/////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwAAANdEAAAAAAAAXwBWAEIAQQBfAFAAUgBPAEoARQBDAFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoAAgECAAAA//////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZAAAA8AkAAAAAAABkAGkAcgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAACAP///////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAAAzAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////AAAAAAAAAABQAFIATwBKAEUAQwBUAHcAbQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAACAP///////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEoAAABWAAAAAAAAAFAAUgBPAEoARQBDAFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAIBAQAAAAsAAAD/////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATAAAAOkBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////wAAAAAAAAAAAQAAAAIAAAADAAAABAAAAAUAAAAGAAAABwAAAAgAAAD+////CgAAAAsAAAAMAAAADQAAAA4AAAAPAAAAEAAAABEAAAASAAAAEwAAABQAAAAVAAAAFgAAABcAAAAYAAAA/v///xoAAAAbAAAAHAAAAB0AAAAeAAAAHwAAACAAAAAhAAAAIgAAACMAAAAkAAAAJQAAACYAAAAnAAAAKAAAACkAAAAqAAAAKwAAACwAAAAtAAAALgAAAC8AAAAwAAAAMQAAADIAAAAzAAAANAAAADUAAAA2AAAANwAAADgAAAA5AAAAOgAAADsAAAA8AAAAPQAAAD4AAAA/AAAAQAAAAP7///9CAAAAQwAAAEQAAABFAAAARgAAAEcAAABIAAAASQAAAP7///9LAAAA/v///00AAABOAAAATwAAAFAAAABRAAAAUgAAAFMAAAD+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8BAAAAAgAAAAMAAAAEAAAABQAAAAYAAAAHAAAACAAAAAkAAAAKAAAA/v///wwAAAANAAAADgAAAA8AAAAQAAAAEQAAABIAAAATAAAAFAAAABUAAAAWAAAAFwAAABgAAAAZAAAAGgAAABsAAAAcAAAAHQAAAB4AAAAfAAAAIAAAACEAAAAiAAAAIwAAACQAAAAlAAAAJgAAACcAAAAoAAAAKQAAACoAAAArAAAALAAAAC0AAAD+////LwAAADAAAAAxAAAA/v////7////9/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w==";
+  const VBA_PROJECT = "0M8R4KGxGuEAAAAAAAAAAAAAAAAAAAAAPgADAP7/CQAGAAAAAAAAAAAAAAABAAAAMgAAAAAAAAAAEAAANgAAAAEAAAD+////AAAAADcAAAD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8B+LEAQXR0cmlidXQAZSBWQl9OYW0AZSA9ICJUaGkAc1dvcmtib28QayINCgqMQmFzAQKMMHswMDAyMFA4MTktABAwAwhDBwAUAhIBJDAwNDZ9gQ18R2xvYmFsAdAQU3BhYwGSRmFsBHNlDGRDcmVhdAhhYmwVH1ByZWSQZWNsYQAGSWQAsQhUcnUNQkV4cG8Ec2UUHFRlbXBsAGF0ZURlcml2AwISkkJ1c3RvbWkGegREAzJPcHRpbwRuIAAvbGljaXQYCgpQACEAJSBTdQRiIAWaX1NoZWUAdENoYW5nZSgAQnlWYWwgU2gAIEFzIE9iamUQY3QsIIMJVGFyKGdldIELUoEUKQoCIAAARGltIGNvBmQALgYMLCB2YWyYb3JpBggCFElmASooSXMgCdcuAa1zKAAiX0Zvcm1hRQBsZW5jaGkiKQAuUmVmZXJzVGpvAjQugVNzAVGAHWUGbkITgR5BZ2dpbwBybmFRdW90ZWFGBUV4aXRBNwIERaBuZCBJZoICU4AuzQQqPdIggiBfQ8IyjSD/QhBGMIMRlSUBGgRAGRpAWU/ASBIaATcAG05vAFtwCnAAbmEBcS5JbnSLAEUAZChDYiwgQUgHNFVuAHoogyZFYCkphiAAXMARaGluZwJPPiAPTcRIgQEAhVSIT3A4ZW4oQ3xLEIUNAAAAAAEWAwAA8AAAANICAADUAAAAAAIAAP/////ZAgAALQMAAAAAAAABAAAAn3BnYQAA//8jAQAAiAAAALYA//8BAQAAAAD/////AAAAAP///////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAADAAAABQAAAAcAAAD//////////wEBCAAAAP////94AAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8AAAAATUUAAP///////wAAAAD//wAAAAD//wEBAAAAAN8A//8AAAAAGAD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////ygAAAACAFNM/////wAAAQBTEP////8AAAEAU5T/////AAAAAAI8/////wAA//8BAQAAAAABAE4AMAB7ADAAMAAwADIAMAA4ADIAMAAtADAAMAAwADAALQAwADAAMAAwAC0AQwAwADAAMAAtADAAMAAwADAAMAAwADAAMAAwADAANAA2AH0AAAAAAAAA/////wEBQAAAAAKA/v//////IAAAAP////8wAAAAAgH//wAAAAAAAAAA//////////8AAAAAAAAAAB0AAAAlAAAA/////0AAAAAAAP//AAABAAAAAAAAAAAA////////////////AAAAAP//////////////////////////AAAAAP//////////////////////////AAAAAAAAAAD//wAA////////AAAAAP///////////////////////////////wAA////////AAAAAAAA3wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7KAQAAAP////8BAQgAAAD/////eAAAAP////8AAAGosABBdHRyaWJ1dABlIFZCX05hbQBlID0gIlNoZUBldDEiDQoK6EIEYXMCdDB7MDAwwDIwODIwLQAgBAgOQwAUAhwBJDAwNDYCfQ18R2xvYmFsIQHEU3BhYwGSRmEIbHNlDGRDcmVhEHRhYmwVH1ByZSBkZWNsYQAGSWQRAKtUcnUNQkV4cAhvc2UUHFRlbXAAbGF0ZURlcmkGdgIkkkJ1c3RvbQxpegREAzIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADMYbUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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Nk0AAAAAAABfAFYAQgBBAF8AUABSAE8ASgBFAEMAVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGgACAQIAAAD//////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAADwCQAAAAAAAGQAaQByAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAIA////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAADMCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////8AAAAAAAAAAFAAUgBPAEoARQBDAFQAdwBtAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUAAIA////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASQAAAFYAAAAAAAAAUABSAE8ASgBFAEMAVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAgEBAAAACwAAAP////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABLAAAA6QEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////AAAAAAAAAAABAAAAAgAAAAMAAAAEAAAABQAAAAYAAAAHAAAA/v///wkAAAAKAAAACwAAAAwAAAANAAAADgAAAA8AAAAQAAAAEQAAABIAAAATAAAAFAAAABUAAAAWAAAAFwAAAP7///8ZAAAAGgAAABsAAAAcAAAAHQAAAB4AAAAfAAAAIAAAACEAAAAiAAAAIwAAACQAAAAlAAAAJgAAACcAAAAoAAAAKQAAACoAAAArAAAALAAAAC0AAAAuAAAALwAAADAAAAAxAAAAMgAAADMAAAA0AAAANQAAADYAAAA3AAAAOAAAADkAAAA6AAAAOwAAADwAAAA9AAAAPgAAAD8AAAD+////QQAAAEIAAABDAAAARAAAAEUAAABGAAAARwAAAEgAAAD+////SgAAAP7///9MAAAATQAAAE4AAABPAAAAUAAAAFEAAABSAAAA/v///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wEAAAACAAAAAwAAAAQAAAAFAAAABgAAAAcAAAAIAAAACQAAAAoAAAD+////DAAAAA0AAAAOAAAADwAAABAAAAARAAAAEgAAABMAAAAUAAAAFQAAABYAAAAXAAAAGAAAABkAAAAaAAAAGwAAABwAAAAdAAAAHgAAAB8AAAAgAAAAIQAAACIAAAAjAAAAJAAAACUAAAAmAAAAJwAAACgAAAApAAAAKgAAACsAAAAsAAAALQAAAC4AAAAvAAAAMAAAADEAAAD+////MwAAADQAAAA1AAAA/v////7////9////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////";
   const VBA_DXF_TEMPLATE = "  0|SECTION|  2|HEADER|  9|$ACADVER|  1|AC1015|  9|$ACADMAINTVER| 70|6|  9|$DWGCODEPAGE|  3|ANSI_1252|  9|$INSBASE| 10|0.0| 20|0.0| 30|0.0|  9|$EXTMIN| 10|@MIN_X@| 20|@MIN_Y@| 30|0.0|  9|$EXTMAX| 10|@MAX_X@| 20|@MAX_Y@| 30|0.0|  9|$LIMMIN| 10|0.0| 20|0.0|  9|$LIMMAX| 10|420.0| 20|297.0|  9|$ORTHOMODE| 70|0|  9|$REGENMODE| 70|1|  9|$FILLMODE| 70|1|  9|$QTEXTMODE| 70|0|  9|$MIRRTEXT| 70|1|  9|$LTSCALE| 40|1.0|  9|$ATTMODE| 70|1|  9|$TEXTSIZE| 40|2.5|  9|$TRACEWID| 40|1.0|  9|$TEXTSTYLE|  7|Standard|  9|$CLAYER|  8|0|  9|$CELTYPE|  6|ByLayer|  9|$CECOLOR| 62|256|  9|$CELTSCALE| 40|1.0|  9|$DISPSILH| 70|0|  9|$DIMSCALE| 40|1.0|  9|$DIMASZ| 40|2.5|  9|$DIMEXO| 40|0.625|  9|$DIMDLI| 40|3.75|  9|$DIMRND| 40|0.0|  9|$DIMDLE| 40|0.0|  9|$DIMEXE| 40|1.25|  9|$DIMTP| 40|0.0|  9|$DIMTM| 40|0.0|  9|$DIMTXT| 40|2.5|  9|$DIMCEN| 40|2.5|  9|$DIMTSZ| 40|0.0|  9|$DIMTOL| 70|0|  9|$DIMLIM| 70|0|  9|$DIMTIH| 70|0|  9|$DIMTOH| 70|0|  9|$DIMSE1| 70|0|  9|$DIMSE2| 70|0|  9|$DIMTAD| 70|1|  9|$DIMZIN| 70|8|  9|$DIMBLK|  1||  9|$DIMASO| 70|1|  9|$DIMSHO| 70|1|  9|$DIMPOST|  1||  9|$DIMAPOST|  1||  9|$DIMALT| 70|0|  9|$DIMALTD| 70|3|  9|$DIMALTF| 40|0.03937007874|  9|$DIMLFAC| 40|1.0|  9|$DIMTOFL| 70|1|  9|$DIMTVP| 40|0.0|  9|$DIMTIX| 70|0|  9|$DIMSOXD| 70|0|  9|$DIMSAH| 70|0|  9|$DIMBLK1|  1||  9|$DIMBLK2|  1||  9|$DIMSTYLE|  2|FORMA|  9|$DIMCLRD| 70|0|  9|$DIMCLRE| 70|0|  9|$DIMCLRT| 70|0|  9|$DIMTFAC| 40|1.0|  9|$DIMGAP| 40|0.625|  9|$DIMJUST| 70|0|  9|$DIMSD1| 70|0|  9|$DIMSD2| 70|0|  9|$DIMTOLJ| 70|0|  9|$DIMTZIN| 70|8|  9|$DIMALTZ| 70|0|  9|$DIMALTTZ| 70|0|  9|$DIMUPT| 70|0|  9|$DIMDEC| 70|2|  9|$DIMTDEC| 70|2|  9|$DIMALTU| 70|2|  9|$DIMALTTD| 70|3|  9|$DIMTXSTY|  7|Standard|  9|$DIMAUNIT| 70|0|  9|$DIMADEC| 70|0|  9|$DIMALTRND| 40|0.0|  9|$DIMAZIN| 70|0|  9|$DIMDSEP| 70|44|  9|$DIMATFIT| 70|3|  9|$DIMFRAC| 70|0|  9|$DIMLDRBLK|  1||  9|$DIMLUNIT| 70|2|  9|$DIMLWD| 70|-2|  9|$DIMLWE| 70|-2|  9|$DIMTMOVE| 70|0|  9|$LUNITS| 70|2|  9|$LUPREC| 70|4|  9|$SKETCHINC| 40|1.0|  9|$FILLETRAD| 40|10.0|  9|$AUNITS| 70|0|  9|$AUPREC| 70|2|  9|$MENU|  1|.|  9|$ELEVATION| 40|0.0|  9|$PELEVATION| 40|0.0|  9|$THICKNESS| 40|0.0|  9|$LIMCHECK| 70|0|  9|$CHAMFERA| 40|0.0|  9|$CHAMFERB| 40|0.0|  9|$CHAMFERC| 40|0.0|  9|$CHAMFERD| 40|0.0|  9|$SKPOLY| 70|0|  9|$TDCREATE| 40|2461372.5258101854|  9|$TDUCREATE| 40|2458532.153996898|  9|$TDUPDATE| 40|2461372.5258101854|  9|$TDUUPDATE| 40|2458532.1544311|  9|$TDINDWG| 40|0.0|  9|$TDUSRTIMER| 40|0.0|  9|$USRTIMER| 70|1|  9|$ANGBASE| 50|0.0|  9|$ANGDIR| 70|0|  9|$PDMODE| 70|0|  9|$PDSIZE| 40|0.0|  9|$PLINEWID| 40|0.0|  9|$SPLFRAME| 70|0|  9|$SPLINETYPE| 70|6|  9|$SPLINESEGS| 70|8|  9|$HANDSEED|  5|FFFFF|  9|$SURFTAB1| 70|6|  9|$SURFTAB2| 70|6|  9|$SURFTYPE| 70|6|  9|$SURFU| 70|6|  9|$SURFV| 70|6|  9|$UCSBASE|  2||  9|$UCSNAME|  2||  9|$UCSORG| 10|0.0| 20|0.0| 30|0.0|  9|$UCSXDIR| 10|1.0| 20|0.0| 30|0.0|  9|$UCSYDIR| 10|0.0| 20|1.0| 30|0.0|  9|$UCSORTHOREF|  2||  9|$UCSORTHOVIEW| 70|0|  9|$UCSORGTOP| 10|0.0| 20|0.0| 30|0.0|  9|$UCSORGBOTTOM| 10|0.0| 20|0.0| 30|0.0|  9|$UCSORGLEFT| 10|0.0| 20|0.0| 30|0.0|  9|$UCSORGRIGHT| 10|0.0| 20|0.0| 30|0.0|  9|$UCSORGFRONT| 10|0.0| 20|0.0| 30|0.0|  9|$UCSORGBACK| 10|0.0| 20|0.0| 30|0.0|  9|$PUCSBASE|  2||  9|$PUCSNAME|  2||  9|$PUCSORG| 10|0.0| 20|0.0| 30|0.0|  9|$PUCSXDIR| 10|1.0| 20|0.0| 30|0.0|  9|$PUCSYDIR| 10|0.0| 20|1.0| 30|0.0|  9|$PUCSORTHOREF|  2||  9|$PUCSORTHOVIEW| 70|0|  9|$PUCSORGTOP| 10|0.0| 20|0.0| 30|0.0|  9|$PUCSORGBOTTOM| 10|0.0| 20|0.0| 30|0.0|  9|$PUCSORGLEFT| 10|0.0| 20|0.0| 30|0.0|  9|$PUCSORGRIGHT| 10|0.0| 20|0.0| 30|0.0|  9|$PUCSORGFRONT| 10|0.0| 20|0.0| 30|0.0|  9|$PUCSORGBACK| 10|0.0| 20|0.0| 30|0.0|  9|$USERI1| 70|0|  9|$USERI2| 70|0|  9|$USERI3| 70|0|  9|$USERI4| 70|0|  9|$USERI5| 70|0|  9|$USERR1| 40|0.0|  9|$USERR2| 40|0.0|  9|$USERR3| 40|0.0|  9|$USERR4| 40|0.0|  9|$USERR5| 40|0.0|  9|$WORLDVIEW| 70|1|  9|$SHADEDGE| 70|3|  9|$SHADEDIF| 70|70|  9|$TILEMODE| 70|1|  9|$MAXACTVP| 70|64|  9|$PINSBASE| 10|0.0| 20|0.0| 30|0.0|  9|$PLIMCHECK| 70|0|  9|$PEXTMIN| 10|1e+20| 20|1e+20| 30|1e+20|  9|$PEXTMAX| 10|-1e+20| 20|-1e+20| 30|-1e+20|  9|$PLIMMIN| 10|0.0| 20|0.0|  9|$PLIMMAX| 10|420.0| 20|297.0|  9|$UNITMODE| 70|0|  9|$VISRETAIN| 70|1|  9|$PLINEGEN| 70|0|  9|$PSLTSCALE| 70|1|  9|$TREEDEPTH| 70|3020|  9|$CMLSTYLE|  2|Standard|  9|$CMLJUST| 70|0|  9|$CMLSCALE| 40|20.0|  9|$PROXYGRAPHICS| 70|1|  9|$MEASUREMENT| 70|1|  9|$CELWEIGHT|370|-1|  9|$ENDCAPS|280|0|  9|$JOINSTYLE|280|0|  9|$LWDISPLAY|290|0|  9|$INSUNITS| 70|@UNITS@|  9|$HYPERLINKBASE|  1||  9|$STYLESHEET|  1||  9|$XEDIT|290|1|  9|$CEPSNTYPE|380|0|  9|$PSTYLEMODE|290|1|  9|$FINGERPRINTGUID|  2|{2954CD02-A164-4C46-8834-7FE92C11B6D1}|  9|$VERSIONGUID|  2|{370043ED-C8E2-4F36-A98F-A07180996F20}|  9|$EXTNAMES|290|1|  9|$PSVPSCALE| 40|0.0|  9|$OLESTARTUP|290|0|  0|ENDSEC|  0|SECTION|  2|CLASSES|  0|CLASS|  1|ACDBDICTIONARYWDFLT|  2|AcDbDictionaryWithDefault|  3|ObjectDBX Classes| 90|0|280|0|281|0|  0|CLASS|  1|SUN|  2|AcDbSun|  3|SCENEOE| 90|1153|280|0|281|0|  0|CLASS|  1|VISUALSTYLE|  2|AcDbVisualStyle|  3|ObjectDBX Classes| 90|4095|280|0|281|0|  0|CLASS|  1|MATERIAL|  2|AcDbMaterial|  3|ObjectDBX Classes| 90|1153|280|0|281|0|  0|CLASS|  1|SCALE|  2|AcDbScale|  3|ObjectDBX Classes| 90|1153|280|0|281|0|  0|CLASS|  1|TABLESTYLE|  2|AcDbTableStyle|  3|ObjectDBX Classes| 90|4095|280|0|281|0|  0|CLASS|  1|MLEADERSTYLE|  2|AcDbMLeaderStyle|  3|ACDB_MLEADERSTYLE_CLASS| 90|4095|280|0|281|0|  0|CLASS|  1|DICTIONARYVAR|  2|AcDbDictionaryVar|  3|ObjectDBX Classes| 90|0|280|0|281|0|  0|CLASS|  1|CELLSTYLEMAP|  2|AcDbCellStyleMap|  3|ObjectDBX Classes| 90|1152|280|0|281|0|  0|CLASS|  1|MENTALRAYRENDERSETTINGS|  2|AcDbMentalRayRenderSettings|  3|SCENEOE| 90|1024|280|0|281|0|  0|CLASS|  1|ACDBDETAILVIEWSTYLE|  2|AcDbDetailViewStyle|  3|ObjectDBX Classes| 90|1025|280|0|281|0|  0|CLASS|  1|ACDBSECTIONVIEWSTYLE|  2|AcDbSectionViewStyle|  3|ObjectDBX Classes| 90|1025|280|0|281|0|  0|CLASS|  1|RASTERVARIABLES|  2|AcDbRasterVariables|  3|ISM| 90|0|280|0|281|0|  0|CLASS|  1|ACDBPLACEHOLDER|  2|AcDbPlaceHolder|  3|ObjectDBX Classes| 90|0|280|0|281|0|  0|CLASS|  1|LAYOUT|  2|AcDbLayout|  3|ObjectDBX Classes| 90|0|280|0|281|0|  0|ENDSEC|  0|SECTION|  2|TABLES|  0|TABLE|  2|VPORT|  5|8|330|0|100|AcDbSymbolTable| 70|1|  0|VPORT|  5|23|330|8|100|AcDbSymbolTableRecord|100|AcDbViewportTableRecord|  2|*Active| 70|0| 10|0.0| 20|0.0| 11|1.0| 21|1.0| 12|@VIEW_X@| 22|@VIEW_Y@| 13|0.0| 23|0.0| 14|0.5| 24|0.5| 15|0.5| 25|0.5| 16|0.0| 26|0.0| 36|1.0| 17|0.0| 27|0.0| 37|0.0| 40|@VIEW_HEIGHT@| 41|@VIEW_ASPECT@| 42|50.0| 43|0.0| 44|0.0| 50|0.0| 51|0.0| 71|0| 72|1000| 73|1| 74|3| 75|0| 76|0| 77|0| 78|0|281|0| 65|0|146|0.0|  0|ENDTAB|  0|TABLE|  2|LTYPE|  5|2|330|0|100|AcDbSymbolTable| 70|3|  0|LTYPE|  5|24|330|2|100|AcDbSymbolTableRecord|100|AcDbLinetypeTableRecord|  2|ByBlock| 70|0|  3|| 72|65| 73|0| 40|0.0|  0|LTYPE|  5|25|330|2|100|AcDbSymbolTableRecord|100|AcDbLinetypeTableRecord|  2|ByLayer| 70|0|  3|| 72|65| 73|0| 40|0.0|  0|LTYPE|  5|26|330|2|100|AcDbSymbolTableRecord|100|AcDbLinetypeTableRecord|  2|Continuous| 70|0|  3|| 72|65| 73|0| 40|0.0|  0|ENDTAB|  0|TABLE|  2|LAYER|  5|1|330|0|100|AcDbSymbolTable| 70|@COUNT_LAYER@2|  0|LAYER|  5|27|330|1|100|AcDbSymbolTableRecord|100|AcDbLayerTableRecord|  2|0| 70|0| 62|7|  6|Continuous|370|-3|390|13|  0|LAYER|  5|28|330|1|100|AcDbSymbolTableRecord|100|AcDbLayerTableRecord|  2|Defpoints| 70|0| 62|7|  6|Continuous|290|0|370|-3|390|13|@LAYER@|  0|ENDTAB|  0|TABLE|  2|STYLE|  5|5|330|0|100|AcDbSymbolTable| 70|1|  0|STYLE|  5|29|330|5|100|AcDbSymbolTableRecord|100|AcDbTextStyleTableRecord|  2|Standard| 70|0| 40|0.0| 41|1.0| 50|0.0| 71|0| 42|2.5|  3|txt|  4||  0|ENDTAB|  0|TABLE|  2|VIEW|  5|7|330|0|100|AcDbSymbolTable| 70|0|  0|ENDTAB|  0|TABLE|  2|UCS|  5|6|330|0|100|AcDbSymbolTable| 70|0|  0|ENDTAB|  0|TABLE|  2|APPID|  5|3|330|0|100|AcDbSymbolTable| 70|3|  0|APPID|  5|2A|330|3|100|AcDbSymbolTableRecord|100|AcDbRegAppTableRecord|  2|ACAD| 70|0|  0|APPID|  5|30|330|3|100|AcDbSymbolTableRecord|100|AcDbRegAppTableRecord|  2|HATCHBACKGROUNDCOLOR| 70|0|  0|APPID|  5|31|330|3|100|AcDbSymbolTableRecord|100|AcDbRegAppTableRecord|  2|EZDXF| 70|0|  0|ENDTAB|  0|TABLE|  2|DIMSTYLE|  5|4|330|0|100|AcDbSymbolTable| 70|2|100|AcDbDimStyleTable|  0|DIMSTYLE|105|2B|330|4|100|AcDbSymbolTableRecord|100|AcDbDimStyleTableRecord|  2|Standard| 70|0|  3||  4|| 40|1.0| 41|2.5| 42|0.625| 43|3.75| 44|1.25| 45|0.0| 46|0.0| 47|0.0| 48|0.0|140|2.5|141|2.5|142|0.0|143|0.03937007874|144|1.0|145|0.0|146|1.0|147|0.625|148|0.0| 71|0| 72|0| 73|0| 74|0| 75|0| 76|0| 77|1| 78|8| 79|3|170|0|171|3|172|1|173|0|174|0|175|0|176|0|177|0|178|0|179|2|271|2|272|2|273|2|274|3|275|0|276|0|277|2|278|44|279|0|280|0|281|0|282|0|283|0|284|8|285|0|286|0|288|0|289|3|371|-2|372|-2|  0|DIMSTYLE|105|2F|330|4|100|AcDbSymbolTableRecord|100|AcDbDimStyleTableRecord|  2|FORMA| 70|0|  3||  4|| 40|1.0| 41|1.5| 42|0.625| 43|3.75| 44|1.25| 45|0.0| 46|0.0| 47|0.0| 48|0.0|140|2.5|141|2.5|142|0.0|143|0.03937007874|144|1.0|145|0.0|146|1.0|147|0.625|148|0.0| 71|0| 72|0| 73|0| 74|0| 75|0| 76|0| 77|1| 78|8| 79|3|170|0|171|3|172|1|173|0|174|0|175|0|176|0|177|0|178|0|179|2|271|2|272|2|273|2|274|3|275|0|276|0|277|2|278|44|279|0|280|0|281|0|282|0|283|0|284|8|285|0|286|0|288|0|289|3|340|29|371|-2|372|-2|  0|ENDTAB|  0|TABLE|  2|BLOCK_RECORD|  5|9|330|0|100|AcDbSymbolTable| 70|@COUNT_BLOCK_RECORD@2|  0|BLOCK_RECORD|  5|17|330|9|100|AcDbSymbolTableRecord|100|AcDbBlockTableRecord|  2|*Model_Space|340|1A|  0|BLOCK_RECORD|  5|1B|330|9|100|AcDbSymbolTableRecord|100|AcDbBlockTableRecord|  2|*Paper_Space|340|1E|@BLOCK_RECORD@|  0|ENDTAB|  0|ENDSEC|  0|SECTION|  2|BLOCKS|  0|BLOCK|  5|18|330|17|100|AcDbEntity|  8|0|100|AcDbBlockBegin|  2|*Model_Space| 70|0| 10|0.0| 20|0.0| 30|0.0|  3|*Model_Space|  1||  0|ENDBLK|  5|19|330|17|100|AcDbEntity|  8|0|100|AcDbBlockEnd|  0|BLOCK|  5|1C|330|1B|100|AcDbEntity|  8|0|100|AcDbBlockBegin|  2|*Paper_Space| 70|0| 10|0.0| 20|0.0| 30|0.0|  3|*Paper_Space|  1||  0|ENDBLK|  5|1D|330|1B|100|AcDbEntity|  8|0|100|AcDbBlockEnd|@BLOCKS@|  0|ENDSEC|  0|SECTION|  2|ENTITIES|@ENTITIES@|  0|ENDSEC|  0|SECTION|  2|OBJECTS|  0|DICTIONARY|  5|A|330|0|100|AcDbDictionary|281|1|  3|ACAD_COLOR|350|B|  3|ACAD_GROUP|350|C|  3|ACAD_LAYOUT|350|D|  3|ACAD_MATERIAL|350|E|  3|ACAD_MLEADERSTYLE|350|F|  3|ACAD_MLINESTYLE|350|10|  3|ACAD_PLOTSETTINGS|350|11|  3|ACAD_PLOTSTYLENAME|350|12|  3|ACAD_SCALELIST|350|14|  3|ACAD_TABLESTYLE|350|15|  3|ACAD_VISUALSTYLE|350|16|  3|EZDXF_META|350|2D|  0|DICTIONARY|  5|B|330|A|100|AcDbDictionary|281|1|  0|DICTIONARY|  5|C|330|A|100|AcDbDictionary|281|1|  0|DICTIONARY|  5|D|330|A|100|AcDbDictionary|281|1|  3|Model|350|1A|  3|Layout1|350|1E|  0|DICTIONARY|  5|E|330|A|100|AcDbDictionary|281|1|  3|ByBlock|350|1F|  3|ByLayer|350|20|  3|Global|350|21|  0|DICTIONARY|  5|F|330|A|100|AcDbDictionary|281|1|  3|Standard|350|2C|  0|DICTIONARY|  5|10|330|A|100|AcDbDictionary|281|1|  3|Standard|350|22|  0|DICTIONARY|  5|11|330|A|100|AcDbDictionary|281|1|  0|ACDBDICTIONARYWDFLT|  5|12|330|A|100|AcDbDictionary|281|1|  3|Normal|350|13|100|AcDbDictionaryWithDefault|340|13|  0|ACDBPLACEHOLDER|  5|13|330|12|  0|DICTIONARY|  5|14|330|A|100|AcDbDictionary|281|1|  0|DICTIONARY|  5|15|330|A|100|AcDbDictionary|281|1|  0|DICTIONARY|  5|16|330|A|100|AcDbDictionary|281|1|  0|LAYOUT|  5|1A|330|D|100|AcDbPlotSettings|  1||  4|A3|  6|| 40|7.5| 41|20.0| 42|7.5| 43|20.0| 44|420.0| 45|297.0| 46|0.0| 47|0.0| 48|0.0| 49|0.0|140|0.0|141|0.0|142|1.0|143|1.0| 70|1024| 72|1| 73|0| 74|5|  7|| 75|16| 76|0| 77|2| 78|300|147|1.0|148|0.0|149|0.0|100|AcDbLayout|  1|Model| 70|1| 71|0| 10|0.0| 20|0.0| 11|420.0| 21|297.0| 12|0.0| 22|0.0| 32|0.0| 14|@MIN_X@| 24|@MIN_Y@| 34|0.0| 15|@MAX_X@| 25|@MAX_Y@| 35|0.0|146|0.0| 13|0.0| 23|0.0| 33|0.0| 16|1.0| 26|0.0| 36|0.0| 17|0.0| 27|1.0| 37|0.0| 76|1|330|17|  0|LAYOUT|  5|1E|330|D|100|AcDbPlotSettings|  1||  4|A3|  6|| 40|7.5| 41|20.0| 42|7.5| 43|20.0| 44|420.0| 45|297.0| 46|0.0| 47|0.0| 48|0.0| 49|0.0|140|0.0|141|0.0|142|1.0|143|1.0| 70|0| 72|1| 73|0| 74|5|  7|| 75|16| 76|0| 77|2| 78|300|147|1.0|148|0.0|149|0.0|100|AcDbLayout|  1|Layout1| 70|1| 71|1| 10|0.0| 20|0.0| 11|420.0| 21|297.0| 12|0.0| 22|0.0| 32|0.0| 14|1e+20| 24|1e+20| 34|1e+20| 15|-1e+20| 25|-1e+20| 35|-1e+20|146|0.0| 13|0.0| 23|0.0| 33|0.0| 16|1.0| 26|0.0| 36|0.0| 17|0.0| 27|1.0| 37|0.0| 76|1|330|1B|  0|MATERIAL|  5|1F|102|{ACAD_REACTORS|330|E|102|}|330|E|100|AcDbMaterial|  1|ByBlock|  2|| 70|0| 40|1.0| 71|1| 41|1.0| 91|-1023410177| 42|1.0| 72|1|  3|| 73|1| 74|1| 75|1| 44|0.5| 73|0| 45|1.0| 46|1.0| 77|1|  4|| 78|1| 79|1|170|1| 48|1.0|171|1|  6||172|1|173|1|174|1|140|1.0|141|1.0|175|1|  7||176|1|177|1|178|1|143|1.0|179|1|  8||270|1|271|1|272|1|145|1.0|146|1.0|273|1|  9||274|1|275|1|276|1| 42|1.0| 72|1|  3|| 73|1| 74|1| 75|1| 94|63|  0|MATERIAL|  5|20|102|{ACAD_REACTORS|330|E|102|}|330|E|100|AcDbMaterial|  1|ByLayer|  2|| 70|0| 40|1.0| 71|1| 41|1.0| 91|-1023410177| 42|1.0| 72|1|  3|| 73|1| 74|1| 75|1| 44|0.5| 73|0| 45|1.0| 46|1.0| 77|1|  4|| 78|1| 79|1|170|1| 48|1.0|171|1|  6||172|1|173|1|174|1|140|1.0|141|1.0|175|1|  7||176|1|177|1|178|1|143|1.0|179|1|  8||270|1|271|1|272|1|145|1.0|146|1.0|273|1|  9||274|1|275|1|276|1| 42|1.0| 72|1|  3|| 73|1| 74|1| 75|1| 94|63|  0|MATERIAL|  5|21|102|{ACAD_REACTORS|330|E|102|}|330|E|100|AcDbMaterial|  1|Global|  2|| 70|0| 40|1.0| 71|1| 41|1.0| 91|-1023410177| 42|1.0| 72|1|  3|| 73|1| 74|1| 75|1| 44|0.5| 73|0| 45|1.0| 46|1.0| 77|1|  4|| 78|1| 79|1|170|1| 48|1.0|171|1|  6||172|1|173|1|174|1|140|1.0|141|1.0|175|1|  7||176|1|177|1|178|1|143|1.0|179|1|  8||270|1|271|1|272|1|145|1.0|146|1.0|273|1|  9||274|1|275|1|276|1| 42|1.0| 72|1|  3|| 73|1| 74|1| 75|1| 94|63|  0|MLINESTYLE|  5|22|102|{ACAD_REACTORS|330|10|102|}|330|10|100|AcDbMlineStyle|  2|Standard| 70|0|  3|| 62|256| 51|90.0| 52|90.0| 71|2| 49|0.5| 62|256|  6|BYLAYER| 49|-0.5| 62|256|  6|BYLAYER|  0|MLEADERSTYLE|  5|2C|102|{ACAD_REACTORS|330|F|102|}|330|F|100|AcDbMLeaderStyle|179|2|170|2|171|1|172|0| 90|2| 40|0.0| 41|0.0|173|1| 91|-1056964608| 92|-2|290|1| 42|2.0|291|1| 43|8.0|  3|Standard| 44|4.0|300||342|29|174|1|175|1|176|0|178|1| 93|-1056964608| 45|4.0|292|0|297|0| 46|4.0| 94|-1056964608| 47|1.0| 49|1.0|140|1.0|294|1|141|0.0|177|0|142|1.0|295|0|296|0|143|3.75|271|0|272|9|273|9|  0|DICTIONARY|  5|2D|330|A|100|AcDbDictionary|280|1|281|1|  3|CREATED_BY_EZDXF|350|2E|  3|WRITTEN_BY_EZDXF|350|32|  0|DICTIONARYVAR|  5|2E|330|2D|100|DictionaryVariables|280|0|  1|1.4.5 @ 2026-11-27T11:37:10.429534+00:00|  0|DICTIONARYVAR|  5|32|330|2D|100|DictionaryVariables|280|0|  1|1.4.5 @ 2026-11-27T11:37:10.430113+00:00|  0|ENDSEC|  0|EOF";
   const xml = value => String(value).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g, '').replace(/[&<>"']/g, c => (
     {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&apos;'}[c]
@@ -7379,139 +7379,183 @@ window.FormaExcelExport = (() => {
     return result;
   };
 
-  function workbookSheet(doc, result, {inputs,fixed,calculated}, modelParts, valueOrder) {
-    const params = new Map(doc.params.map(p => [p.id, p]));
-    const choices = new Map((doc.choiceParams || []).map(p => [p.id, p]));
-    const positive = new Set(doc.dimensions.filter(d => d.driving && d.kind !== 'computed').map(d => d.param));
+  function sheetRows() {
     const rows = new Map();
-    const heights = new Map([[1,32],[2,22],[4,20],[5,18],[6,20],[7,20],[8,23]]);
-    const validations = [];
+    const heights = new Map();
     function cell(c, r, value, style, formula) {
       if (!rows.has(r)) rows.set(r, new Map());
       const attributes = ' r="' + col(c) + r + '"' + (style ? ' s="' + style + '"' : '');
+      const numeric = typeof value === 'number';
       let content;
       if (formula) {
-        const type = typeof value === 'number' ? '' : ' t="str"';
-        content = type + '><f>' + xml(formula) + '</f><v>' + literal(value) + '</v>';
+        content = (numeric ? '' : ' t="str"') + '><f>' + xml(formula) + '</f><v>' + literal(value) + '</v>';
       } else {
-        content = typeof value === 'number'
-          ? '><v>' + value + '</v>'
-          : ' t="inlineStr"><is><t xml:space="preserve">' + literal(value) + '</t></is>';
+        content = numeric ? '><v>' + value + '</v>' : ' t="inlineStr"><is><t xml:space="preserve">' + literal(value) + '</t></is>';
       }
       rows.get(r).set(c, '<c' + attributes + content + '</c>');
     }
-    function validation(type, row, formula1, formula2, message) {
-      validations.push('<dataValidation type="' + type + '" errorStyle="stop" allowBlank="0" showErrorMessage="1" error="' +
-        xml(message) + '" sqref="B' + row + '"><formula1>' + xml(formula1) + '</formula1>' +
-        (formula2 === undefined ? '' : '<formula2>' + xml(formula2) + '</formula2>') + '</dataValidation>');
+    function markup() {
+      return '<sheetData>' + [...rows].sort(([a],[b])=>a-b).map(([row,cells]) =>
+        '<row r="'+row+'"'+(heights.has(row)?' ht="'+heights.get(row)+'" customHeight="1"':'')+'>'+
+        [...cells].sort(([a],[b])=>a-b).map(([,entry])=>entry).join('')+'</row>'
+      ).join('') + '</sheetData>';
     }
+    return {cell,heights,markup};
+  }
+
+  const sheetRoot = '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
+  const merges = ranges => '<mergeCells count="'+ranges.length+'">'+ranges.map(ref=>'<mergeCell ref="'+ref+'"/>').join('')+'</mergeCells>';
+  const columns = (widths,textColumns=new Set()) => '<cols>'+widths.map((width,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+width+'" customWidth="1"'+(textColumns.has(i+1)?' style="9"':'')+'/>').join('')+'</cols>';
+  function validation(type, address, formula1, formula2, message) {
+    return '<dataValidation type="'+type+'" errorStyle="stop" allowBlank="0" showErrorMessage="1" error="'+xml(message)+
+      '" sqref="'+address+'"><formula1>'+xml(formula1)+'</formula1>'+
+      (formula2===undefined?'':'<formula2>'+xml(formula2)+'</formula2>')+'</dataValidation>';
+  }
+
+  function workbookSheet(doc, result, {inputs,fixed,calculated}, model, listSources, define) {
+    const params = new Map(doc.params.map(p=>[p.id,p]));
+    const choices = new Map((doc.choiceParams||[]).map(p=>[p.id,p]));
+    const {cell,heights,markup} = sheetRows();
+    const validations = [];
     cell(1,1,doc.name,1);
     cell(1,2,'Parametri del disegno DXF',2);
-    cell(1,4,'Modifica le celle azzurre',6);
-    cell(1,6,'Modifica i parametri e premi Crea DXF per salvare il disegno. Abilita le macro in Excel desktop.',2);
-    ['Parametro / Quota','Valore','Unità','Descrizione'].forEach((label,i) => cell(i+1,8,label,5));
-    modelParts.forEach((part,i) => cell(6,i+1,part));
-    cell(8,1,X.filename(doc.name)+'.dxf');
-    cell(8,3,inputs.length);
-    cell(8,4,modelParts.length);
-    cell(8,5,calculated.length);
+    cell(1,5,'Celle azzurre modificabili · Opzioni e valori associati nel foglio Elenchi.',7);
+    cell(1,6,'Le quote misurate sul disegno si aggiornano con le macro attive.',7,'_FormaStato');
+    [31,22,22,18,22,23].forEach((height,i)=>heights.set(i+1,height));
+    let row = 8;
 
-    let nextColumn = 11;
-    const fixedFormulas = new Map();
-    const originalInputChecks = [];
-    const unit = p => {
-      const quantity = window.FormaUnits.quantity(doc,p);
-      return quantity === 'scalar' ? '' : quantity === 'angle' ? '°' : doc.units;
-    };
-    function visibleRow(row, p, value, style, units, formula) {
-      heights.set(row, p.label && p.label.length > 60 ? 48 : p.label && p.label.length > 36 ? 32 : 21);
+    function section(title) {
+      [title,'Valore','Unità','Descrizione'].forEach((label,i)=>cell(i+1,row,label,5));
+      heights.set(row++,22);
+    }
+    function visibleRow(p, value, style, description, formula) {
+      const quantity = choices.has(p.id)?'scalar':window.FormaUnits.quantity(doc,p);
+      const units = quantity==='scalar'?'':quantity==='angle'?'°':doc.units;
       cell(1,row,p.id,6);
       cell(2,row,value,style,formula);
       cell(3,row,units,2);
-      if (p.label && p.label !== p.id) cell(4,row,p.label,7);
+      if (description) cell(4,row,description,7);
+      heights.set(row,Math.max(22,15*Math.ceil((description||'').length/50)));
+      const entry = model.byId.get(p.id);
+      if (entry.name) define(entry.name,"'Parametri'!$B$"+row,false);
+      row++;
     }
-    inputs.forEach((id,index) => {
-      const row = index + 9, choice = choices.get(id);
+    function empty(text) {
+      cell(1,row++,text,2);
+    }
+    section('Parametri');
+    for (const id of inputs) {
+      const choice = choices.get(id);
       if (choice) {
-        const listColumn = nextColumn++;
-        const count = choice.choices.length;
-        const selectedIndex = choice.choices.findIndex(option => option.id === choice.selectedId);
-        const list = '$' + col(listColumn) + '$1:$' + col(listColumn) + '$' + count;
-        choice.choices.forEach((option,i) => cell(listColumn,i+1,option.label));
-        visibleRow(row,choice,choice.choices[selectedIndex].label,8,'');
-        validation('list',row,list,undefined,'Seleziona una voce del menu.');
-        cell(8,row,'E');
-        cell(10,row,selectedIndex);
-        originalInputChecks.push('(I'+row+'-1)=J'+row);
-        cell(9,row,selectedIndex+1,0,
-          'IF(B'+row+'="",NA(),MATCH(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B'+row+',"~","~~"),"*","~*"),"?","~?"),'+list+',0))');
-        for (const target of choice.targets) {
-          const valueColumn = nextColumn++;
-          const letter = col(valueColumn);
-          choice.choices.forEach((option,i) => cell(valueColumn,i+1,option.values[target]));
-          fixedFormulas.set(target,'INDEX($'+letter+'$1:$'+letter+'$'+count+',$I$'+row+')');
-        }
+        validations.push(validation('list','B'+row,listSources.get(id).dropdown,undefined,'Seleziona una voce dal foglio Elenchi.'));
+        visibleRow(choice,choice.choices.find(option=>option.id===choice.selectedId).label,8,choice.label!==id?choice.label:'');
       } else {
-        const p = params.get(id);
-        visibleRow(row,p,p.value,3,unit(p));
-        cell(8,row,positive.has(id) ? 'P' : 'N');
-        cell(10,row,p.value);
-        originalInputChecks.push('ISNUMBER(B'+row+')','B'+row+'=J'+row);
-        validation('decimal',row,positive.has(id) ? '0' : '-10000000000','10000000000','Inserisci un numero valido.');
+        const p = params.get(id),entry = model.byId.get(id);
+        validations.push(validation('decimal','B'+row,entry.kind==='P'?'0':'-10000000000','10000000000','Inserisci un numero valido.'));
+        visibleRow(p,p.value,3,p.label!==id?p.label:'');
       }
-    });
-
-    const fixedRow = 10 + inputs.length;
-    cell(1,fixedRow,'Quote fisse',5);
-    cell(2,fixedRow,'Valore',5);
-    cell(3,fixedRow,'Unità',5);
-    cell(4,fixedRow,'Descrizione',5);
-    heights.set(fixedRow,23);
-    for (const [index,p] of fixed.entries()) {
-      visibleRow(fixedRow+1+index,p,p.value,4,unit(p),fixedFormulas.get(p.id));
     }
-    if (!fixed.length) cell(1,fixedRow+1,'Nessuna quota fissa',2);
-
-    const calculatedRow = fixedRow + Math.max(fixed.length,1) + 2;
-    const noteRow = calculatedRow + 1;
-    ['Quote calcolate','Valore','Unità','Formula in Forma'].forEach((label,i) => cell(i+1,calculatedRow,label,5));
-    heights.set(calculatedRow,23);
-    heights.set(noteRow,42);
-    cell(8,2,noteRow);
-    const originalNote = 'Quote aggiornate con i parametri correnti.';
-    const changedNote = 'Quote da aggiornare. Abilita le macro e premi Crea DXF oppure modifica un parametro.';
-    // Group comparisons to stay within Excel's per-function argument limit.
-    const checkGroups = [];
-    for (let i=0;i<originalInputChecks.length;i+=50) {
-      checkGroups.push('AND('+originalInputChecks.slice(i,i+50).join(',')+')');
+    if (!inputs.length) empty('Nessun parametro modificabile');
+    row++;
+    section('Quote fisse');
+    for (const p of fixed) {
+      const owner = E.choiceOwner(doc,p.id);
+      const source = owner && listSources.get(owner.id);
+      let formula;
+      if (source) {
+        const selected = model.byId.get(owner.id).name;
+        const lookup = 'SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('+selected+',"~","~~"),"*","~*"),"?","~?")';
+        const target = 'INDEX('+source.targets.get(p.id)+',MATCH('+lookup+','+source.labels+',0))';
+        formula = 'IF(ISNUMBER('+target+'),'+target+',NA())';
+      }
+      visibleRow(p,result.params[p.id],4,source?'Da elenco '+owner.id:p.label!==p.id?p.label:'',formula);
     }
-    if (checkGroups.length) {
-      cell(8,7,1,'','IF(IFERROR(AND('+checkGroups.join(',')+'),FALSE),1,0)');
-    } else {
-      cell(8,7,1);
+    if (!fixed.length) empty('Nessuna quota fissa');
+    row++;
+    section('Quote calcolate');
+    for (const id of calculated) {
+      const p = params.get(id), entry = model.byId.get(id);
+      visibleRow(p,result.params[id],entry.formula?3:4,
+        entry.formula?'Formula Excel modificabile':'VBA · '+(p.kind==='driven'?'misurata sul disegno':E.parameterExpression(p)),entry.formula);
     }
-    const noteFormula = 'IF(H6<>"",H6,IF(H7=1,"'+originalNote+'","'+changedNote+'"))';
-    cell(1,noteRow,calculated.length?originalNote:'Nessuna quota calcolata.',7,calculated.length?noteFormula:undefined);
-    for (const [index,id] of calculated.entries()) {
-      const p = params.get(id), row = noteRow+index+1;
-      const expression = E.parameterExpression(p);
-      const formulaText = '= '+expression;
-      visibleRow(row,p,result.params[id],4,unit(p));
-      cell(9,row,valueOrder.indexOf(id));
-      cell(4,row,formulaText,7);
-      heights.set(row,Math.max(21,15*Math.ceil(formulaText.length/38)));
-    }
-
-    const sheetRows = [...rows].sort((a,b) => a[0]-b[0]).map(([r, cells]) => (
-      '<row r="'+r+'"'+(heights.has(r) ? ' ht="'+heights.get(r)+'" customHeight="1"' : '')+'>'+
-      [...cells].sort((a,b) => a[0]-b[0]).map(([,content]) => content).join('')+'</row>'
-    )).join('');
+    if (!calculated.length) empty('Nessuna quota calcolata');
+    // Keep a spare row inside the named area for moving complete rows to the end.
+    const last = row+1;
+    define('Forma_Codici',"'Parametri'!$A$9:$A$"+last);
+    define('Forma_Valori',"'Parametri'!$B$9:$B$"+last);
+    const ranges = ['A1:B1','A2:B2','A5:D5','A6:D6'];
     return template['xl/worksheets/sheet1.xml']
-      .replace('A1:H8','A1:'+col(nextColumn-1)+Math.max(...rows.keys()))
-      .replace(/<sheetData>.*?<\/sheetData>/s, () => '<sheetData>'+sheetRows+'</sheetData>')
-      .replace('<mergeCells count="4">','<mergeCells count="5">')
-      .replace('</mergeCells>','<mergeCell ref="A'+noteRow+':D'+noteRow+'"/></mergeCells>')
-      .replace('<pageMargins', validations.length ? '<dataValidations count="'+validations.length+'">'+validations.join('')+'</dataValidations><pageMargins' : '<pageMargins');
+      .replace('A1:H8','A1:D'+last)
+      .replace('ySplit="8" topLeftCell="A9"','ySplit="6" topLeftCell="A7"')
+      .replace(/<cols>.*?<\/cols>/s,columns([28,24,12,53]))
+      .replace(/<sheetData>.*?<\/sheetData>/s,()=>markup())
+      .replace(/<sheetProtection[^>]*\/>/,'')
+      .replace(/<mergeCells.*?<\/mergeCells>/s,merges(ranges))
+      .replace('<pageMargins',validations.length?'<dataValidations count="'+validations.length+'">'+validations.join('')+'</dataValidations><pageMargins':'<pageMargins');
+  }
+
+  function listsSheet(doc, define) {
+    const {cell,heights,markup} = sheetRows();
+    const sources = new Map();
+    const widths = [], ranges = ['A1:D1','A2:D2','A3:D3'], textColumns = new Set();
+    define('_FormaElenchi',"'Elenchi'!$A$1");
+    cell(1,1,'Elenchi',1);
+    cell(1,2,'Aggiungi le opzioni in fondo al relativo elenco. Se rinomini la voce attiva, selezionala di nuovo in Parametri.',7);
+    cell(1,3,'Per ereditare le regole di un’opzione esistente, copia il suo profilo DXF. Un profilo vuoto indica una voce nuova.',7);
+    heights.set(1,31);
+    heights.set(2,29);
+    heights.set(3,29);
+    let c = 1;
+    for (const [i,p] of (doc.choiceParams||[]).entries()) {
+      const panel = '_FormaElenco_'+(i+1);
+      const labels = panel+'_Voci', profiles = panel+'_Profili', dropdown = panel+'_Menu';
+      const addr = column=>"'Elenchi'!$"+col(column)+'$7:$'+col(column)+'$2006';
+      define(labels,addr(c));
+      define(profiles,addr(c+1));
+      const first = 'INDEX('+labels+',1)';
+      define(dropdown,first+':INDEX('+labels+',MAX(1,IFERROR(LOOKUP(2,1/('+labels+'<>""),ROW('+labels+'))-ROW('+first+')+1,1)))');
+      const targets = new Map(p.targets.map((id,j)=>{
+        const name = panel+'_Valori_'+(j+1);
+        define(name,addr(c+2+j));
+        return [id,name];
+      }));
+      sources.set(p.id,{labels,profiles,dropdown,targets,count:p.choices.length});
+      cell(c,5,p.id,6);
+      textColumns.add(c);
+      const headers = ['Voce','Profilo DXF',...p.targets];
+      headers.forEach((header,j)=>cell(c+j,6,header,5));
+      p.choices.forEach((option,j)=>{
+        const row = j+7;
+        cell(c,row,option.label,8);
+        cell(c+1,row,j+1,4);
+        p.targets.forEach((id,k)=>cell(c+2+k,row,option.values[id],3));
+        heights.set(row,21);
+      });
+      widths.push(28,17,...p.targets.map(()=>21),4);
+      c += headers.length+1;
+    }
+    while (widths.length<4) widths.push(25);
+    if (!sources.size) cell(1,5,'Questo progetto non usa parametri a elenco.',2);
+    const content = sheetRoot +
+      '<sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane ySplit="6" topLeftCell="A7" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft"/></sheetView></sheetViews>'+
+      columns(widths,textColumns)+markup()+merges(ranges)+'</worksheet>';
+    return {content,sources};
+  }
+
+  function modelSheet(doc, model, parts, listSources, define) {
+    const {cell,markup} = sheetRows();
+    cell(1,1,X.filename(doc.name)+'.dxf');
+    cell(1,2,parts.length);
+    cell(1,3,model.entries.length);
+    cell(1,4,'Le quote misurate sul disegno si aggiornano con le macro attive.');
+    define('_FormaModello',"'_FormaModello'!$A$1");
+    define('_FormaStato',"'_FormaModello'!$A$4");
+    parts.forEach((part,i)=>cell(1,i+6,part));
+    model.entries.forEach((entry,i)=>{
+      const row = i+6, source = listSources.get(entry.id);
+      [entry.id,entry.name||'',entry.kind,entry.index??'',source?.labels||'',source?.profiles||'',source?.count??'',source?.dropdown||(entry.editable?'numero':'')].forEach((value,j)=>cell(j+3,row,value));
+    });
+    return sheetRoot+markup()+'</worksheet>';
   }
 
   function workbookParameterSections(doc) {
@@ -7727,10 +7771,27 @@ window.FormaExcelExport = (() => {
     const size=drawing.find(x=>Array.isArray(x)&&x[0]==='setq'&&x[1]==='th');
     const textRoot=size?expr(size[2]):expr('2.5');
     if(nodes.length>30000||program.initial.length>160||rootsR.length>220) unsupported('dimensione del modello');
-    return {nodes,rootsV,rootsR,initial:program.initial,draw,layers,textRoot};
+    return {nodes,rootsV,rootsR,initial:program.initial,draw,layers,textRoot,instruction};
   }
 
-  function nativeWorkbook(doc,inputs,calculated) {
+  function excelFormula(model, root, names) {
+    const [op,a,b] = model.nodes[root-1].split('\t').map(Number);
+    if (op===1) return String(a);
+    if (op===4) return names.get(a);
+    if (![5,6,7,8,9,10,11,12,13,17,19,20,21,22,30,31,32,33].includes(op)) return;
+    const left = a && excelFormula(model,a,names), right = b && excelFormula(model,b,names);
+    if (!left || b && !right) return;
+    const arithmetic = {5:'+',6:'-',7:'*',8:'/',9:'^'};
+    if (op===6 && !b) return '(-'+left+')';
+    if (arithmetic[op]) return '('+left+arithmetic[op]+right+')';
+    if (op===22) return '(-INT(-'+left+'))';
+    if (op===30 && b) return 'IF(AND('+left+'=0,'+right+'=0),0,ATAN2('+right+','+left+'))';
+    if (op===33) return 'INT('+left+'+0.5)';
+    const functions = {10:'ABS',11:'SQRT',12:'MIN',13:'MAX',17:'TRUNC',19:'SIN',20:'COS',21:'INT',30:'ATAN',31:'ASIN',32:'ACOS'};
+    return functions[op]+'('+left+(b?','+right:'')+')';
+  }
+
+  function nativeWorkbook(doc,{inputs,fixed,calculated}) {
     const program = window.FormaLispExport.generate(doc,doc.view.dimensions!==false,{
       command:'FORMA_DXF',inputMode:'commandLine',parameters:inputs.map(id=>({id,enabled:true}))
     });
@@ -7739,11 +7800,46 @@ window.FormaExcelExport = (() => {
     }
     if(calculated.some(id=>!program.order.includes(id))) throw new Error('Quota calcolata non disponibile nel modello VBA.');
     const model = compileVbaProgram(program,E.getOptions(doc).format);
+    const entries = [], byId = new Map(), names = new Map(), used = new Set(['forma_codici','forma_valori']);
+    const indexes = new Map(program.order.map((id,i)=>[id,i]));
+    const choices = new Set((doc.choiceParams||[]).map(p=>p.id));
+    const positive = new Set(doc.dimensions.filter(d=>d.driving&&d.kind!=='computed').map(d=>d.param));
+    function link(id,kind,formula) {
+      const index = indexes.get(id);
+      let name = 'Forma_'+id;
+      while (used.has(name.toLowerCase())) name += '_';
+      used.add(name.toLowerCase());
+      const entry = {id,kind,name,formula};
+      if (kind!=='E') names.set(index,name);
+      byId.set(id,entry);
+      entries.push(entry);
+    }
+    for (const id of inputs) {
+      link(id,choices.has(id)?'E':positive.has(id)?'P':'N');
+      byId.get(id).editable = true;
+    }
+    for (const {id} of fixed) {
+      model.rootsV[indexes.get(id)] = model.instruction(3,entries.length);
+      link(id,positive.has(id)?'P':'N');
+    }
+    const calculatedIds = new Set(calculated);
+    const params = new Map(doc.params.map(p=>[p.id,p]));
+    for (const [index,id] of program.order.entries()) {
+      if (!calculatedIds.has(id)) continue;
+      const formula = params.get(id).kind==='computed'?excelFormula(model,model.rootsV[index],names):null;
+      if (formula && formula.length<8000) {
+        model.rootsV[index] = model.instruction(3,entries.length);
+        link(id,positive.has(id)?'P':'N',formula);
+      } else {
+        byId.set(id,{id,kind:'G',index});
+      }
+    }
+    entries.push(...calculated.map(id=>byId.get(id)).filter(entry=>entry.kind==='G'));
     const rows = [[model.initial.length,model.nodes.length,doc.units==='cm'?5:4],
       model.initial, model.rootsV, model.rootsR, ...model.nodes,
       [model.layers.length], ...model.layers, [model.draw.length+1], ['T',model.textRoot],
       ...model.draw, VBA_DXF_TEMPLATE];
-    return {data:rows.map(row=>Array.isArray(row)?row.join('\t'):row).join('\n'),order:program.order};
+    return {data:rows.map(row=>Array.isArray(row)?row.join('\t'):row).join('\n'),entries,byId};
   }
 
   function modelCells(data) {
@@ -7767,13 +7863,33 @@ window.FormaExcelExport = (() => {
     const doc = E.clone(document);
     const result = E.evaluate(doc);
     const sections = workbookParameterSections(doc);
-    const model = nativeWorkbook(doc,sections.inputs,sections.calculated);
+    const model = nativeWorkbook(doc,sections);
     const parts = modelCells(model.data);
+    const names = [];
+    const define = (name,ref,hidden=true) => names.push('<definedName name="'+name+'"'+(hidden?' hidden="1"':'')+'>'+xml(ref)+'</definedName>');
+    const lists = listsSheet(doc,define);
+    const sheet1 = workbookSheet(doc,result,sections,model,lists.sources,define);
+    const sheet3 = modelSheet(doc,model,parts,lists.sources,define);
     const book = new JSZip();
+    const sheetType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml';
+    const sheetRel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet';
+    const sheets = '<sheet name="Elenchi" sheetId="2" r:id="rId5"/><sheet name="_FormaModello" sheetId="3" state="veryHidden" r:id="rId6"/>';
+    const closeTypes = [2,3].map(i=>'<Override PartName="/xl/worksheets/sheet'+i+'.xml" ContentType="'+sheetType+'"/>').join('')+'</Types>';
+    const closeRels = [2,3].map(i=>'<Relationship Id="rId'+(i+3)+'" Type="'+sheetRel+'" Target="worksheets/sheet'+i+'.xml"/>').join('')+'</Relationships>';
+    const updates = {
+      '[Content_Types].xml': content=>content.replace('</Types>',closeTypes),
+      'xl/_rels/workbook.xml.rels': content=>content.replace('</Relationships>',closeRels),
+      'xl/workbook.xml': content=>content.replace('</sheets>',sheets+'</sheets><definedNames>'+names.join('')+'</definedNames>'),
+      'xl/worksheets/sheet1.xml': ()=>sheet1,
+      'xl/styles.xml': content=>content.replace('<cellXfs count="9">','<cellXfs count="10">').replace('</cellXfs>','<xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs>'),
+      'xl/drawings/vmlDrawing1.vml': content=>content.replace('margin-left:322.5pt;margin-top:45pt','margin-left:363pt;margin-top:7pt').replace('2, 0, 3, 0, 3, 105, 4, 14','3, 24, 0, 8, 3, 224, 1, 12'),
+      'docProps/app.xml': content=>content.replace('<vt:i4>1</vt:i4>','<vt:i4>3</vt:i4>').replace('size="1" baseType="lpstr"','size="3" baseType="lpstr"').replace('<vt:lpstr>Parametri</vt:lpstr>','<vt:lpstr>Parametri</vt:lpstr><vt:lpstr>Elenchi</vt:lpstr><vt:lpstr>_FormaModello</vt:lpstr>')
+    };
     for (const [name,content] of Object.entries(template)) {
-      if (name === 'xl/worksheets/sheet1.xml') book.file(name,workbookSheet(doc,result,sections,parts,model.order));
-      else book.file(name,content);
+      book.file(name,updates[name]?updates[name](content):content);
     }
+    book.file('xl/worksheets/sheet2.xml',lists.content);
+    book.file('xl/worksheets/sheet3.xml',sheet3);
     book.file('xl/vbaProject.bin',VBA_PROJECT,{base64:true});
     return {filename:X.filename(doc.name)+'_DXF.xlsm',bytes:await book.generateAsync({type:'uint8array',compression:'DEFLATE'})};
   }
@@ -7837,10 +7953,14 @@ End Function
 Private Sub LoadModel(ByVal sheet As Worksheet)
     Dim pieces As Variant, contents As String, rows As Variant, header As Variant, fields As Variant
     Dim i As Long, pos As Long, count As Long
-    pieces = sheet.Range("F1:F" & CLng(sheet.Range("H4").Value2)).Value2
-    For i = 1 To UBound(pieces, 1)
-        contents = contents & CStr(pieces(i, 1))
-    Next i
+    pieces = sheet.Range("A6:A" & (5 + CLng(sheet.Range("A2").Value2))).Value2
+    If IsArray(pieces) Then
+        For i = 1 To UBound(pieces, 1)
+            contents = contents & CStr(pieces(i, 1))
+        Next i
+    Else
+        contents = CStr(pieces)
+    End If
     rows = Split(contents, vbLf)
     header = Split(rows(0), vbTab)
     pointCount = CLng(header(0))
@@ -8777,63 +8897,199 @@ Private Sub Arrow(ByVal f As Integer, ByVal owner As String, ByVal layer As Stri
     Pt f, 12, bx + uy * size * 0.25, by - ux * size * 0.25
     Pt f, 13, bx + uy * size * 0.25, by - ux * size * 0.25
 End Sub
+Private Function Metadati() As Worksheet
+    Set Metadati = ThisWorkbook.Names("_FormaModello").RefersToRange.Worksheet
+End Function
+
 Public Sub CreaDXF()
     Dim destinazione As Variant
-    Dim foglio As Worksheet
 
-    Set foglio = ThisWorkbook.Worksheets("Parametri")
     destinazione = Application.GetSaveAsFilename( _
-        InitialFileName:=CStr(foglio.Range("H1").Value2), _
+        InitialFileName:=CStr(Metadati().Range("A1").Value2), _
         FileFilter:="Disegno DXF (*.dxf), *.dxf", Title:="Salva disegno DXF")
     If VarType(destinazione) = vbBoolean Then Exit Sub
     If LCase$(Right$(CStr(destinazione), 4)) <> ".dxf" Then destinazione = destinazione & ".dxf"
     If Len(Dir$(CStr(destinazione))) > 0 Then
         If MsgBox("Sostituire il DXF esistente?", vbQuestion Or vbYesNo, "Forma") <> vbYes Then Exit Sub
     End If
-    AggiornaDisegno foglio, CStr(destinazione)
+    AggiornaDisegno CStr(destinazione)
 End Sub
 
-Public Sub AggiornaQuote(ByVal foglio As Worksheet)
-    If CLng(foglio.Range("H5").Value2) > 0 Then AggiornaDisegno foglio, ""
+Public Sub AggiornaQuote()
+    AggiornaDisegno ""
 End Sub
 
-Private Sub AggiornaDisegno(ByVal foglio As Worksheet, ByVal destinazione As String)
-    Dim n As Long, q As Long, noteRow As Long, i As Long, f As Integer
-    Dim X() As Double, V() As Double, ingressi() As Variant, risultati() As Variant
+Private Function RigaParametro(ByVal codice As String, ByRef codici As Variant) As Long
+    Dim riga As Long, trovata As Long, valore As Variant
+    For riga = 1 To UBound(codici, 1)
+        valore = codici(riga, 1)
+        If VarType(valore) = vbString Then
+            If StrComp(CStr(valore), codice, vbBinaryCompare) = 0 Then
+                If trovata > 0 Then Err.Raise 5, , "Codice duplicato in Parametri: " & codice
+                trovata = riga
+            End If
+        End If
+    Next riga
+    If trovata = 0 Then Err.Raise 5, , "Codice assente in Parametri: " & codice
+    RigaParametro = trovata
+End Function
+
+Private Function ProfiloScelto(ByVal selezione As Range, ByVal codice As String, _
+                                ByVal etichette As String, ByVal profili As String, _
+                                ByVal totale As Long) As Double
+    Dim voci As Variant, scelto As Variant, profilo As Variant, riga As Long, trovata As Long
+    scelto = selezione.Value2
+    If IsError(scelto) Or IsEmpty(scelto) Then GoTo NonValido
+    If Len(CStr(scelto)) = 0 Then GoTo NonValido
+    voci = ThisWorkbook.Names(etichette).RefersToRange.Value2
+    For riga = 1 To UBound(voci, 1)
+        If Not IsError(voci(riga, 1)) Then
+            If StrComp(CStr(voci(riga, 1)), CStr(scelto), vbTextCompare) = 0 Then
+                If trovata > 0 Then Err.Raise 5, , "Voce duplicata in Elenchi: " & codice & " / " & CStr(scelto)
+                trovata = riga
+            End If
+        End If
+    Next riga
+    If trovata = 0 Then GoTo NonValido
+    profilo = ThisWorkbook.Names(profili).RefersToRange.Cells(trovata, 1).Value2
+    If IsEmpty(profilo) Then
+        ProfiloScelto = -1
+        Exit Function
+    End If
+    If VarType(profilo) = vbString Then
+        If Len(profilo) = 0 Then
+            ProfiloScelto = -1
+            Exit Function
+        End If
+    End If
+    If VarType(profilo) = vbDouble Then
+        If profilo = Fix(profilo) And profilo >= 1 And profilo <= totale Then
+            ProfiloScelto = profilo - 1
+            Exit Function
+        End If
+    End If
+    Err.Raise 5, , "Profilo DXF non valido in Elenchi: " & codice & " / " & CStr(scelto)
+NonValido:
+    Err.Raise 5, , "Seleziona una voce valida per " & codice & " in Parametri."
+End Function
+
+Private Function NumeroParametro(ByVal cella As Range, ByVal codice As String, _
+                                 ByVal positivo As Boolean) As Double
+    Dim valore As Variant
+    valore = cella.Value2
+    If VarType(valore) = vbDouble Then
+        If Abs(valore) <= 10000000000# And (Not positivo Or valore >= 0) Then
+            NumeroParametro = valore
+            Exit Function
+        End If
+    End If
+    Err.Raise 5, , "Controlla il valore di " & codice & " nella cella " & cella.Address(False, False) & "."
+End Function
+
+Private Function RicollegaNome(ByVal nome As Name, ByVal cella As Range) As Boolean
+    Dim precedente As Range
+    On Error Resume Next
+    Set precedente = nome.RefersToRange
+    On Error GoTo 0
+    If Not precedente Is Nothing Then
+        If precedente.Worksheet Is cella.Worksheet Then
+            If precedente.Address = cella.Address Then Exit Function
+        End If
+    End If
+    nome.RefersTo = "='" & Replace(cella.Worksheet.Name, "'", "''") & "'!" & cella.Address
+    RicollegaNome = True
+End Function
+
+Private Sub RipristinaConvalida(ByVal cella As Range, ByVal regola As String, ByVal positivo As Boolean)
+    ' Il DXF controlla i valori anche se l'applicazione non espone la convalida VBA.
+    On Error Resume Next
+    With cella.Validation
+        Select Case regola
+            Case ""
+                If .Type = xlValidateDecimal Or .Type = xlValidateList Then .Delete
+                Exit Sub
+            Case "numero"
+                If .Type = xlValidateDecimal Then
+                    If CDbl(.Formula1) = IIf(positivo, 0, -10000000000#) Then Exit Sub
+                End If
+                .Delete
+                .Add Type:=xlValidateDecimal, AlertStyle:=xlValidAlertStop, Operator:=xlBetween, _
+                     Formula1:=IIf(positivo, "0", "-10000000000"), Formula2:="10000000000"
+                .ErrorMessage = "Inserisci un numero valido."
+            Case Else
+                If .Type = xlValidateList Then
+                    If .Formula1 = "=" & regola Then Exit Sub
+                End If
+                .Delete
+                .Add Type:=xlValidateList, AlertStyle:=xlValidAlertStop, Formula1:="=" & regola
+                .InCellDropdown = True
+                .ErrorMessage = "Seleziona una voce dal foglio Elenchi."
+        End Select
+        .IgnoreBlank = False
+        .ShowError = True
+    End With
+End Sub
+
+Private Sub AggiornaDisegno(ByVal destinazione As String)
+    Dim n As Long, i As Long, f As Integer
+    Dim X() As Double, V() As Double, mappa As Variant, codici As Variant
+    Dim dati As Worksheet, valori As Range, cella As Range, stato As Range, nome As Name
+    Dim righe() As Long
+    Dim codice As String, tipo As String, riordinato As Boolean, formula As String
     Dim temporaneo As String, cartella As String, aperto As Boolean
     Dim eventi As Boolean, errore As String
 
     eventi = Application.EnableEvents
     On Error GoTo ErroreGenerico
-    n = CLng(foglio.Range("H3").Value2)
-    q = CLng(foglio.Range("H5").Value2)
-    noteRow = CLng(foglio.Range("H2").Value2)
-    foglio.Calculate
-    LoadModel foglio
+    Application.EnableEvents = False
+    Set dati = Metadati()
+    Set stato = ThisWorkbook.Names("_FormaStato").RefersToRange
+    Set valori = ThisWorkbook.Names("Forma_Valori").RefersToRange
+    codici = ThisWorkbook.Names("Forma_Codici").RefersToRange.Value2
+    If UBound(codici, 1) <> valori.Rows.Count Then _
+        Err.Raise 5, , "Sposta righe complete nel foglio Parametri per mantenere allineati codici e valori."
+    LoadModel dati
+    n = CLng(dati.Range("A3").Value2)
     ReDim inputs(0 To n)
+    ReDim righe(1 To n + 1)
     If n > 0 Then
-        ReDim ingressi(1 To n, 1 To 1)
+        mappa = dati.Range("C6:J" & (5 + n)).Value2
         For i = 1 To n
-            inputs(i - 1) = LeggiParametro(foglio, i + 8)
-            ingressi(i, 1) = inputs(i - 1)
+            righe(i) = RigaParametro(CStr(mappa(i, 1)), codici)
+            If Len(CStr(mappa(i, 2))) > 0 Then
+                Set nome = ThisWorkbook.Names(CStr(mappa(i, 2)))
+                If RicollegaNome(nome, valori.Cells(righe(i), 1)) Then riordinato = True
+            End If
+        Next i
+        If riordinato Then
+            For i = 1 To n
+                Set cella = valori.Cells(righe(i), 1)
+                If cella.HasFormula Then
+                    formula = cella.Formula
+                    cella.Formula = formula
+                End If
+                RipristinaConvalida cella, CStr(mappa(i, 8)), CStr(mappa(i, 3)) = "P"
+            Next i
+        End If
+        valori.Worksheet.Calculate
+        For i = 1 To n
+            codice = CStr(mappa(i, 1))
+            tipo = CStr(mappa(i, 3))
+            Set cella = valori.Cells(righe(i), 1)
+            If tipo = "E" Then
+                inputs(i - 1) = ProfiloScelto(cella, codice, CStr(mappa(i, 5)), CStr(mappa(i, 6)), CLng(mappa(i, 7)))
+            ElseIf tipo <> "G" Then
+                inputs(i - 1) = NumeroParametro(cella, codice, tipo = "P")
+            End If
         Next i
     End If
 
     Solve X, V
     MakeShapes X, V
-    If q > 0 Then
-        ReDim risultati(1 To q, 1 To 1)
-        For i = 1 To q
-            risultati(i, 1) = V(CLng(foglio.Cells(noteRow + i, 9).Value2))
-        Next i
-    End If
-    Application.EnableEvents = False
-    foglio.Unprotect
-    foglio.Range("H6").ClearContents
-    If q > 0 Then foglio.Cells(noteRow + 1, 2).Resize(q, 1).Value2 = risultati
-    If n > 0 Then foglio.Cells(9, 10).Resize(n, 1).Value2 = ingressi
-    foglio.Protect
-    foglio.Calculate
+    For i = 1 To n
+        If CStr(mappa(i, 3)) = "G" Then valori.Cells(righe(i), 1).Value2 = V(CLng(mappa(i, 4)))
+    Next i
+    stato.Value2 = "Le quote misurate sul disegno si aggiornano con le macro attive."
     Application.EnableEvents = eventi
     If Len(destinazione) = 0 Then Exit Sub
 
@@ -8853,12 +9109,7 @@ Private Sub AggiornaDisegno(ByVal foglio As Worksheet, ByVal destinazione As Str
 ErroreGenerico:
     errore = Err.Description
     On Error Resume Next
-    Application.EnableEvents = False
-    foglio.Unprotect
-    foglio.Range("H6").Value2 = "Modello non ricalcolato. " & errore
-    If q > 0 Then foglio.Cells(noteRow + 1, 2).Resize(q, 1).ClearContents
-    foglio.Protect
-    foglio.Calculate
+    If Not stato Is Nothing Then stato.Value2 = "Modello non ricalcolato. " & errore
     Application.EnableEvents = eventi
     If Len(destinazione) > 0 Then MsgBox "DXF non creato. " & errore, vbExclamation, "Forma"
     GoTo Pulizia
@@ -8895,26 +9146,27 @@ Private Function CreaCartellaTemporanea(ByVal destinazione As String) As String
     Err.Raise 75, , "Impossibile creare il file di lavoro per il DXF."
 End Function
 
-Private Function LeggiParametro(ByVal foglio As Worksheet, ByVal riga As Long) As Double
-    Dim v As Variant, codice As String
-    codice = CStr(foglio.Cells(riga, 8).Value2)
-    If codice = "E" Then
-        v = foglio.Cells(riga, 9).Value2
-        If IsError(v) Or IsEmpty(v) Then GoTo NonValido
-        If VarType(v) <> vbDouble Then GoTo NonValido
-        If v < 1 Or v <> Fix(v) Then GoTo NonValido
-        LeggiParametro = CDbl(v) - 1
-    Else
-        v = foglio.Cells(riga, 2).Value2
-        If VarType(v) <> vbDouble Then GoTo NonValido
-        If Abs(CDbl(v)) > 10000000000# Then GoTo NonValido
-        If codice = "P" And CDbl(v) < 0 Then GoTo NonValido
-        LeggiParametro = CDbl(v)
+*/
+
+/* VBA source for workbook events (ThisWorkbook).
+Option Explicit
+
+Private Sub Workbook_SheetChange(ByVal Sh As Object, ByVal Target As Range)
+    Dim codici As Range, valori As Range
+    If Sh Is ThisWorkbook.Names("_FormaElenchi").RefersToRange.Worksheet Then
+        AggiornaQuote
+        Exit Sub
     End If
-    Exit Function
-NonValido:
-    Err.Raise vbObjectError + 205, , "Controlla " & foglio.Cells(riga, 1).Value2 & " nella cella B" & riga & "."
-End Function
+    Set codici = ThisWorkbook.Names("Forma_Codici").RefersToRange
+    If Sh Is codici.Worksheet Then
+        Set valori = ThisWorkbook.Names("Forma_Valori").RefersToRange
+        If Not Application.Intersect(Target, Application.Union(codici, valori)) Is Nothing Then AggiornaQuote
+    End If
+End Sub
+
+Private Sub Workbook_Open()
+    AggiornaQuote
+End Sub
 */
 </script>
 
